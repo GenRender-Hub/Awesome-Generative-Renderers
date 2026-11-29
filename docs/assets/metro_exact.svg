@@ -759,11 +759,11 @@
 <image href="assets/org_icons/oxford.png" x="948.0" y="623.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
 <text x="970.0" y="637.5" font-size="11.6" font-weight="500" fill="#293431">Fight World Model</text>
 </a>
-<a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2610.28630" target="_blank" rel="noopener">
-<title>SolarRenderer: Few-Step Generative Reference Rendering</title>
+<a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2611.25838" target="_blank" rel="noopener">
+<title>ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds</title>
 <rect class="m-pill-bg" x="1159.0" y="613.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/showlab.png" x="1166.0" y="623.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="637.5" font-size="11.6" font-weight="500" fill="#293431">SolarRenderer-C.</text>
+<image href="assets/org_icons/ustc.png" x="1166.0" y="623.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="637.5" font-size="11.6" font-weight="700" fill="#293431">ContextRenderer</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2611.19247" target="_blank" rel="noopener">
 <title>GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models</title>

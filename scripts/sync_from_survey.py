@@ -327,7 +327,7 @@ def render_readme(systems: list[dict], benches: list[dict], cited_count: int) ->
         f"[![Benchmarks](https://img.shields.io/badge/Benchmarks-{len(benches)}-AD803B?style=for-the-badge)](#evaluation-benchmarks) "
         "[![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)",
         "",
-        "A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **over 330 works** (`336` verified references) and comparing **68 representative systems** across tiers 1–3 (`26` pre-fixed T3a renderers, `24` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).",
+        f"A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **{cited_count} verified references** and comparing **{len(systems)} representative systems** across tiers 1–3 (`{len(t3a)}` pre-fixed T3a renderers, `{len(t3b)}` causal/stateful T3b renderers, and `{len(t12)}` reference-conditioned T1–T2 systems).",
         "",
         "🌐 **Interactive Survey Hub & Searchable Library:** [https://genrender-hub.github.io/](https://genrender-hub.github.io/)",
         "",
@@ -380,7 +380,7 @@ def render_readme(systems: list[dict], benches: list[dict], cited_count: int) ->
         "```bibtex",
         "@article{li2026generativerenderers,",
         "  title   = {Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond},",
-        "  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai and Jin, Yijie and Lang, Zirui and Fang, Guian and others and Wu, Shu and Huang, Yan and Zhang, Shaofeng and Ding, Fangqiang and Lam, Wai},",
+        "  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai and Jin, Yijie and Lang, Zirui and Fang, Guian and others and Wu, Shu and Huang, Yan and Ma, Yanbiao and Zhang, Shaofeng and Ding, Fangqiang and Zhang, Linfeng and Lam, Wai},",
         "  journal = {arXiv preprint},",
         "  year    = {2026}",
         "}",
@@ -440,7 +440,7 @@ def main() -> None:
     (HUB_DIR / "citation.bib").write_text(
         "@article{li2026generativerenderers,\n"
         "  title   = {Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond},\n"
-        "  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai and Jin, Yijie and Lang, Zirui and Fang, Guian and others and Wu, Shu and Huang, Yan and Zhang, Shaofeng and Ding, Fangqiang and Lam, Wai},\n"
+        "  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai and Jin, Yijie and Lang, Zirui and Fang, Guian and others and Wu, Shu and Huang, Yan and Ma, Yanbiao and Zhang, Shaofeng and Ding, Fangqiang and Zhang, Linfeng and Lam, Wai},\n"
         "  journal = {arXiv preprint},\n"
         "  year    = {2026}\n"
         "}\n",

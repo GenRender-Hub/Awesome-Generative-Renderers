@@ -7,13 +7,13 @@
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
     "counts": {
-      "cited_works": 338,
-      "systems_total": 68,
-      "tier3_total": 50,
+      "cited_works": 340,
+      "systems_total": 69,
+      "tier3_total": 51,
       "tier3a": 26,
-      "tier3b": 24,
+      "tier3b": 25,
       "tier12": 18,
-      "benchmarks": 30
+      "benchmarks": 31
     }
   },
   "systems": [
@@ -1119,6 +1119,28 @@
     },
     {
       "kind": "system",
+      "name": "ContextRenderer",
+      "tier": "T3b",
+      "key": "wang2026contextrenderer",
+      "title": "ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds",
+      "authors": "Wang, Runze and Zha, Fei and He, Bing and Xu, Ke and Wu, Zhongyuan and Xie, Yuxuan and Wu, Wenzheng and Liu, Zhongyuan and Cai, Youcheng and Liu, Ligang",
+      "year": "2026",
+      "date": "2026",
+      "url": "https://arxiv.org/abs/2611.25838",
+      "project_url": "",
+      "backbone": "",
+      "upstream": "Game state, interactions, style shifts",
+      "inputs": "Multi-format proxy, dyn. text, subject refs.",
+      "state_owner": "Interactive game engine",
+      "injection": "Shared-RoPE seq. (H3/Wan)",
+      "injection_family": "In-Context / Ref Seq",
+      "training_data": "WorldPrism (20k clips, 11 formats)",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@misc{wang2026contextrenderer,\n  author = {Wang, Runze and Zha, Fei and He, Bing and Xu, Ke and Wu, Zhongyuan and Xie, Yuxuan and Wu, Wenzheng and Liu, Zhongyuan and Cai, Youcheng and Liu, Ligang},\n  title = {{ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds}},\n  howpublished = {arXiv preprint arXiv:2611.25838},\n  year = {2026},\n  eprint = {2611.25838},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.25838}\n}"
+    },
+    {
+      "kind": "system",
       "name": "CustomCrafter",
       "tier": "T1-2",
       "key": "wu2025customcrafter",
@@ -1626,6 +1648,22 @@
       "breakdown": "3 settings",
       "cases": "360",
       "bibtex": "@misc{wang2026cinerecon,\n  author = {Wang, Jialei and Wang, Zehan and Wu, XiaoYang and Zhang, Ziang and Chen, Siyu and Huang, Jiaer and Zhang, Yujia and Pang, Tianyu and Zhao, Hengshuang},\n  title = {{CineRecon: Benchmarking Frontier Models for Agentic Cinematic Reconstruction}},\n  howpublished = {arXiv preprint arXiv:2610.16577},\n  year = {2026},\n  eprint = {2610.16577},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.16577}\n}"
+    },
+    {
+      "kind": "benchmark",
+      "name": "MAVEBench",
+      "tier": "Benchmark",
+      "stage": "Stage 1: Specification Construction",
+      "key": "chang2026mave",
+      "title": "MAVE: Reconstructing Editable 3D Blockouts from Film Shots",
+      "authors": "Chang, Yifan and Yang, Jian and Shao, Jiangnan and Wang, Xiaofeng and Fan, Zhaoxin and Xu, Renjing and Lu, Ming and Wang, Xingang and Zhu, Zheng",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.22464",
+      "output_type": "Both",
+      "reference": "3D cams., masks, depth",
+      "breakdown": "3 axes",
+      "cases": "50",
+      "bibtex": "@misc{chang2026mave,\n  author = {Chang, Yifan and Yang, Jian and Shao, Jiangnan and Wang, Xiaofeng and Fan, Zhaoxin and Xu, Renjing and Lu, Ming and Wang, Xingang and Zhu, Zheng},\n  title = {{MAVE: Reconstructing Editable 3D Blockouts from Film Shots}},\n  howpublished = {arXiv preprint arXiv:2611.22464},\n  year = {2026},\n  eprint = {2611.22464},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.22464}\n}"
     },
     {
       "kind": "benchmark",
@@ -2146,6 +2184,21 @@
       "realtime": true,
       "realtime_note": "Yes (13–18 FPS)",
       "bibtex": "@misc{he2026gamewm,\n  author = {He, Bing and Wang, Runze and Zha, Fei and Wu, Zhongyuan and Xu, Ke and Zhuang, Tao and Xie, Yuxuan and Liu, Zhongyuan},\n  title = {{GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models}},\n  howpublished = {arXiv preprint arXiv:2611.19247},\n  year = {2026},\n  eprint = {2611.19247},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.19247}\n}"
+    },
+    {
+      "key": "wang2026contextrenderer",
+      "name": "ContextRenderer",
+      "title": "ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds",
+      "authors": "Wang, Runze and Zha, Fei and He, Bing and Xu, Ke and Wu, Zhongyuan and Xie, Yuxuan and Wu, Wenzheng and Liu, Zhongyuan and Cai, Youcheng and Liu, Ligang",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2611.25838",
+      "url": "https://arxiv.org/abs/2611.25838",
+      "track": "T3b",
+      "summary": "Game state, interactions, style shifts · Multi-format proxy, dyn. text, subject refs. · Shared-RoPE seq. (H3/Wan)",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@misc{wang2026contextrenderer,\n  author = {Wang, Runze and Zha, Fei and He, Bing and Xu, Ke and Wu, Zhongyuan and Xie, Yuxuan and Wu, Wenzheng and Liu, Zhongyuan and Cai, Youcheng and Liu, Ligang},\n  title = {{ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds}},\n  howpublished = {arXiv preprint arXiv:2611.25838},\n  year = {2026},\n  eprint = {2611.25838},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.25838}\n}"
     },
     {
       "key": "li2026cocodeworld",
@@ -4984,15 +5037,15 @@
     },
     {
       "key": "chang2026mave",
-      "name": "",
+      "name": "MAVEBench",
       "title": "MAVE: Reconstructing Editable 3D Blockouts from Film Shots",
       "authors": "Chang, Yifan and Yang, Jian and Shao, Jiangnan and Wang, Xiaofeng and Fan, Zhaoxin and Xu, Renjing and Lu, Ming and Wang, Xingang and Zhu, Zheng",
       "year": "2026",
       "venue": "arXiv",
       "eprint": "2611.22464",
       "url": "https://arxiv.org/abs/2611.22464",
-      "track": "Foundations & Context",
-      "summary": "arXiv",
+      "track": "Benchmark",
+      "summary": "Stage 1: Specification Construction · 3D cams., masks, depth · 3 axes",
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@misc{chang2026mave,\n  author = {Chang, Yifan and Yang, Jian and Shao, Jiangnan and Wang, Xiaofeng and Fan, Zhaoxin and Xu, Renjing and Lu, Ming and Wang, Xingang and Zhu, Zheng},\n  title = {{MAVE: Reconstructing Editable 3D Blockouts from Film Shots}},\n  howpublished = {arXiv preprint arXiv:2611.22464},\n  year = {2026},\n  eprint = {2611.22464},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.22464}\n}"
@@ -5506,6 +5559,21 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@inproceedings{gao2026paistudio,\n  author = {Gao, Heyuan and Tang, Bangxun and Song, Yiren and Fang, Guian and He, Zijian and Yang, Jie and Shou, Mike Zheng},\n  title = {{PAI-Studio: Cinematic Video Background Replacement with Camera-Aware Motion}},\n  booktitle = {European Conference on Computer Vision (ECCV)},\n  year = {2026},\n  eprint = {2606.01399},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.01399}\n}"
+    },
+    {
+      "key": "gong2026proxyverse",
+      "name": "",
+      "title": "ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation",
+      "authors": "Gong, Kehong and Hou, Guanli and Zheng, Xiaoxu and Lee, Seunghun and Xu, Mingxi and Li, Zhengyu and Jin, Daisheng and Zhou, Yichen and Wu, Weijia and He, Xiaoyu and Zhang, Mingyuan and Mi, Michael Bi",
+      "year": "2026",
+      "venue": "",
+      "eprint": "",
+      "url": "https://garfield-kh.github.io/ProxyVerse-15K/",
+      "track": "Systems & Training",
+      "summary": "",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@misc{gong2026proxyverse,\n  author = {Gong, Kehong and Hou, Guanli and Zheng, Xiaoxu and Lee, Seunghun and Xu, Mingxi and Li, Zhengyu and Jin, Daisheng and Zhou, Yichen and Wu, Weijia and He, Xiaoyu and Zhang, Mingyuan and Mi, Michael Bi},\n  title = {{ProxyVerse-15K}: Scaling Editable {3D} Proxies for Real Video through Harness Distillation},\n  howpublished = {Project page and Hugging Face dataset release},\n  year = {2026},\n  url = {https://garfield-kh.github.io/ProxyVerse-15K/},\n  note = {14,923 clips / 112.0 hours; accessed November 29, 2026}\n}"
     },
     {
       "key": "gomeznogales2026pairfree",

@@ -1,9 +1,9 @@
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-338-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-50-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
+[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-340-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-51-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-31-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
 
-A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **over 330 works** (`336` verified references) and comparing **68 representative systems** across tiers 1–3 (`26` pre-fixed T3a renderers, `24` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
+A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **340 verified references** and comparing **69 representative systems** across tiers 1–3 (`26` pre-fixed T3a renderers, `25` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
 
 🌐 **Interactive Survey Hub & Searchable Library:** [https://genrender-hub.github.io/](https://genrender-hub.github.io/)
 
@@ -23,7 +23,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 
 > **Orthogonality note:** The **T3a vs. T3b** boundary is defined by *specification timing and causality* (whether $S_{1:T}$ is pre-fixed before sampling vs. causally driven by an evolving state), **not** wall-clock inference speed. A distilled pre-fixed clip renderer running faster than real-time remains T3a, whereas a causal stateful renderer running at 1 FPS remains T3b.
 
-## Tier 3b: Streamed & Stateful Renderers (24 systems)
+## Tier 3b: Streamed & Stateful Renderers (25 systems)
 
 | System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |
 |---|---|---|---|---|---|
@@ -51,6 +51,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [Streaming CWM](https://github.com/TingtingLiao/streaming-code-world-model) | 2026 | Driving state, layout, camera | CWM depth+semantic proxy, 1st frame | H3 ref. + LoRA | No (5.1 s) |
 | [GameWM](https://arxiv.org/abs/2611.19247) | 2026 | Rules, state, layout, hit timing | DUV, depth, sem., capsule, sheet, 1st | H3 ref. / prefix + LoRA | Yes (13–18 FPS) |
 | [Code World Model 2.0](https://arxiv.org/abs/2611.22925) | 2026 | Scene state, multi-gran. motion, cam. | Coarse/fine proxies, 1st frame, text | H3 ref. + ProForcing | Yes (18 FPS) |
+| [ContextRenderer](https://arxiv.org/abs/2611.25838) | 2026 | Game state, interactions, style shifts | Multi-format proxy, dyn. text, subject refs. | Shared-RoPE seq. (H3/Wan) | No |
 
 ## Tier 3a: Pre-Fixed Clip Generative Renderers (26 systems)
 
@@ -106,7 +107,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [Kling-Omni](https://arxiv.org/abs/2512.16776) | 2025 | Multimodal context (T2) | Text, images, video references | Shifted-window asym. attn. | No |
 | [Custom Forcing](https://arxiv.org/abs/2610.02914) | 2026 | Streaming subject identity (T1) | 5 subject anchor images, prompt | Persistent KV + DVA/ACG | Yes |
 
-## Evaluation Benchmarks (30 benchmarks across 3 pipeline stages)
+## Evaluation Benchmarks (31 benchmarks across 3 pipeline stages)
 
 | Benchmark | Stage | Reference / Oracle | Breakdown | Cases |
 |---|---|---|---|---|
@@ -117,6 +118,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [BVB](https://arxiv.org/abs/2609.15478) | Stage 1: Specification Construction | Video and its QA | 1 task | 288 |
 | [CodeCap-Bench](https://arxiv.org/abs/2610.37341) | Stage 1: Specification Construction | Video, focal points | 5 cat. | 323 |
 | [CineRecon](https://arxiv.org/abs/2610.16577) | Stage 1: Specification Construction | Video; checklists | 3 settings | 360 |
+| [MAVEBench](https://arxiv.org/abs/2611.22464) | Stage 1: Specification Construction | 3D cams., masks, depth | 3 axes | 50 |
 | [VibePrevisBench](https://arxiv.org/abs/2611.15789) | Stage 1: Specification Construction | Hidden scene facts | 4 briefs | 242 |
 | [PROWBench](https://arxiv.org/abs/2610.02205) | Stage 2: Rendering | Engine log | 5 subsets | 170 |
 | [WorldDraft](https://arxiv.org/abs/2611.16217) | Stage 2: Rendering | Sim. state; prompt | 48 worlds | 432 |
@@ -150,7 +152,7 @@ Want to add a new generative renderer, proxy benchmark, or streaming system? Ope
 ```bibtex
 @article{li2026generativerenderers,
   title   = {Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond},
-  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai and Jin, Yijie and Lang, Zirui and Fang, Guian and others and Wu, Shu and Huang, Yan and Zhang, Shaofeng and Ding, Fangqiang and Lam, Wai},
+  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai and Jin, Yijie and Lang, Zirui and Fang, Guian and others and Wu, Shu and Huang, Yan and Ma, Yanbiao and Zhang, Shaofeng and Ding, Fangqiang and Zhang, Linfeng and Lam, Wai},
   journal = {arXiv preprint},
   year    = {2026}
 }

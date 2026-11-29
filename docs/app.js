@@ -62,7 +62,7 @@
   const PATHWAY_META = {
     mfus: { label: "Input or feature fusion (16)", color: "#785c84", bg: "#f3eef7" },
     mbr:  { label: "Control branch or adapter (13)", color: "#a58cb1", bg: "#f7f3fa" },
-    mh3:  { label: "MiniMax-H3 ref. seq. (12)", color: "#ad803b", bg: "#f8f1e4" },
+    mh3:  { label: "MiniMax-H3 ref. seq. (13)", color: "#ad803b", bg: "#f8f1e4" },
     mctx: { label: "Other in-context seq. (4)", color: "#4e6e91", bg: "#edf3f9" },
     mxat: { label: "Cross-attention (3)", color: "#2d7868", bg: "#e9f5f1" },
     mtf:  { label: "Training-free inv. (1)", color: "#b66155", bg: "#f9ecea" },
