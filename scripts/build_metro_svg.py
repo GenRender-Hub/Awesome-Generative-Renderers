@@ -131,7 +131,7 @@ def build_svg() -> str:
         (0.8, 20.7, "#FAF7EF", "#D6D0C3", "I. 2016–22", PAL["grslate"]),
         (22.2, 47.3, "#EDF1EB", "#9AB5AE", "II. 2023–25 · Controllable Priors & R2V", PAL["grslate"]),
         (70.2, 20.4, "#F4F0F5", "#B8A8BC", "IIIa. Jan–Jul 2026", PAL["grslate"]),
-        (92.2, 67.8, "#EFE9F1", "#9C84A2", "IIIb. Aug – Mid-Nov 2026 · Tier-3 Generative Renderer Terminal", "#5F4964"),
+        (92.2, 67.8, "#EFE9F1", "#9C84A2", "IIIb. Aug – Nov 2026 · Tier-3 Generative Renderer Terminal", "#5F4964"),
     ]
     for x0, w, fill, stroke, lbl, tcol in eras:
         out.append(f'<rect x="{sx(x0)}" y="{sy(131.6)}" width="{sx(w)}" height="{4.6*S}" rx="8.5" fill="{fill}" stroke="{stroke}" stroke-width="1.3"/>')
