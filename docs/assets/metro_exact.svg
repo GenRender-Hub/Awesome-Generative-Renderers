@@ -665,183 +665,189 @@
 <text x="948.0" y="970.0" font-size="14.6" font-weight="700" fill="#3C5877">Contrasting Route: Implicit End-to-End WMs (Aug–Nov, Ch. 9)</text>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2608.25927" target="_blank" rel="noopener">
 <title>Code World Model: Coding Agent as World Brain</title>
-<rect class="m-pill-bg" x="941.0" y="238.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/westlake.png" x="948.0" y="248.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="262.5" font-size="11.6" font-weight="700" fill="#293431">Code World Model</text>
+<rect class="m-pill-bg" x="941.0" y="234.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/westlake.png" x="948.0" y="244.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="258.5" font-size="11.6" font-weight="700" fill="#293431">Code World Model</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://code-video-model.github.io/tech_report.pdf" target="_blank" rel="noopener">
 <title>Code Video Model: Conditioning Video Generation on Code</title>
-<rect class="m-pill-bg" x="1159.0" y="238.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/microsoft.png" x="1166.0" y="248.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="262.5" font-size="11.6" font-weight="500" fill="#293431">Code Video Model</text>
+<rect class="m-pill-bg" x="1159.0" y="234.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/microsoft.png" x="1166.0" y="244.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="258.5" font-size="11.6" font-weight="500" fill="#293431">Code Video Model</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2611.09894" target="_blank" rel="noopener">
 <title>Video-Coder: Reinforcing Agentic Coding for Video Generation</title>
-<rect class="m-pill-bg" x="1377.0" y="238.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/ucf.png" x="1384.0" y="248.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="262.5" font-size="11.6" font-weight="500" fill="#293431">Video-Coder</text>
+<rect class="m-pill-bg" x="1377.0" y="234.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/ucf.png" x="1384.0" y="244.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="258.5" font-size="11.6" font-weight="500" fill="#293431">Video-Coder</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2610.28630" target="_blank" rel="noopener">
 <title>SolarRenderer: Few-Step Generative Reference Rendering</title>
-<rect class="m-pill-bg" x="941.0" y="291.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/showlab.png" x="948.0" y="301.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="315.5" font-size="11.6" font-weight="700" fill="#293431">SolarRenderer</text>
+<rect class="m-pill-bg" x="941.0" y="283.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/showlab.png" x="948.0" y="293.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="307.5" font-size="11.6" font-weight="700" fill="#293431">SolarRenderer</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2610.31466" target="_blank" rel="noopener">
 <title>AnyGameRenderer: Entity-Consistent Generative Rendering Across Games and an Entity-Level Benchmark</title>
-<rect class="m-pill-bg" x="1159.0" y="291.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/alaya.png" x="1166.0" y="301.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="315.5" font-size="11.6" font-weight="500" fill="#293431">AnyGameRenderer</text>
+<rect class="m-pill-bg" x="1159.0" y="283.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/alaya.png" x="1166.0" y="293.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="307.5" font-size="11.6" font-weight="500" fill="#293431">AnyGameRenderer</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2611.15602" target="_blank" rel="noopener">
 <title>CoCode-World: Shared 3D Proxy Representation for Multi-Player World Models</title>
-<rect class="m-pill-bg" x="1377.0" y="291.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/teleai.png" x="1384.0" y="301.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="315.5" font-size="11.6" font-weight="500" fill="#293431">CoCode-World</text>
+<rect class="m-pill-bg" x="1377.0" y="283.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/teleai.png" x="1384.0" y="293.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="307.5" font-size="11.6" font-weight="500" fill="#293431">CoCode-World</text>
 </a>
 <a class="metro-tchip" data-pw="mbr" href="https://arxiv.org/abs/2610.02180" target="_blank" rel="noopener">
 <title>Generative Cinematographer: Composing Camera and Object Motion in 3D</title>
-<rect class="m-pill-bg" x="941.0" y="373.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/jhu.png" x="948.0" y="383.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="397.5" font-size="11.6" font-weight="500" fill="#293431">GenCine</text>
+<rect class="m-pill-bg" x="941.0" y="360.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/jhu.png" x="948.0" y="370.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="384.5" font-size="11.6" font-weight="500" fill="#293431">GenCine</text>
 </a>
 <a class="metro-tchip" data-pw="mbr" href="https://arxiv.org/abs/2610.24436" target="_blank" rel="noopener">
 <title>BodyBridge: Grounded Body Layers for Sim-to-Real Translation of Vulnerable Road Users</title>
-<rect class="m-pill-bg" x="1159.0" y="373.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/hmmunich.png" x="1166.0" y="383.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="397.5" font-size="11.6" font-weight="500" fill="#293431">BodyBridge</text>
+<rect class="m-pill-bg" x="1159.0" y="360.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/hmmunich.png" x="1166.0" y="370.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="384.5" font-size="11.6" font-weight="500" fill="#293431">BodyBridge</text>
 </a>
 <a class="metro-tchip" data-pw="mfus" href="https://arxiv.org/abs/2609.35023" target="_blank" rel="noopener">
 <title>Proxy2World: Learning to Generate Worlds From Lightweight Proxies without Seeing Them</title>
-<rect class="m-pill-bg" x="1377.0" y="373.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/tencent.png" x="1384.0" y="383.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="397.5" font-size="11.6" font-weight="500" fill="#293431">Proxy2World</text>
+<rect class="m-pill-bg" x="1377.0" y="360.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/tencent.png" x="1384.0" y="370.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="384.5" font-size="11.6" font-weight="500" fill="#293431">Proxy2World</text>
 </a>
 <a class="metro-tchip" data-pw="mbr" href="https://arxiv.org/abs/2609.34221" target="_blank" rel="noopener">
 <title>WorldWeave: Growing Persistent Geometric Worlds for Video Generation</title>
-<rect class="m-pill-bg" x="941.0" y="426.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/zju.png" x="948.0" y="436.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="450.5" font-size="11.6" font-weight="500" fill="#293431">WorldWeave</text>
+<rect class="m-pill-bg" x="941.0" y="409.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/zju.png" x="948.0" y="419.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="433.5" font-size="11.6" font-weight="500" fill="#293431">WorldWeave</text>
 </a>
 <a class="metro-tchip" data-pw="mfus" href="https://arxiv.org/abs/2610.29200" target="_blank" rel="noopener">
 <title>NeuralSRender: G-Buffer Guided Video Diffusion for Sim-to-Real Rendering</title>
-<rect class="m-pill-bg" x="1159.0" y="426.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/whu.png" x="1166.0" y="436.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="450.5" font-size="11.6" font-weight="500" fill="#293431">NeuralSRender</text>
+<rect class="m-pill-bg" x="1159.0" y="409.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/whu.png" x="1166.0" y="419.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="433.5" font-size="11.6" font-weight="500" fill="#293431">NeuralSRender</text>
 </a>
 <a class="metro-tchip" data-pw="mctx" href="https://arxiv.org/abs/2608.13929" target="_blank" rel="noopener">
 <title>RGBX-Next: Towards Realistic Generative Rendering from G-Buffers</title>
-<rect class="m-pill-bg" x="1377.0" y="426.8" width="208.0" height="38.5" rx="6" fill="#EAEFF4" stroke="#526F91" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/ucsb.png" x="1384.0" y="436.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="450.5" font-size="11.6" font-weight="500" fill="#293431">RGBX-Next</text>
+<rect class="m-pill-bg" x="1377.0" y="409.8" width="208.0" height="38.5" rx="6" fill="#EAEFF4" stroke="#526F91" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/ucsb.png" x="1384.0" y="419.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="433.5" font-size="11.6" font-weight="500" fill="#293431">RGBX-Next</text>
 </a>
 <a class="metro-tchip" data-pw="mfus" href="https://arxiv.org/abs/2610.27999" target="_blank" rel="noopener">
 <title>Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds</title>
-<rect class="m-pill-bg" x="941.0" y="560.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/skywork.png" x="948.0" y="570.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="584.5" font-size="11.6" font-weight="700" fill="#293431">Matrix-Game 4.0</text>
+<rect class="m-pill-bg" x="941.0" y="529.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/skywork.png" x="948.0" y="539.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="553.5" font-size="11.6" font-weight="700" fill="#293431">Matrix-Game 4.0</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/" target="_blank" rel="noopener">
 <title>StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render</title>
-<rect class="m-pill-bg" x="1159.0" y="560.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/nvidia.png" x="1166.0" y="570.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="584.5" font-size="11.6" font-weight="500" fill="#293431">StreamRender-H3</text>
+<rect class="m-pill-bg" x="1159.0" y="529.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/nvidia.png" x="1166.0" y="539.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="553.5" font-size="11.6" font-weight="500" fill="#293431">StreamRender-H3</text>
 </a>
 <a class="metro-tchip" data-pw="mfus" href="https://assets.vast-eden.ai/assets/edenlive/EdenLive-tech-report.pdf" target="_blank" rel="noopener">
 <title>EdenLive: Real-Time Generative Rendering from Any Visual Reference</title>
-<rect class="m-pill-bg" x="1377.0" y="560.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/vast.png" x="1384.0" y="570.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="584.5" font-size="11.6" font-weight="700" fill="#293431">EdenLive</text>
+<rect class="m-pill-bg" x="1377.0" y="529.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/vast.png" x="1384.0" y="539.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="553.5" font-size="11.6" font-weight="700" fill="#293431">EdenLive</text>
 </a>
 <a class="metro-tchip" data-pw="mctx" href="https://arxiv.org/abs/2610.40607" target="_blank" rel="noopener">
 <title>Fight World Model: Customizable Combat through Visual Interaction Proxies</title>
-<rect class="m-pill-bg" x="941.0" y="613.8" width="208.0" height="38.5" rx="6" fill="#EAEFF4" stroke="#526F91" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/oxford.png" x="948.0" y="623.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="637.5" font-size="11.6" font-weight="500" fill="#293431">Fight World Model</text>
+<rect class="m-pill-bg" x="941.0" y="576.8" width="208.0" height="38.5" rx="6" fill="#EAEFF4" stroke="#526F91" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/oxford.png" x="948.0" y="586.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="600.5" font-size="11.6" font-weight="500" fill="#293431">Fight World Model</text>
 </a>
-<a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2611.25838" target="_blank" rel="noopener">
-<title>ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds</title>
-<rect class="m-pill-bg" x="1159.0" y="613.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/ustc.png" x="1166.0" y="623.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="637.5" font-size="11.6" font-weight="700" fill="#293431">ContextRenderer</text>
+<a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2610.28630" target="_blank" rel="noopener">
+<title>SolarRenderer: Few-Step Generative Reference Rendering</title>
+<rect class="m-pill-bg" x="1159.0" y="576.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/showlab.png" x="1166.0" y="586.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="600.5" font-size="11.6" font-weight="500" fill="#293431">SolarRenderer-C.</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2611.19247" target="_blank" rel="noopener">
 <title>GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models</title>
-<rect class="m-pill-bg" x="1377.0" y="613.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/tencent.png" x="1384.0" y="623.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="637.5" font-size="11.6" font-weight="700" fill="#293431">GameWM</text>
+<rect class="m-pill-bg" x="1377.0" y="576.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/tencent.png" x="1384.0" y="586.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="600.5" font-size="11.6" font-weight="700" fill="#293431">GameWM</text>
+</a>
+<a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2611.25838" target="_blank" rel="noopener">
+<title>ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds</title>
+<rect class="m-pill-bg" x="1159.0" y="623.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/ustc.png" x="1166.0" y="633.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="647.5" font-size="11.6" font-weight="500" fill="#293431">ContextRenderer</text>
 </a>
 <a class="metro-tchip" data-pw="mfus" href="https://arxiv.org/abs/2610.40339" target="_blank" rel="noopener">
 <title>Wizard: Manipulate Any World in Real Time via Agentic Control</title>
-<rect class="m-pill-bg" x="941.0" y="695.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/tencent.png" x="948.0" y="705.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="719.5" font-size="11.6" font-weight="700" fill="#293431">Wizard</text>
+<rect class="m-pill-bg" x="941.0" y="697.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/tencent.png" x="948.0" y="707.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="721.5" font-size="11.6" font-weight="700" fill="#293431">Wizard</text>
 </a>
 <a class="metro-tchip" data-pw="mbr" href="https://arxiv.org/abs/2609.26458" target="_blank" rel="noopener">
 <title>Code Plans, Diffusion Renders: Open-Ended Generative World Modeling</title>
-<rect class="m-pill-bg" x="1159.0" y="695.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/ustc.png" x="1166.0" y="705.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="719.5" font-size="11.6" font-weight="500" fill="#293431">CoDeR</text>
+<rect class="m-pill-bg" x="1159.0" y="697.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/ustc.png" x="1166.0" y="707.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="721.5" font-size="11.6" font-weight="500" fill="#293431">CoDeR</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2610.26811" target="_blank" rel="noopener">
 <title>State World Models: Execute the Rules, Generate the Pixels</title>
-<rect class="m-pill-bg" x="1377.0" y="695.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/thu.png" x="1384.0" y="705.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="719.5" font-size="11.6" font-weight="500" fill="#293431">Stateful Harness</text>
+<rect class="m-pill-bg" x="1377.0" y="697.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/thu.png" x="1384.0" y="707.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="721.5" font-size="11.6" font-weight="500" fill="#293431">Stateful Harness</text>
 </a>
 <a class="metro-tchip" data-pw="mbr" href="https://arxiv.org/abs/2609.10540" target="_blank" rel="noopener">
 <title>Programmable World Model</title>
-<rect class="m-pill-bg" x="941.0" y="748.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/alaya.png" x="948.0" y="758.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="772.5" font-size="11.6" font-weight="500" fill="#293431">Programmable WM</text>
+<rect class="m-pill-bg" x="941.0" y="744.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/alaya.png" x="948.0" y="754.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="768.5" font-size="11.6" font-weight="500" fill="#293431">Programmable WM</text>
 </a>
 <a class="metro-tchip" data-pw="mxat" href="https://arxiv.org/abs/2610.36371" target="_blank" rel="noopener">
 <title>BoxWorld: Let World Engines Control and Video Generators Render</title>
-<rect class="m-pill-bg" x="1159.0" y="748.8" width="208.0" height="38.5" rx="6" fill="#EAF0EE" stroke="#5A7C74" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/ubc.png" x="1166.0" y="758.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="772.5" font-size="11.6" font-weight="500" fill="#293431">BoxWorld</text>
+<rect class="m-pill-bg" x="1159.0" y="744.8" width="208.0" height="38.5" rx="6" fill="#EAF0EE" stroke="#5A7C74" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/ubc.png" x="1166.0" y="754.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="768.5" font-size="11.6" font-weight="500" fill="#293431">BoxWorld</text>
 </a>
 <a class="metro-tchip" data-pw="mctx" href="https://arxiv.org/abs/2610.12374" target="_blank" rel="noopener">
 <title>AgentGarten: Code Worlds for Evolving Agents</title>
-<rect class="m-pill-bg" x="1377.0" y="748.8" width="208.0" height="38.5" rx="6" fill="#EAEFF4" stroke="#526F91" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/mirros.png" x="1384.0" y="758.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="772.5" font-size="11.6" font-weight="500" fill="#293431">AgentGarten</text>
+<rect class="m-pill-bg" x="1377.0" y="744.8" width="208.0" height="38.5" rx="6" fill="#EAEFF4" stroke="#526F91" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/mirros.png" x="1384.0" y="754.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="768.5" font-size="11.6" font-weight="500" fill="#293431">AgentGarten</text>
 </a>
 <a class="metro-tchip" data-pw="mnr" href="https://arxiv.org/abs/2610.21283" target="_blank" rel="noopener">
 <title>Mallea: Building, Steering, and Memorizing Worlds with Coding Agent</title>
-<rect class="m-pill-bg" x="941.0" y="801.8" width="208.0" height="38.5" rx="6" fill="#F2F3F3" stroke="#AEB3B2" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/pku.png" x="948.0" y="811.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="825.5" font-size="11.6" font-weight="500" fill="#293431">Mallea</text>
+<rect class="m-pill-bg" x="941.0" y="791.8" width="208.0" height="38.5" rx="6" fill="#F2F3F3" stroke="#AEB3B2" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/pku.png" x="948.0" y="801.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="815.5" font-size="11.6" font-weight="500" fill="#293431">Mallea</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://github.com/TingtingLiao/streaming-code-world-model" target="_blank" rel="noopener">
 <title>Streaming Code World Model</title>
-<rect class="m-pill-bg" x="1159.0" y="801.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/mbzuai.png" x="1166.0" y="811.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="825.5" font-size="11.6" font-weight="500" fill="#293431">Streaming CWM</text>
+<rect class="m-pill-bg" x="1159.0" y="791.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/mbzuai.png" x="1166.0" y="801.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="815.5" font-size="11.6" font-weight="500" fill="#293431">Streaming CWM</text>
 </a>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2611.22925" target="_blank" rel="noopener">
 <title>Code World Model 2.0: Towards Infinite Controllable Video Generation</title>
-<rect class="m-pill-bg" x="1377.0" y="801.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/inclusionai.png" x="1384.0" y="811.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="825.5" font-size="11.6" font-weight="700" fill="#293431">CWM 2.0</text>
+<rect class="m-pill-bg" x="1377.0" y="791.8" width="208.0" height="38.5" rx="6" fill="#F5EFE6" stroke="#AD803B" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/inclusionai.png" x="1384.0" y="801.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="815.5" font-size="11.6" font-weight="700" fill="#293431">CWM 2.0</text>
 </a>
 <a class="metro-tchip" data-pw="mbr" href="https://arxiv.org/abs/2611.01543" target="_blank" rel="noopener">
 <title>GSExplorer: Interactive World Generation with a Persistent 3D Gaussian World State</title>
-<rect class="m-pill-bg" x="941.0" y="883.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/hkust.png" x="948.0" y="893.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="970.0" y="907.5" font-size="11.6" font-weight="500" fill="#293431">GSExplorer</text>
+<rect class="m-pill-bg" x="941.0" y="874.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/hkust.png" x="948.0" y="884.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="970.0" y="898.5" font-size="11.6" font-weight="500" fill="#293431">GSExplorer</text>
 </a>
 <a class="metro-tchip" data-pw="mbr" href="https://arxiv.org/abs/2610.32381" target="_blank" rel="noopener">
 <title>UniWorld: A Unified World Model for Real-Time Visual World Simulation</title>
-<rect class="m-pill-bg" x="1159.0" y="883.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/fudan.png" x="1166.0" y="893.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="907.5" font-size="11.6" font-weight="500" fill="#293431">UniWorld</text>
+<rect class="m-pill-bg" x="1159.0" y="874.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/fudan.png" x="1166.0" y="884.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="898.5" font-size="11.6" font-weight="500" fill="#293431">UniWorld</text>
 </a>
 <a class="metro-tchip" data-pw="mxat" href="https://arxiv.org/abs/2611.07867" target="_blank" rel="noopener">
 <title>PlayGen2: Learning Real-Time Playable Worlds with Explicit 3D State</title>
-<rect class="m-pill-bg" x="1377.0" y="883.8" width="208.0" height="38.5" rx="6" fill="#EAF0EE" stroke="#5A7C74" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/cuhk.png" x="1384.0" y="893.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1406.0" y="907.5" font-size="11.6" font-weight="700" fill="#293431">PlayGen2</text>
+<rect class="m-pill-bg" x="1377.0" y="874.8" width="208.0" height="38.5" rx="6" fill="#EAF0EE" stroke="#5A7C74" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/cuhk.png" x="1384.0" y="884.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1406.0" y="898.5" font-size="11.6" font-weight="700" fill="#293431">PlayGen2</text>
 </a>
 <a class="metro-tchip" data-pw="implicit" href="https://arxiv.org/abs/2608.13546" target="_blank" rel="noopener">
 <title>Alaya-EVOKE: From Linear-Scaling Supervision to Endless World</title>
