@@ -650,17 +650,17 @@
 <circle cx="900.0" cy="331.5" r="3.0" fill="#AD803B"/>
 <rect x="710.0" y="315.8" width="170.0" height="31.5" rx="5" fill="#FFFFFF" stroke="#AD803B" stroke-opacity="0.58" stroke-width="1.05"/>
 <text x="795.0" y="334.2" text-anchor="middle" font-size="9.9" font-style="italic" fill="#46534F">appearance slot &amp; H3 ref. seq.</text>
-<rect x="934.0" y="168.0" width="658.0" height="306.0" rx="10" fill="#FFFFFF" stroke="#806886" stroke-opacity="0.72" stroke-width="1.6"/>
+<rect x="934.0" y="168.0" width="658.0" height="286.0" rx="10" fill="#FFFFFF" stroke="#806886" stroke-opacity="0.72" stroke-width="1.6"/>
 <text x="948.0" y="194.0" font-size="15.2" font-weight="700" fill="#5F4964">T3a Clip Renderers · Pre-Fixed Structure (12 representative)</text>
 <line x1="1492.0" y1="190.0" x2="1522.0" y2="190.0" stroke="#806886" stroke-width="5.2"/><text x="1528.0" y="197.0" font-size="14" font-weight="700" fill="#5F4964">3a</text>
-<text x="948.0" y="225.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Executable code &amp; programmable proxies</text>
-<text x="948.0" y="360.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Engine buffers, 3D scaffolds &amp; simulators</text>
-<rect x="934.0" y="490.0" width="658.0" height="441.0" rx="10" fill="#FFFFFF" stroke="#806886" stroke-opacity="0.72" stroke-width="1.6"/>
-<text x="948.0" y="516.0" font-size="15.2" font-weight="700" fill="#5F4964">T3b Stream &amp; Stateful Renderers (18 representative)</text>
-<line x1="1492.0" y1="512.0" x2="1522.0" y2="512.0" stroke="#806886" stroke-width="5.2"/><line x1="1493.0" y1="512.0" x2="1521.0" y2="512.0" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3"/><text x="1528.0" y="519.0" font-size="14" font-weight="700" fill="#5F4964">3b</text>
-<text x="948.0" y="547.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Interactive game engines &amp; live structure streams</text>
-<text x="948.0" y="682.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Coding agents &amp; executable rule harnesses</text>
-<text x="948.0" y="870.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Persistent world state &amp; rolling geometric streams</text>
+<text x="948.0" y="223.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Executable code &amp; programmable proxies</text>
+<text x="948.0" y="348.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Engine buffers, 3D scaffolds &amp; simulators</text>
+<rect x="934.0" y="467.0" width="658.0" height="466.0" rx="10" fill="#FFFFFF" stroke="#806886" stroke-opacity="0.72" stroke-width="1.6"/>
+<text x="948.0" y="491.0" font-size="15.2" font-weight="700" fill="#5F4964">T3b Stream &amp; Stateful Renderers (19 representative)</text>
+<line x1="1492.0" y1="487.0" x2="1522.0" y2="487.0" stroke="#806886" stroke-width="5.2"/><line x1="1493.0" y1="487.0" x2="1521.0" y2="487.0" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3"/><text x="1528.0" y="494.0" font-size="14" font-weight="700" fill="#5F4964">3b</text>
+<text x="948.0" y="518.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Interactive game engines &amp; live structure streams</text>
+<text x="948.0" y="687.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Coding agents &amp; executable rule harnesses</text>
+<text x="948.0" y="861.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Persistent world state &amp; rolling geometric streams</text>
 <rect x="934.0" y="947.0" width="658.0" height="133.0" rx="10" fill="#F2F6FA" stroke="#526F91" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="948.0" y="970.0" font-size="14.6" font-weight="700" fill="#3C5877">Contrasting Route: Implicit End-to-End WMs (Aug–Nov, Ch. 9)</text>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2608.25927" target="_blank" rel="noopener">
@@ -900,11 +900,11 @@
 <text x="712.0" y="1150.0" text-anchor="middle" font-size="14" font-weight="700" fill="#293431">Jan '26</text>
 <line x1="863.0" y1="1115.0" x2="863.0" y2="1131.0" stroke="#697471" stroke-width="1.3"/>
 <text x="863.0" y="1150.0" text-anchor="middle" font-size="14" font-weight="700" fill="#293431">Jul '26</text>
-<text x="1263.0" y="1150.0" text-anchor="middle" font-size="14.2" font-weight="700" fill="#5F4964">Aug – Mid-Nov 2026 Terminal (chip colours match pathways in b)</text>
+<text x="1263.0" y="1150.0" text-anchor="middle" font-size="14.2" font-weight="700" fill="#5F4964">Aug – Nov 2026 Terminal (chip colours match pathways in b)</text>
 <rect x="8.0" y="1168.0" width="1592.0" height="228.0" rx="11" fill="#FFFFFF" stroke="#D6D0C3" stroke-width="1.4"/>
-<text x="24.0" y="1192.0" font-size="16.5" font-weight="700" fill="#293431">b. Injection pathways (all 50 Tier-3 systems)</text>
+<text x="24.0" y="1192.0" font-size="16.5" font-weight="700" fill="#293431">b. Injection pathways (all 51 Tier-3 systems)</text>
 <rect x="24.0" y="1208.0" width="340.0" height="31.0" rx="7" fill="#F2ECF4" stroke="#B6A3BC" stroke-width="1.1"/>
-<text x="194.0" y="1229.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#5F4964">32 since mid-Aug '26 · 18 in October alone</text>
+<text x="194.0" y="1229.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#5F4964">33 since mid-Aug '26 · 18 in October alone</text>
 <g class="metro-pw-legend" data-pw="mfus" style="cursor:pointer;">
 <rect x="24.0" y="1257.0" width="17.5" height="13.5" rx="3" fill="#806886" stroke="rgba(0,0,0,0.18)" stroke-width="0.8"/>
 <text x="47.0" y="1269.5" font-size="13.5" fill="#293431">Input or feature fusion (16)</text>
@@ -915,7 +915,7 @@
 </g>
 <g class="metro-pw-legend" data-pw="mh3" style="cursor:pointer;">
 <rect x="24.0" y="1289.0" width="17.5" height="13.5" rx="3" fill="#AD803B" stroke="rgba(0,0,0,0.18)" stroke-width="0.8"/>
-<text x="47.0" y="1301.5" font-size="13.5" fill="#293431">MiniMax-H3 ref. seq. (12)</text>
+<text x="47.0" y="1301.5" font-size="13.5" fill="#293431">MiniMax-H3 ref. seq. (13)</text>
 </g>
 <g class="metro-pw-legend" data-pw="mctx" style="cursor:pointer;">
 <rect x="298.0" y="1289.0" width="17.5" height="13.5" rx="3" fill="#526F91" stroke="rgba(0,0,0,0.18)" stroke-width="0.8"/>
@@ -1008,14 +1008,15 @@
 <rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1297.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
 <rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1284.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
 <rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1271.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mbr" x="1476.5" y="1258.4" width="27" height="11.6" rx="2.2" fill="#C6B9C9" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mxat" x="1476.5" y="1245.4" width="27" height="11.6" rx="2.2" fill="#5A7C74" stroke="#fff" stroke-width="0.9"/>
-<text x="1490.0" y="1240.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#293431">6</text>
+<rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1258.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mbr" x="1476.5" y="1245.4" width="27" height="11.6" rx="2.2" fill="#C6B9C9" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mxat" x="1476.5" y="1232.4" width="27" height="11.6" rx="2.2" fill="#5A7C74" stroke="#fff" stroke-width="0.9"/>
+<text x="1490.0" y="1227.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#293431">7</text>
 <text x="1490.0" y="1344.0" text-anchor="middle" font-size="13.2" font-weight="500" fill="#293431">Nov</text>
 <path d="M 1226.0 1190.0 L 1226.0 1181.0 L 1506.0 1181.0 L 1506.0 1190.0" fill="none" stroke="#5F4964" stroke-width="1.4"/>
-<text x="1220.0" y="1188.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#5F4964">Late-2026 surge (32) →</text>
+<text x="1220.0" y="1188.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#5F4964">Late-2026 surge (33) →</text>
 <path d="M 595.0 1355.0 L 595.0 1362.0 L 865.0 1362.0 L 865.0 1355.0" fill="none" stroke="#8C9693" stroke-width="1.2"/>
 <text x="730.0" y="1380.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4E5B57">2025 (6)</text>
 <path d="M 907.0 1355.0 L 907.0 1362.0 L 1506.0 1362.0 L 1506.0 1355.0" fill="none" stroke="#7A6082" stroke-width="1.2"/>
-<text x="1206.5" y="1380.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">2026 (44)</text>
+<text x="1206.5" y="1380.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">2026 (45)</text>
 </svg>
