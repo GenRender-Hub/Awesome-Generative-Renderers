@@ -1,217 +1,383 @@
+<div align="center">
+
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-346-4E6E91?style=flat-square)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-54-785C84?style=flat-square)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=flat-square)](#evaluation-benchmarks)
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-346-4E6E91?style=flat-square)](docs/references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls)
 
-Curated research catalog and interactive companion for the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synchronized directly from the paper's verified bibliography and LaTeX tables: **346 cited works**, **72 compared systems** (`27` pre-fixed T3a, `27` streamed/stateful T3b, `18` reference-conditioned T1–T2), and **30 evaluation benchmarks**.
-
-**Interactive Survey Hub & Searchable Library:** [genrender-hub.github.io](https://genrender-hub.github.io/) · **Contact:** [xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)
-
-**Contents:** [Specification Ladder](#specification-ladder) · [Streaming Runtime Snapshot](#streaming-runtime-snapshot) · [Tier 3b (27)](#tier-3b-streamed--stateful-renderers) · [Tier 3a (27)](#tier-3a-pre-fixed-clip-renderers) · [Backbones & T1–T2](#base-backbones--reference-lineage) · [Benchmarks (30)](#evaluation-benchmarks) · [Data & Contributing](#machine-readable-data--contributing) · [Citation](#citation)
+</div>
 
 ![External specification in generative video rendering](docs/assets/teaser.png)
 
-## Specification Ladder
+## Overview
 
-Frontier video generation is shifting from open-ended content invention toward **faithful conditional rendering**: scene layout, identity, rules, and timing move upstream into external specifications, leaving the video model to preserve what is specified and synthesize omitted visual detail.
+Frontier video generation is shifting from open-ended content invention toward **faithful conditional rendering**: scene layout, identity, physics, rules, and timing move upstream into external specifications (prompts, reference images, 3D proxies, game engines, and simulators), leaving the video model to preserve what is specified and render the remaining visual detail.
 
-| Tier | Upstream Specification | Precision | Timing | Authority |
-|---|---|---|---|---|
-| **T0** | Text prompt / rewritten caption | Described | Input-dependent | Generator interprets |
-| **T1** | Subject reference portraits + text | Exemplified | Input-dependent | Generator interprets |
-| **T2** | Multimodal references & extracted controls | Exemplified / aligned | Input-dependent | Generator interprets |
-| **T3a** | Externally constructed structure (clay, G-buffers, code, sim) | Frame-aligned | **Pre-fixed** before sampling | External clip specification |
-| **T3b** | Externally constructed structure from live engine / agent | Frame-aligned | **Streamed** chunk by chunk | External evolving state |
+This repository curates the living paper list accompanying our survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond***—tracking **54 Tier-3 structure-conditioned renderers**, **18 representative reference-conditioned systems**, **30 evaluation benchmarks**, and **346 verified references**.
 
-> **Timing vs. speed:** The **T3a / T3b** boundary is defined by whether $S_{1:T}$ is pre-fixed before sampling or streamed causally from an evolving state, not by wall-clock FPS.
+* **Interactive Survey Hub & Searchable Library:** [genrender-hub.github.io](https://genrender-hub.github.io/)
+* **One-Stop BibTeX Collection:** [`docs/references.bib`](docs/references.bib) (346 verified entries — every `BibTeX` badge below jumps directly to its entry)
+* **Machine-Readable Tables:** [`data/systems.csv`](data/systems.csv) · [`data/benchmarks.csv`](data/benchmarks.csv) · [`docs/data/catalog.json`](docs/data/catalog.json)
+* **Maintainers & Contributions:** Maintained by [Xinye Li](https://asdfo123.github.io/) ([xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)) and the survey team. Missing a paper or spotted a metric update? [Open an issue](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml) or submit a Pull Request.
 
-## Streaming Runtime Snapshot
+## Table of Contents
 
-Reported throughput, latency, and peak memory across streaming renderers (as reported in each paper's own hardware, resolution, and measurement boundary; not directly comparable across rows).
+- [1. Streamed & Stateful Generative Renderers (Tier 3b)](#1-streamed--stateful-generative-renderers-tier-3b)
+  - [1.1 Interactive Game Engines & Live Structure Streams](#11-interactive-game-engines--live-structure-streams)
+  - [1.2 Coding Agents & Executable Rule Harnesses](#12-coding-agents--executable-rule-harnesses)
+  - [1.3 Explicit 3D State & Learned-State Renderers](#13-explicit-3d-state--learned-state-renderers)
+- [2. Pre-Fixed Clip Generative Renderers (Tier 3a)](#2-pre-fixed-clip-generative-renderers-tier-3a)
+  - [2.1 Executable Code & Programmable Proxies](#21-executable-code--programmable-proxies)
+  - [2.2 G-Buffers, Intrinsic Rendering & 4D Scaffolds](#22-g-buffers-intrinsic-rendering--4d-scaffolds)
+  - [2.3 Simulators, Physics & Coarse-to-Real Proxies](#23-simulators-physics--coarse-to-real-proxies)
+- [3. Reference & Multimodal Conditioning (Tiers 1–2 & Products)](#3-reference--multimodal-conditioning-tiers-12--products)
+  - [3.1 Commercial Multi-Reference & Clay-Proxy Platforms](#31-commercial-multi-reference--clay-proxy-platforms)
+  - [3.2 Subject & Multimodal Reference Lineage](#32-subject--multimodal-reference-lineage)
+- [4. Streaming Distillation, Codecs & Serving Infrastructure](#4-streaming-distillation-codecs--serving-infrastructure)
+  - [4.1 Causal Training & Few-Step Distillation](#41-causal-training--few-step-distillation)
+  - [4.2 Streaming Codecs, Pixel-Space Heads & Serving](#42-streaming-codecs-pixel-space-heads--serving)
+- [5. Evaluation Benchmarks](#5-evaluation-benchmarks)
+  - [5.1 Stage 1: Specification Construction](#51-stage-1-specification-construction)
+  - [5.2 Stage 2: Specification Rendering](#52-stage-2-specification-rendering)
+  - [5.3 Stage 3: Final Video & Interactive World Models](#53-stage-3-final-video--interactive-world-models)
+- [6. Contrasting Paradigms](#6-contrasting-paradigms)
+  - [6.1 Implicit End-to-End Video World Models](#61-implicit-end-to-end-video-world-models)
+  - [6.2 Code-Native Video & Procedural 3D Worlds](#62-code-native-video--procedural-3d-worlds)
+- [7. Related Surveys & Roadmaps](#7-related-surveys--roadmaps)
+- [8. Citation](#8-citation)
 
-| System | Resolution | Hardware | Steps | Throughput (boundary) | Latency (definition) | Memory |
-|---|---|---|---|---|---|---|
-| [Matrix-Game 4.0](https://arxiv.org/abs/2610.27999) | 864×480 | 1×RTX 5090 | 1 / 2 | 83.4 (1-step) / ≈57 (2-step) FPS (steady-state model) | 112 ms keypress-to-frame at 60 FPS game loop (1-step) | 18.2 GiB |
-| ↳ same | 864×480 | RTX 5080 / 5070 Ti | 1 | 67 / 58 FPS (fixed prompts) | NR | 12.8 / 10.9 GiB |
-| [EdenLive 5B](https://assets.vast-eden.ai/assets/edenlive/EdenLive-tech-report.pdf) | 832×480 | 1×H100 | 4 | 73.52 FPS (encode + DiT + decode + transfer) | First chunk 826 ms; input-to-display ≈2 chunks | 28.5 GiB |
-| ↳ EdenLive 5B / 14B | 704p / 480p | 1 / 8×H100 | 4 | 29.80 / 26.76 FPS (same boundary) | First chunk 1162 / 1714 ms | 36.8 / 50.8 GiB |
-| [M2R](https://arxiv.org/abs/2611.32445) | 1280×704 | 1×GB200 | 2 | 41.1 FPS (FastVAE decoder; 19.2 FPS with the Wan2.2 VAE) | 0.19 s from an input to the first frame it affects | 33.6 GiB |
-| [AgentGarten](https://arxiv.org/abs/2610.12374) | 832×480 | 1×H100 | 4 | >35 FPS (incl. encode, decode, transfer) | ≈878 ms | NR |
-| [Magpie](https://arxiv.org/abs/2608.27168) | 1280×768 | 1×H100 | 3 | 32.2 FPS compute (620 ms / 20-frame chunk) | ≈1.55 s end-to-end (0.83 s prep + 0.1 s + 0.62 s) | ≈34 GB |
-| [AlayaRenderer-Flash](https://arxiv.org/abs/2607.18703) | 832×448 | 1×H200 | 4 | 31.54 FPS (encode + DiT + decode); 30 FPS loop | NR | 16.2 GB |
-| [SolarRenderer](https://arxiv.org/abs/2610.28630) | 1344×768 | 1 GPU | 4 | Bidir. 158 frames in ≈209 s; causal "up to 28 FPS" | NR | NR |
-| [MemoRenderer](https://arxiv.org/abs/2611.37359) | 832×480 | 1×H100 | 4 | 25.95 FPS (condition processing to CPU RGB; TinyVAE) | NR | NR |
-| [Wizard](https://arxiv.org/abs/2610.40339) | 832×480 | NR | 2 | 20 FPS | NR | NR |
-| [BoxWorld](https://arxiv.org/abs/2610.36371) | 832×480 | NR (H100 base) | 4 | 20.7 FPS (matching LongLive ) | NR | NR |
-| [UniWorld](https://arxiv.org/abs/2610.32381) | 960×544 | 8×H100 | 8 | 14.47 FPS steady state (DiT only; 14 FPS target) | First window 21.1 s (DiT only, 345 fr.) | 9.0 + 7.0 GiB |
-| [RealWonder](https://arxiv.org/abs/2603.05449) | 832×480 | 1×H200 | 4 | 13.2 FPS interactive physics + DiT | 0.73 s action to outcome; <100 ms/fr.; ≈13.5 s initial 3D recon. | NR |
-| [PlayGen2](https://arxiv.org/abs/2611.07867) | 160×120 | MacBook M4 Pro | 4 / 8 | 6.19 / 4.98 FPS serial (Doom state + neural render) | 161 / 201 ms backend per frame | NR |
-| [StreamRender-H3](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) | 1344×768 | 8×GB200 | 2 | 218 ms two-step DiT per streaming step; VAE decode 23.8 ms per 2 latent frames (720p, 1×GB200) | ≈517 ms (2.56 FPS on 8×H100) | NR |
-| [Code World Model 2.0](https://arxiv.org/abs/2611.22925) | 1344×768 | 8 GPUs (Ulysses-8) | 4 | 18.0 FPS steady-state, 1.82× over 9.9 FPS (TAE + DiT + causal VAE) | 930 ms steady-state chunk period (vs. 1770 ms) | NR |
-| [GameWM (33B)](https://arxiv.org/abs/2611.19247) | 1280×704 | 8×H200 | 4 | 13–18 FPS latent rollout (0.94–1.30 s / 17-fr. chunk) | First chunk 3.1 s (incl. 2.2 s KV prefill; offline VAE) | NR |
-| [Streaming CWM](https://github.com/TingtingLiao/streaming-code-world-model) | 1344×768 | 1×H200 | 4 | 5.1 s per 0.71 s chunk (sub-real-time) | ≈10.2 s | 123 GB |
-| [FrameDiffuser](https://arxiv.org/abs/2512.16670) | NR | 1×RTX 4090 | 10 | ≈1 FPS | NR | NR |
+---
 
-## Tier 3b: Streamed & Stateful Renderers
+## 1. Streamed & Stateful Generative Renderers (Tier 3b)
 
-All **27** surveyed systems where externally constructed structure streams or updates across stateful turns.
+Systems where externally constructed structure streams chunk by chunk or updates across interactive turns from an evolving world state.
 
-| System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |
-|---|---|---|---|---|---|
-| [FrameDiffuser](https://arxiv.org/abs/2512.16670) | 2025 | Geometry, materials, lighting | 9 G-buffer ch. + irradiance, prev. frame | ControlNet + LoRA | ≈1 FPS |
-| [RealWonder](https://arxiv.org/abs/2603.05449) | 2026 | 3D forces, rigid/fluid physics | Sim. optical flow + coarse RGB, image | Flow concat. + LoRA | Yes (13 FPS) |
-| [AlayaRenderer-Flash](https://arxiv.org/abs/2607.18703) | 2026 | Geometry, PBR materials | 5 G-buffers, switchable prompt | Channel concat. | Yes (32 FPS) |
-| [Closing the Loop](https://arxiv.org/abs/2607.21848) | 2026 | Scene geometry, camera poses | Engine depth, camera poses, KV loop | Causal VACE + attn. bias | Yes |
-| [Magpie](https://arxiv.org/abs/2608.27168) | 2026 | Layout, rules, state, motion | White-box RGB, init. frame + prompt | History x-attn. | Yes (1.55 s) |
-| [Programmable WM](https://arxiv.org/abs/2609.10540) | 2026 | Entities, states, rules, camera | ID / sem. / dir. maps, cam., 1st frame | Spatial ControlNet | No |
-| [LynnReal-Omni](https://arxiv.org/abs/2609.15863) | 2026 | Scene renders, multimodal refs. | Typed 3D renders, image/audio refs., text | Typed H3 sequence | Flash var. |
-| [CoDeR](https://arxiv.org/abs/2609.26458) | 2026 | Executable world rules & multi-agent | White-box Canny + depth, text, reg. obs. | ControlNet + LoRA (H3) | No |
-| [AgentGarten](https://arxiv.org/abs/2610.12374) | 2026 | Scene program, interactive state | Depth or normals, ref. frame, text | In-context seq. concat. | Yes (>35 FPS) |
-| [EdenLive](https://assets.vast-eden.ai/assets/edenlive/EdenLive-tech-report.pdf) | 2026 | Game state, layout, live events | Proxy as DINOv3 features, 1st frame, text | Feature ch. concat. | Yes (74 FPS) |
-| [Mallea](https://arxiv.org/abs/2610.21283) | 2026 | Object rules, edits, user steering | White-box + depth/edges, obj. tex. mem. | NR | No |
-| [Stateful Harness](https://arxiv.org/abs/2610.26811) | 2026 | Hidden state, combat/quest rules | 3D preview clip, 1st frame, compiled text | Frozen H3 video ref. | No |
-| [Matrix-Game 4.0](https://arxiv.org/abs/2610.27999) | 2026 | Rules, state, layout, motion, cam. | Low-poly RGB, dyn. caption, mem. frames | 148-ch. patch concat. | Yes (83 FPS) |
-| [DeXplicit](https://arxiv.org/abs/2610.30781) | 2026 | Hand actions → metric 3D state | Projected 3D point scaffold, history | Scaffold fusion (2-step) | Yes |
-| [UniWorld](https://arxiv.org/abs/2610.32381) | 2026 | Rolling depth trajectory, edits | Windowed depth latents, ref. image, text | H3 ControlNet-Union | Yes (14+ FPS) |
-| [BoxWorld](https://arxiv.org/abs/2610.36371) | 2026 | Object boxes, attributes, status | Per-frame 2D boxes + status tokens, text | Box-masked x-attn. | Yes (21 FPS) |
-| [Wizard](https://arxiv.org/abs/2610.40339) | 2026 | Geometry, skeletons, combat state | Height/slot/depth proxy, char. refs. | Concat. + ref. + masks | Yes (20 FPS) |
-| [Fight World Model](https://arxiv.org/abs/2610.40607) | 2026 | Hit resolution, HP, skill windows | Fighter boxes, action stripes, HP, refs. | Gated token concat. | No |
-| [GSExplorer](https://arxiv.org/abs/2611.01543) | 2026 | Persistent SLAM-updated 3DGS | 3DGS multimodal renders + relative rays | Adapter + ray branch | No |
-| [PlayGen2](https://arxiv.org/abs/2611.07867) | 2026 | Occupancy grid + entity 3D states | Projected depth, semantics, 4 RGB frames | Scene/history x-attn. | No (6.2 FPS) |
-| [StreamRender-H3](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) | 2026 | Track map, physics, racing rules | 13-class semantic stream, ref., narration | H3 ref. + DMD | Yes (8 GPUs) |
-| [Streaming CWM](https://github.com/TingtingLiao/streaming-code-world-model) | 2026 | Driving state, layout, camera | CWM depth+semantic proxy, 1st frame | H3 ref. + LoRA | No (5.1 s) |
-| [GameWM](https://arxiv.org/abs/2611.19247) | 2026 | Rules, state, layout, hit timing | DUV, depth, sem., capsule, sheet, 1st | H3 ref. / prefix + LoRA | Yes (13–18 FPS) |
-| [Code World Model 2.0](https://arxiv.org/abs/2611.22925) | 2026 | Scene state, multi-gran. motion, cam. | Coarse/fine proxies, 1st frame, text | H3 ref. + ProForcing | Yes (18 FPS) |
-| [ContextRenderer](https://arxiv.org/abs/2611.25838) | 2026 | Game state, interactions, style shifts | Multi-format proxy, dyn. text, subject refs. | Shared-RoPE seq. (H3/Wan) | No |
-| [M2R](https://arxiv.org/abs/2611.32445) | 2026 | Meshes, object poses, agent boxes | Flat-shaded mesh proxy, 1st frame, text, keys | Additive proxy embed. + surface KV memory | Yes (41 FPS) |
-| [MemoRenderer](https://arxiv.org/abs/2611.37359) | 2026 | Scene state, geometry, instance identity | Normal, instance, world/canon. coord. maps, 1st frame, text | Ch. concat. + instance KV bank (geom. retrieval) | Yes (26 FPS) |
+### 1.1 Interactive Game Engines & Live Structure Streams
 
-## Tier 3a: Pre-Fixed Clip Renderers
+* **Matrix-Game 4.0** (2026), *"Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.27999-b31b1b.svg)](https://arxiv.org/abs/2610.27999) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L60-L68) · `83 FPS`
+  - *Inputs:* Low-poly RGB, dyn. caption, mem. frames | *Injection:* 148-ch. patch concat.
+* **EdenLive** (2026), *"EdenLive: Real-Time Generative Rendering from Any Visual Reference"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://assets.vast-eden.ai/assets/edenlive/EdenLive-tech-report.pdf) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L937-L944) · `74 FPS`
+  - *Inputs:* Proxy as DINOv3 features, 1st frame, text | *Injection:* Feature ch. concat.
+* **M2R** (2026), *"A Mesh to Remember: Persistent Appearance for Interactive Video Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.32445-b31b1b.svg)](https://arxiv.org/abs/2611.32445) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L110-L118) · `41 FPS`
+  - *Inputs:* Flat-shaded mesh proxy, 1st frame, text, keys | *Injection:* Additive proxy embed. + surface KV memory
+* **MemoRenderer** (2026), *"MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.37359-b31b1b.svg)](https://arxiv.org/abs/2611.37359) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L100-L108) · `26 FPS`
+  - *Inputs:* Normal, instance, world/canon. coord. maps, 1st frame, text | *Injection:* Ch. concat. + instance KV bank (geom. retrieval)
+* **GameWM** (2026), *"GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.19247-b31b1b.svg)](https://arxiv.org/abs/2611.19247) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L80-L88) · `13–18 FPS`
+  - *Inputs:* DUV, depth, sem., capsule, sheet, 1st | *Injection:* H3 ref. / prefix + LoRA
+* **Code World Model 2.0** (2026), *"Code World Model 2.0: Towards Infinite Controllable Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.22925-b31b1b.svg)](https://arxiv.org/abs/2611.22925) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L50-L58) · `18 FPS`
+  - *Inputs:* Coarse/fine proxies, 1st frame, text | *Injection:* H3 ref. + ProForcing
+* **ContextRenderer** (2026), *"ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.25838-b31b1b.svg)](https://arxiv.org/abs/2611.25838) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L90-L98)
+  - *Inputs:* Multi-format proxy, dyn. text, subject refs. | *Injection:* Shared-RoPE seq. (H3/Wan)
+* **StreamRender-H3** (2026), *"StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L349-L356) · `8 GPUs`
+  - *Inputs:* 13-class semantic stream, ref., narration | *Injection:* H3 ref. + DMD
+* **AlayaRenderer-Flash** (2026), *"Generative World Renderer at the Speed of Play"*. [![arXiv](https://img.shields.io/badge/arXiv-2607.18703-b31b1b.svg)](https://arxiv.org/abs/2607.18703) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L730-L738) · `32 FPS`
+  - *Inputs:* 5 G-buffers, switchable prompt | *Injection:* Channel concat.
+* **Magpie** (2026), *"Magpie: Real-Time World Renderer for Interactive Games"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.27168-b31b1b.svg)](https://arxiv.org/abs/2608.27168) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2069-L2077) · `1.55 s`
+  - *Inputs:* White-box RGB, init. frame + prompt | *Injection:* History x-attn.
+* **Fight World Model** (2026), *"Fight World Model: Customizable Combat through Visual Interaction Proxies"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.40607-b31b1b.svg)](https://arxiv.org/abs/2610.40607) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L329-L337)
+  - *Inputs:* Fighter boxes, action stripes, HP, refs. | *Injection:* Gated token concat.
+* **RealWonder** (2026), *"RealWonder: Real-Time Physical Action-Conditioned Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2603.05449-b31b1b.svg)](https://arxiv.org/abs/2603.05449) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L720-L728) · `13 FPS`
+  - *Inputs:* Sim. optical flow + coarse RGB, image | *Injection:* Flow concat. + LoRA
+* **FrameDiffuser** (2025), *"FrameDiffuser: G-Buffer-Conditioned Diffusion for Neural Forward Frame Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2512.16670-b31b1b.svg)](https://arxiv.org/abs/2512.16670) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L710-L718) · `≈1 FPS`
+  - *Inputs:* 9 G-buffer ch. + irradiance, prev. frame | *Injection:* ControlNet + LoRA
 
-All **27** surveyed systems where externally constructed structure is fixed per clip before sampling.
+### 1.2 Coding Agents & Executable Rule Harnesses
 
-| System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Variant |
-|---|---|---|---|---|---|
-| [Diffusion as Shader](https://arxiv.org/abs/2501.03847) | 2025 | 3D mesh, motion, camera | 3D point-tracking video, first frame | Channel concat. | No |
-| [DiffusionRenderer](https://arxiv.org/abs/2501.18590) | 2025 | Geometry, PBR materials, light | 5 G-buffers, env. map | Concat. + light x-attn. | No |
-| [Cosmos-Transfer1](https://arxiv.org/abs/2503.14492) | 2025 | Segmentation, depth, edges | Multimodal control videos, text | Modality branches | No |
-| [ControlHair](https://arxiv.org/abs/2509.21541) | 2025 | Strand physics, wind, motion | Simulated hair maps, portrait | Conv. + DiT LoRA | No |
-| [X2Video](https://arxiv.org/abs/2510.08530) | 2025 | Geometry, PBR intrinsics, light | 5 intrinsic channels, ref. image, text | Input fusion + hybrid attn. | No |
-| [VerseCrafter](https://arxiv.org/abs/2601.05138) | 2026 | Static cloud + 3DGS paths | Rendered 4D control maps, text | GeoAdapter branch | No |
-| [Coarse-to-Real](https://arxiv.org/abs/2601.22301) | 2026 | Urban layout, trajectories | Coarse CG as DINOv3 features, text | Additive features | No |
-| [RealMaster](https://arxiv.org/abs/2603.23462) | 2026 | Scene geometry, dynamics, IDs | Engine RGB render, text | IC-LoRA token concat. | No |
-| [Gen. World Renderer](https://arxiv.org/abs/2604.02329) | 2026 | Geometry, surface materials | 5 G-buffers, text | Channel concat. | No |
-| [DriveCtrl](https://arxiv.org/abs/2605.15116) | 2026 | Road layout, agent dynamics | Simulator depth, style ref., text | Dual-noise Fun-Control | No |
-| [ProxyUp](https://arxiv.org/abs/2607.03732) | 2026 | Foreground physics / motion | Coarse proxy RGB + fg. mask, text | Training-free inv. | No |
-| [LightCrafter](https://arxiv.org/abs/2607.08016) | 2026 | Relit PBR geometry & light | Relit PBR proxy video, text | Proxy latent fusion | No |
-| [VideoCoCo](https://arxiv.org/abs/2607.27380) | 2026 | Physics-consistent 3D scene | Blender clay draft video, text | Draft video editor | No |
-| [DAR](https://arxiv.org/abs/2608.00094) | 2026 | Animated mesh, camera path | Neural 4D G-buffer, Plucker rays, ref. | Widened cam. branch + LoRA | No |
-| [RGBX-Next](https://arxiv.org/abs/2608.13929) | 2026 | Geometry, materials, irradiance | G-buffers, irradiance, text | Typed seq. concat. | Stream var. |
-| [Code World Model](https://arxiv.org/abs/2608.25927) | 2026 | World state, rules, camera | Depth + semantic-ID proxy, anchor, text | H3 ref. + LoRA | No |
-| [WorldWeave](https://arxiv.org/abs/2609.34221) | 2026 | Metric terrain, placed 3D assets | Queried metric depth + mask, style ref. | Depth adapter (H3) | No |
-| [Proxy2World](https://arxiv.org/abs/2609.35023) | 2026 | Coarse layout, camera path | Proxy depth, camera, first frame | Hybrid early denoising | No |
-| [GenCine](https://arxiv.org/abs/2610.02180) | 2026 | 3D handles, camera trajectory | Handle ID + 3D world-pos. maps, image | Guidance branch + LoRA | No |
-| [Code Video Model](https://code-video-model.github.io/tech_report.pdf) | 2026 | Layout, motion, physics, camera | Three.js proxy video, ref. image | H3 early-step (25%), TF | No |
-| [BodyBridge](https://arxiv.org/abs/2610.24436) | 2026 | Road geometry + articulated VRUs | Depth + SMPL correspondence + masks | Cosmos body branch | No |
-| [SolarRenderer](https://arxiv.org/abs/2610.28630) | 2026 | Layout, geometry, bodies, camera | Any structural video, optional 1st frame | H3 ref. + r384 LoRA | Causal var. |
-| [NeuralSRender](https://arxiv.org/abs/2610.29200) | 2026 | Driving geometry & materials | 5 G-buffers, weather/time text | Projector + 2-stage LoRA | No |
-| [AnyGameRenderer](https://arxiv.org/abs/2610.31466) | 2026 | Entities, layout, game timing | Crude gameplay RGB, style ref., text | H3 ref. + LoRA | No |
-| [Video-Coder](https://arxiv.org/abs/2611.09894) | 2026 | Multi-turn 3D scene & motion | Blender white-box draft video, text | Frozen H3 ref. pathway | No |
-| [CoCode-World](https://arxiv.org/abs/2611.15602) | 2026 | Shared 3D scene, 2-player cams. & IDs | Paired 3D proxy videos, joint ref., text | H3 2-view ref. + LoRA | No |
-| [Eidetic CWM](https://arxiv.org/abs/2611.28878) | 2026 | Static code scene, camera route | Gray proxy + 3DGS appearance render, recent frames, text | H3 ref. blocks + LoRA | No |
+* **Wizard** (2026), *"Wizard: Manipulate Any World in Real Time via Agentic Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.40339-b31b1b.svg)](https://arxiv.org/abs/2610.40339) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L946-L954) · `20 FPS`
+  - *Inputs:* Height/slot/depth proxy, char. refs. | *Injection:* Concat. + ref. + masks
+* **AgentGarten** (2026), *"AgentGarten: Code Worlds for Evolving Agents"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.12374-b31b1b.svg)](https://arxiv.org/abs/2610.12374) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L966-L974) · `>35 FPS`
+  - *Inputs:* Depth or normals, ref. frame, text | *Injection:* In-context seq. concat.
+* **BoxWorld** (2026), *"BoxWorld: Let World Engines Control and Video Generators Render"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.36371-b31b1b.svg)](https://arxiv.org/abs/2610.36371) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L70-L78) · `21 FPS`
+  - *Inputs:* Per-frame 2D boxes + status tokens, text | *Injection:* Box-masked x-attn.
+* **Programmable WM** (2026), *"Programmable World Model"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.10540-b31b1b.svg)](https://arxiv.org/abs/2609.10540) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L30-L38)
+  - *Inputs:* ID / sem. / dir. maps, cam., 1st frame | *Injection:* Spatial ControlNet
+* **CoDeR** (2026), *"Code Plans, Diffusion Renders: Open-Ended Generative World Modeling"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.26458-b31b1b.svg)](https://arxiv.org/abs/2609.26458) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L40-L48)
+  - *Inputs:* White-box Canny + depth, text, reg. obs. | *Injection:* ControlNet + LoRA (H3)
+* **Mallea** (2026), *"Mallea: Building, Steering, and Memorizing Worlds with Coding Agent"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.21283-b31b1b.svg)](https://arxiv.org/abs/2610.21283) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L976-L984)
+  - *Inputs:* White-box + depth/edges, obj. tex. mem. | *Injection:* NR
+* **Stateful Harness** (2026), *"State World Models: Execute the Rules, Generate the Pixels"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.26811-b31b1b.svg)](https://arxiv.org/abs/2610.26811) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L956-L964)
+  - *Inputs:* 3D preview clip, 1st frame, compiled text | *Injection:* Frozen H3 video ref.
+* **Streaming CWM** (2026), *"Streaming Code World Model"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://github.com/TingtingLiao/streaming-code-world-model) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L986-L993) · `5.1 s`
+  - *Inputs:* CWM depth+semantic proxy, 1st frame | *Injection:* H3 ref. + LoRA
+* **LynnReal-Omni** (2026), *"LynnReal-Omni: Native multi-modal Video Generation for Agentic Visual Workflows"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.15863-b31b1b.svg)](https://arxiv.org/abs/2609.15863) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2523-L2531) · `Flash var.`
+  - *Inputs:* Typed 3D renders, image/audio refs., text | *Injection:* Typed H3 sequence
 
-## Base Backbones & Reference Lineage
+### 1.3 Explicit 3D State & Learned-State Renderers
 
-<details>
-<summary><strong>Base video backbones across all 54 Tier-3 renderers</strong> (click to expand)</summary>
+* **GSExplorer** (2026), *"GSExplorer: Interactive World Generation with a Persistent 3D Gaussian World State"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.01543-b31b1b.svg)](https://arxiv.org/abs/2611.01543) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L995-L1003)
+  - *Inputs:* 3DGS multimodal renders + relative rays | *Injection:* Adapter + ray branch
+* **UniWorld** (2026), *"UniWorld: A Unified World Model for Real-Time Visual World Simulation"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.32381-b31b1b.svg)](https://arxiv.org/abs/2610.32381) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2359-L2367) · `14+ FPS`
+  - *Inputs:* Windowed depth latents, ref. image, text | *Injection:* H3 ControlNet-Union
+* **PlayGen2** (2026), *"PlayGen2: Learning Real-Time Playable Worlds with Explicit 3D State"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.07867-b31b1b.svg)](https://arxiv.org/abs/2611.07867) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1005-L1013) · `6.2 FPS`
+  - *Inputs:* Projected depth, semantics, 4 RGB frames | *Injection:* Scene/history x-attn.
+* **DeXplicit** (2026), *"DeXplicit: Making Physical State Explicit in Dexterous Manipulation World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.30781-b31b1b.svg)](https://arxiv.org/abs/2610.30781) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1800-L1808) · `Real-time`
+  - *Inputs:* Projected 3D point scaffold, history | *Injection:* Scaffold fusion (2-step)
+* **Closing the Loop** (2026), *"Closing the Loop: Training-Free Revisit Consistency for Autoregressive Generative Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2607.21848-b31b1b.svg)](https://arxiv.org/abs/2607.21848) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2425-L2433) · `Real-time`
+  - *Inputs:* Engine depth, camera poses, KV loop | *Injection:* Causal VACE + attn. bias
 
-| Backbone Family | Native Conditioning Interface | Surveyed Tier-3 Renderers |
-|---|---|---|
-| **Wan family** | Control latents in Fun-Control ; VACE context blocks ; camera adapters | ControlHair , VerseCrafter , Coarse-to-Real , RealWonder , RealMaster , Gen. World Renderer , DriveCtrl , ProxyUp , AlayaRenderer-Flash , Closing the Loop , DAR , RGBX-Next , Magpie , Proxy2World , GenCine , EdenLive , Matrix-Game 4.0 , NeuralSRender , DeXplicit (VACE / Causal-rCM), BoxWorld (via LongLive ), Wizard , Fight World Model , GSExplorer , GameWM (5B/14B) , ContextRenderer (5B/14B) , MemoRenderer (1.3B) |
-| **MiniMax-H3 (33B)** | Unified Ref2VA sequence; H3 ControlNet-Union / LoRA adapters | Code World Model , Streaming CWM , LynnReal-Omni , CoDeR , WorldWeave , Code Video Model , Stateful Harness , SolarRenderer , AnyGameRenderer , UniWorld , Video-Coder , StreamRender-H3 , CoCode-World , GameWM (33B) , Code World Model 2.0 , ContextRenderer (33B) , Eidetic CWM |
-| **Cosmos family** | Modality-specific control branches; UND/GEN sequence towers | Cosmos-Transfer1 , AgentGarten , BodyBridge , M2R (Cosmos3-Nano, 8B) |
-| **CogVideoX / SVD / SD** | Latent channel concat., ControlNet, or hybrid self-attention | Diffusion as Shader , LightCrafter (CogVideoX); DiffusionRenderer (SVD); X2Video , FrameDiffuser (SD) |
-| **LingBot-World** | Dedicated camera conditioning branch | Programmable World Model |
-| **Trained from scratch** | – | PlayGen2 (cross-attending to depth/semantic projections of a learned explicit state) |
-| **Other / undisclosed** | Draft-conditioned video editor; undisclosed | VideoCoCo (OmniWeaving editor); Mallea (undisclosed) |
+---
 
-</details>
+## 2. Pre-Fixed Clip Generative Renderers (Tier 3a)
 
-<details>
-<summary><strong>Tiers 1–2: Reference &amp; compositional lineage (18 representative systems)</strong> (click to expand)</summary>
+Systems where externally constructed structure (code, clay previs, G-buffers, or simulator rollouts) is finalized per clip before sampling.
 
-| System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |
-|---|---|---|---|---|---|
-| [CustomCrafter](https://arxiv.org/abs/2408.13239) | 2025 | Subject identity (T1) | Subject photos, prompt | Staged subject LoRA | No |
-| [ConsisID](https://arxiv.org/abs/2411.17440) | 2024 | Human facial identity (T1) | Face reference + keypoints, prompt | Low/high-freq. adapters | No |
-| [PersonalVideo](https://arxiv.org/abs/2411.17048) | 2024 | Human identity (T1) | ID portrait(s), prompt | Late-step ID adapter | No |
-| [DreamVideo-2](https://arxiv.org/abs/2410.13830) | 2024 | Subject + box trajectory (T1/T2) | Subject image, 2D box masks, prompt | Box-masked ref. attn. | No |
-| [Movie Weaver](https://arxiv.org/abs/2502.07802) | 2025 | Multi-concept cast (T2) | Face/body/animal refs., anchored text | Concept anchor tokens | No |
-| [Phantom](https://arxiv.org/abs/2502.11079) | 2025 | Single/multi-subject look (T1/T2) | Reference images, prompt | MMDiT window concat. | No |
-| [CINEMA](https://arxiv.org/abs/2503.10391) | 2025 | Multi-subject cast & roles (T2) | 1–6 RGBA entity images, prompt | MLLM-guided conditioning | No |
-| [Concat-ID](https://arxiv.org/abs/2503.14151) | 2025 | Single/multi-identity (T1/T2) | VAE-encoded face images, prompt | 3D self-attn. seq. concat. | No |
-| [SkyReels-A2](https://arxiv.org/abs/2504.02436) | 2025 | Characters, props, bg. (T2) | Multi-element images, prompt | Joint image-text embed. | No |
-| [HunyuanCustom](https://arxiv.org/abs/2505.04512) | 2025 | Subject + audio/video cues (T2) | Ref. images, audio, driving video, text | LLaVA + AudioNet + patch | No |
-| [MAGREF](https://arxiv.org/abs/2505.23742) | 2025 | Multi-subject appearance (T2) | Region-masked subject refs., prompt | Masked ch. concat. | No |
-| [TalkingMachines](https://arxiv.org/abs/2506.03099) | 2025 | Live dialogue audio (T2) | Portrait image, streaming speech audio | Local-window audio x-attn. | Yes |
-| [OmniHuman-1.5](https://arxiv.org/abs/2508.19209) | 2025 | Script & gesture plan (T2) | Portrait, speech audio, MLLM plan | MMDiT audio/ref. branches | No |
-| [Kling-Avatar](https://arxiv.org/abs/2509.09595) | 2025 | Multimodal shot blueprint (T2) | Portrait, Whisper audio, blueprint | Audio x-attn. + blueprint | No |
-| [BindWeave](https://arxiv.org/abs/2510.00438) | 2026 | Subjects, roles, relations (T2) | Subject images, relational prompt | Qwen2.5-VL → DiT MLP | No |
-| [Kaleido](https://arxiv.org/abs/2510.18573) | 2025 | Multi-subject appearance (T2) | Multiple subject images, prompt | Reference RoPE (R-RoPE) | No |
-| [Kling-Omni](https://arxiv.org/abs/2512.16776) | 2025 | Multimodal context (T2) | Text, images, video references | Shifted-window asym. attn. | No |
-| [Custom Forcing](https://arxiv.org/abs/2610.02914) | 2026 | Streaming subject identity (T1) | 5 subject anchor images, prompt | Persistent KV + DVA/ACG | Yes |
+### 2.1 Executable Code & Programmable Proxies
 
-</details>
+* **Code World Model** (2026), *"Code World Model: Coding Agent as World Brain"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.25927-b31b1b.svg)](https://arxiv.org/abs/2608.25927) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L20-L28)
+  - *Inputs:* Depth + semantic-ID proxy, anchor, text | *Injection:* H3 ref. + LoRA
+* **Code Video Model** (2026), *"Code Video Model: Conditioning Video Generation on Code"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://code-video-model.github.io/tech_report.pdf) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L368-L375)
+  - *Inputs:* Three.js proxy video, ref. image | *Injection:* H3 early-step (25%), TF
+* **Video-Coder** (2026), *"Video-Coder: Reinforcing Agentic Coding for Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.09894-b31b1b.svg)](https://arxiv.org/abs/2611.09894) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L877-L885)
+  - *Inputs:* Blender white-box draft video, text | *Injection:* Frozen H3 ref. pathway
+* **SolarRenderer** (2026), *"SolarRenderer: Few-Step Generative Reference Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.28630-b31b1b.svg)](https://arxiv.org/abs/2610.28630) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L130-L138) · `Causal var.`
+  - *Inputs:* Any structural video, optional 1st frame | *Injection:* H3 ref. + r384 LoRA
+* **AnyGameRenderer** (2026), *"AnyGameRenderer: Entity-Consistent Generative Rendering Across Games and an Entity-Level Benchmark"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.31466-b31b1b.svg)](https://arxiv.org/abs/2610.31466) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L358-L366)
+  - *Inputs:* Crude gameplay RGB, style ref., text | *Injection:* H3 ref. + LoRA
+* **CoCode-World** (2026), *"CoCode-World: Shared 3D Proxy Representation for Multi-Player World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.15602-b31b1b.svg)](https://arxiv.org/abs/2611.15602) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L120-L128)
+  - *Inputs:* Paired 3D proxy videos, joint ref., text | *Injection:* H3 2-view ref. + LoRA
+* **Eidetic CWM** (2026), *"Eidetic Code World Model"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.28878-b31b1b.svg)](https://arxiv.org/abs/2611.28878) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2582-L2590)
+  - *Inputs:* Gray proxy + 3DGS appearance render, recent frames, text | *Injection:* H3 ref. blocks + LoRA
+* **VideoCoCo** (2026), *"VideoCoCo: Code-as-CoT for Physically-Consistent Video Generation via an Agentic Dual-Engine System"*. [![arXiv](https://img.shields.io/badge/arXiv-2607.27380-b31b1b.svg)](https://arxiv.org/abs/2607.27380) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L437-L445)
+  - *Inputs:* Blender clay draft video, text | *Injection:* Draft video editor
 
-## Evaluation Benchmarks
+### 2.2 G-Buffers, Intrinsic Rendering & 4D Scaffolds
 
-**30 benchmarks** grouped by pipeline stage: specification construction (Stage 1), rendering a given specification (Stage 2), and final video or interactive system (Stage 3).
+* **DiffusionRenderer** (2025), *"DiffusionRenderer: Neural Inverse and Forward Rendering with Video Diffusion Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2501.18590-b31b1b.svg)](https://arxiv.org/abs/2501.18590) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L641-L649)
+  - *Inputs:* 5 G-buffers, env. map | *Injection:* Concat. + light x-attn.
+* **Diffusion as Shader** (2025), *"Diffusion as Shader: 3D-aware Video Diffusion for Versatile Video Generation Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2501.03847-b31b1b.svg)](https://arxiv.org/abs/2501.03847) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L631-L639)
+  - *Inputs:* 3D point-tracking video, first frame | *Injection:* Channel concat.
+* **DAR** (2026), *"Video Models as Native 4D Renderers: World-Grounded Conditioning from Animated Mesh"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.00094-b31b1b.svg)](https://arxiv.org/abs/2608.00094) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L10-L18)
+  - *Inputs:* Neural 4D G-buffer, Plucker rays, ref. | *Injection:* Widened cam. branch + LoRA
+* **RGBX-Next** (2026), *"RGBX-Next: Towards Realistic Generative Rendering from G-Buffers"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.13929-b31b1b.svg)](https://arxiv.org/abs/2608.13929) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L927-L935) · `Stream var.`
+  - *Inputs:* G-buffers, irradiance, text | *Injection:* Typed seq. concat.
+* **X2Video** (2025), *"X2Video: Adapting Diffusion Models for Multimodal Controllable Neural Video Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2510.08530-b31b1b.svg)](https://arxiv.org/abs/2510.08530) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1154-L1162)
+  - *Inputs:* 5 intrinsic channels, ref. image, text | *Injection:* Input fusion + hybrid attn.
+* **Gen. World Renderer** (2026), *"Generative World Renderer"*. [![arXiv](https://img.shields.io/badge/arXiv-2604.02329-b31b1b.svg)](https://arxiv.org/abs/2604.02329) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L700-L708)
+  - *Inputs:* 5 G-buffers, text | *Injection:* Channel concat.
+* **NeuralSRender** (2026), *"NeuralSRender: G-Buffer Guided Video Diffusion for Sim-to-Real Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.29200-b31b1b.svg)](https://arxiv.org/abs/2610.29200) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L299-L307)
+  - *Inputs:* 5 G-buffers, weather/time text | *Injection:* Projector + 2-stage LoRA
+* **LightCrafter** (2026), *"LightCrafter: PBR-Conditioned Video Diffusion Refinement for Controllable and Consistent Relighting"*. [![arXiv](https://img.shields.io/badge/arXiv-2607.08016-b31b1b.svg)](https://arxiv.org/abs/2607.08016) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L3401-L3409)
+  - *Inputs:* Relit PBR proxy video, text | *Injection:* Proxy latent fusion
+* **VerseCrafter** (2026), *"VerseCrafter: Dynamic Realistic Video World Model with 4D Geometric Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2601.05138-b31b1b.svg)](https://arxiv.org/abs/2601.05138) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L681-L689)
+  - *Inputs:* Rendered 4D control maps, text | *Injection:* GeoAdapter branch
+* **GenCine** (2026), *"Generative Cinematographer: Composing Camera and Object Motion in 3D"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.02180-b31b1b.svg)](https://arxiv.org/abs/2610.02180) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L887-L895)
+  - *Inputs:* Handle ID + 3D world-pos. maps, image | *Injection:* Guidance branch + LoRA
 
-| Benchmark | Stage | Target | Breakdown | Cases |
-|---|---|---|---|---|
-| [3DCodeBench](https://arxiv.org/abs/2606.01057) | Stage 1: Specification Construction | GT mesh, renders | 2 tracks | 212 |
-| [Code4Scene](https://arxiv.org/abs/2609.36777) | Stage 1: Specification Construction | Checklist; GT | 2 tasks | 170 |
-| [4DCodeBench](https://arxiv.org/abs/2610.03715) | Stage 1: Specification Construction | Video; 4D GT | 2 sets | 200 |
-| [BVB](https://arxiv.org/abs/2609.15478) | Stage 1: Specification Construction | Video & QA | 1 task | 288 |
-| [CodeCap-Bench](https://arxiv.org/abs/2610.37341) | Stage 1: Specification Construction | Video, focal pts. | 5 cat. | 323 |
-| [CineRecon](https://arxiv.org/abs/2610.16577) | Stage 1: Specification Construction | Video; checklists | 3 settings | 360 |
-| [MAVEBench](https://arxiv.org/abs/2611.22464) | Stage 1: Specification Construction | Cam., mask, depth | 3 axes | 50 |
-| [VibePrevisBench](https://arxiv.org/abs/2611.15789) | Stage 1: Specification Construction | Hidden facts | 4 briefs | 242 |
-| [PROWBench](https://arxiv.org/abs/2610.02205) | Stage 2: Rendering | Engine log | 5 subsets | 170 |
-| [WorldDraft](https://arxiv.org/abs/2611.16217) | Stage 2: Rendering | Sim. state; prompt | 48 worlds | 432 |
-| [ProxyGenBench](https://arxiv.org/abs/2611.34457) | Stage 2: Rendering | Checklists; inputs | 3 tasks | 312 |
-| [RenderBench](https://arxiv.org/abs/2610.08684) | Stage 2: Rendering | Real target video | 2 tracks | 12 |
-| [ProxyBench](https://arxiv.org/abs/2609.35023) | Stage 2: Rendering | Input path; proxy | – | 300 |
-| [OmniVBench](https://arxiv.org/abs/2609.22069) | Stage 2: Rendering | Ref. checklists | 7 families | 813 |
-| [PAI-Bench-C](https://arxiv.org/abs/2512.01989) | Stage 2: Rendering | Source controls | 5 controls | 600 |
-| [WYD](https://arxiv.org/abs/2503.04666) | Stage 2: Rendering | Video, mask, pose | 9 cat. | 1,544 |
-| [VBench](https://arxiv.org/abs/2311.17982) | Stage 3: Final Video / System | Prompt, labels | 16 dims | ~100 |
-| [VBench-2.0](https://arxiv.org/abs/2503.21755) | Stage 3: Final Video / System | Expected outcomes | 18 dims | ~70 |
-| [WorldScore](https://arxiv.org/abs/2504.00983) | Stage 3: Final Video / System | Path, objects | 2 types | 3,000 |
-| [Orbia](https://arxiv.org/abs/2610.20693) | Stage 3: Final Video / System | RGB-D; 1st visit | 2 lengths | 720 |
-| [StrideWorld](https://arxiv.org/abs/2611.24408) | Stage 3: Final Video / System | GT depth; stride | 6 actions | 140 |
-| [GAUGE](https://arxiv.org/abs/2608.05948) | Stage 3: Final Video / System | Real trajectories | 5 tasks | 9 |
-| [RigidBench](https://arxiv.org/abs/2608.15555) | Stage 3: Final Video / System | Sim. rollout | 5 tasks | 100 |
-| [WMEval](https://arxiv.org/abs/2610.33894) | Stage 3: Final Video / System | Unity rollout, logs | 6 dims | 9 |
-| [StreamEval](https://arxiv.org/abs/2610.28402) | Stage 3: Final Video / System | Checkpoint oracles | 5 tasks | 300 |
-| [WBench](https://arxiv.org/abs/2605.25874) | Stage 3: Final Video / System | Path; 1st frame | 4 types | 289 |
-| [WorldMark](https://arxiv.org/abs/2604.21686) | Stage 3: Final Video / System | Flow; past frames | 2 views | 500 |
-| [PlayWorld](https://arxiv.org/abs/2608.13552) | Stage 3: Final Video / System | Yes/no rubric | – | 171 |
-| [StateBench](https://arxiv.org/abs/2609.03673) | Stage 3: Final Video / System | Annotated state | 3 types | 200 |
-| [Visual Shell Game](https://arxiv.org/abs/2608.30692) | Stage 3: Final Video / System | Simulated ball | – | 64 |
+### 2.3 Simulators, Physics & Coarse-to-Real Proxies
 
-## Machine-Readable Data & Contributing
+* **Cosmos-Transfer1** (2025), *"Cosmos-Transfer1: Conditional World Generation with Adaptive Multimodal Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2503.14492-b31b1b.svg)](https://arxiv.org/abs/2503.14492) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L661-L669)
+  - *Inputs:* Multimodal control videos, text | *Injection:* Modality branches
+* **ControlHair** (2025), *"ControlHair: Synergizing Physics Simulator and Video Diffusion for Controllable Dynamic Hair Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2509.21541-b31b1b.svg)](https://arxiv.org/abs/2509.21541) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L671-L679)
+  - *Inputs:* Simulated hair maps, portrait | *Injection:* Conv. + DiT LoRA
+* **Coarse-to-Real** (2026), *"Coarse-to-Real: Generative Rendering for Populated Dynamic Scenes"*. [![arXiv](https://img.shields.io/badge/arXiv-2601.22301-b31b1b.svg)](https://arxiv.org/abs/2601.22301) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2329-L2337)
+  - *Inputs:* Coarse CG as DINOv3 features, text | *Injection:* Additive features
+* **RealMaster** (2026), *"RealMaster: Lifting Rendered Scenes into Photorealistic Video"*. [![arXiv](https://img.shields.io/badge/arXiv-2603.23462-b31b1b.svg)](https://arxiv.org/abs/2603.23462) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2339-L2347)
+  - *Inputs:* Engine RGB render, text | *Injection:* IC-LoRA token concat.
+* **DriveCtrl** (2026), *"DriveCtrl: Conditioned Sim-to-Real Driving Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2605.15116-b31b1b.svg)](https://arxiv.org/abs/2605.15116) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L3381-L3389)
+  - *Inputs:* Simulator depth, style ref., text | *Injection:* Dual-noise Fun-Control
+* **ProxyUp** (2026), *"ProxyUp: Training-Free Proxy-Conditioned Video Generation for Controllable Dynamics"*. [![arXiv](https://img.shields.io/badge/arXiv-2607.03732-b31b1b.svg)](https://arxiv.org/abs/2607.03732) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2349-L2357)
+  - *Inputs:* Coarse proxy RGB + fg. mask, text | *Injection:* Training-free inv.
+* **WorldWeave** (2026), *"WorldWeave: Growing Persistent Geometric Worlds for Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.34221-b31b1b.svg)](https://arxiv.org/abs/2609.34221) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L917-L925)
+  - *Inputs:* Queried metric depth + mask, style ref. | *Injection:* Depth adapter (H3)
+* **Proxy2World** (2026), *"Proxy2World: Learning to Generate Worlds From Lightweight Proxies without Seeing Them"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.35023-b31b1b.svg)](https://arxiv.org/abs/2609.35023) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L907-L915)
+  - *Inputs:* Proxy depth, camera, first frame | *Injection:* Hybrid early denoising
+* **BodyBridge** (2026), *"BodyBridge: Grounded Body Layers for Sim-to-Real Translation of Vulnerable Road Users"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.24436-b31b1b.svg)](https://arxiv.org/abs/2610.24436) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L897-L905)
+  - *Inputs:* Depth + SMPL correspondence + masks | *Injection:* Cosmos body branch
 
-All tables in this repository are exported in machine-readable formats for downstream analysis:
+---
 
-- [`data/systems.csv`](data/systems.csv) — all 72 compared systems across tiers 1–3
-- [`data/benchmarks.csv`](data/benchmarks.csv) — all 30 evaluation benchmarks
-- [`docs/data/catalog.json`](docs/data/catalog.json) — unified JSON catalog backing [genrender-hub.github.io](https://genrender-hub.github.io/)
-- [`docs/references.bib`](docs/references.bib) — complete verified BibTeX (346 entries)
+## 3. Reference & Multimodal Conditioning (Tiers 1–2 & Products)
 
-To add a new generative renderer, streaming system, or adherence benchmark—or to report a factual correction—please [open an issue](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml), submit a Pull Request, or email [xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk).
+### 3.1 Commercial Multi-Reference & Clay-Proxy Platforms
 
-## Citation
+* **Seedance 2.5** (2026), *"One-Take Creation, Flexible Referencing: Introducing Seedance 2.5"* — native clay render + multimodal references. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1-L8)
+* **Kling 4.0** (2026), *"Kling 4.0 vs 3.0: What's Different in the New Model?"* — white-box video as spatial/motion reference. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://kling.ai/blog/kling-4-vs-3) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2020-L2027)
+* **MiniMax-H3** (2026), *"MiniMax H3: Model Card"* — 33B Ref2VA backbone powering 14 surveyed Tier-3 renderers. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://huggingface.co/MiniMaxAI/MiniMax-H3) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L553-L559)
+* **NVIDIA DLSS 5** (2026), *"NVIDIA DLSS 5 Delivers AI-Powered Breakthrough in Visual Fidelity for Games"* — real-time neural rendering layer over rasterized game frames. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://nvidianews.nvidia.com/news/nvidia-dlss-5-delivers-ai-powered-breakthrough-in-visual-fidelity-for-games) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L691-L698)
+* **Veo 3.1** (2026), *"Use Reference Images to Guide Video Generation (Veo)"* — multi-reference image conditioning. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/use-reference-images-to-guide-video-generation) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L516-L523)
+* **VACE** (2025), *"VACE: All-in-One Video Creation and Editing"* — unified video condition unit for reference & structural masks. [![arXiv](https://img.shields.io/badge/arXiv-2503.07598-b31b1b.svg)](https://arxiv.org/abs/2503.07598) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L651-L659)
+
+### 3.2 Subject & Multimodal Reference Lineage
+
+* **CustomCrafter** (2025), *"CustomCrafter: Customized Video Generation with Preserving Motion and Concept Composition Abilities"*. [![arXiv](https://img.shields.io/badge/arXiv-2408.13239-b31b1b.svg)](https://arxiv.org/abs/2408.13239) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L456-L464)
+  - *Inputs:* Subject photos, prompt | *Injection:* Staged subject LoRA
+* **ConsisID** (2024), *"Identity-Preserving Text-to-Video Generation by Frequency Decomposition"*. [![arXiv](https://img.shields.io/badge/arXiv-2411.17440-b31b1b.svg)](https://arxiv.org/abs/2411.17440) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L466-L474)
+  - *Inputs:* Face reference + keypoints, prompt | *Injection:* Low/high-freq. adapters
+* **PersonalVideo** (2024), *"PersonalVideo: High ID-Fidelity Video Customization without Dynamic and Semantic Degradation"*. [![arXiv](https://img.shields.io/badge/arXiv-2411.17048-b31b1b.svg)](https://arxiv.org/abs/2411.17048) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1203-L1211)
+  - *Inputs:* ID portrait(s), prompt | *Injection:* Late-step ID adapter
+* **DreamVideo-2** (2024), *"DreamVideo-2: Zero-Shot Subject-Driven Video Customization with Precise Motion Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2410.13830-b31b1b.svg)](https://arxiv.org/abs/2410.13830) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1213-L1221)
+  - *Inputs:* Subject image, 2D box masks, prompt | *Injection:* Box-masked ref. attn.
+* **Movie Weaver** (2025), *"Movie Weaver: Tuning-Free Multi-Concept Video Personalization with Anchored Prompts"*. [![arXiv](https://img.shields.io/badge/arXiv-2502.07802-b31b1b.svg)](https://arxiv.org/abs/2502.07802) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1233-L1241)
+  - *Inputs:* Face/body/animal refs., anchored text | *Injection:* Concept anchor tokens
+* **Phantom** (2025), *"Phantom: Subject-consistent video generation via cross-modal alignment"*. [![arXiv](https://img.shields.io/badge/arXiv-2502.11079-b31b1b.svg)](https://arxiv.org/abs/2502.11079) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L476-L484)
+  - *Inputs:* Reference images, prompt | *Injection:* MMDiT window concat.
+* **CINEMA** (2025), *"CINEMA: Coherent Multi-Subject Video Generation via MLLM-Based Guidance"*. [![arXiv](https://img.shields.io/badge/arXiv-2503.10391-b31b1b.svg)](https://arxiv.org/abs/2503.10391) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1273-L1281)
+  - *Inputs:* 1–6 RGBA entity images, prompt | *Injection:* MLLM-guided conditioning
+* **Concat-ID** (2025), *"Concat-ID: Towards Universal Identity-Preserving Video Synthesis"*. [![arXiv](https://img.shields.io/badge/arXiv-2503.14151-b31b1b.svg)](https://arxiv.org/abs/2503.14151) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L3411-L3419)
+  - *Inputs:* VAE-encoded face images, prompt | *Injection:* 3D self-attn. seq. concat.
+* **SkyReels-A2** (2025), *"SkyReels-A2: Compose Anything in Video Diffusion Transformers"*. [![arXiv](https://img.shields.io/badge/arXiv-2504.02436-b31b1b.svg)](https://arxiv.org/abs/2504.02436) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L486-L494)
+  - *Inputs:* Multi-element images, prompt | *Injection:* Joint image-text embed.
+* **HunyuanCustom** (2025), *"HunyuanCustom: A Multimodal-Driven Architecture for Customized Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2505.04512-b31b1b.svg)](https://arxiv.org/abs/2505.04512) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L496-L504)
+  - *Inputs:* Ref. images, audio, driving video, text | *Injection:* LLaVA + AudioNet + patch
+* **MAGREF** (2025), *"MAGREF: Masked Guidance for Any-Reference Video Generation with Subject Disentanglement"*. [![arXiv](https://img.shields.io/badge/arXiv-2505.23742-b31b1b.svg)](https://arxiv.org/abs/2505.23742) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1263-L1271)
+  - *Inputs:* Region-masked subject refs., prompt | *Injection:* Masked ch. concat.
+* **TalkingMachines** (2025), *"TalkingMachines: Real-Time Audio-Driven FaceTime-Style Video via Autoregressive Diffusion Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2506.03099-b31b1b.svg)](https://arxiv.org/abs/2506.03099) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2010-L2018) · `Real-time`
+  - *Inputs:* Portrait image, streaming speech audio | *Injection:* Local-window audio x-attn.
+* **OmniHuman-1.5** (2025), *"OmniHuman-1.5: Instilling an Active Mind in Avatars via Cognitive Simulation"*. [![arXiv](https://img.shields.io/badge/arXiv-2508.19209-b31b1b.svg)](https://arxiv.org/abs/2508.19209) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L259-L267)
+  - *Inputs:* Portrait, speech audio, MLLM plan | *Injection:* MMDiT audio/ref. branches
+* **Kling-Avatar** (2025), *"Kling-Avatar: Grounding Multimodal Instructions for Cascaded Long-Duration Avatar Animation Synthesis"*. [![arXiv](https://img.shields.io/badge/arXiv-2509.09595-b31b1b.svg)](https://arxiv.org/abs/2509.09595) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L269-L277)
+  - *Inputs:* Portrait, Whisper audio, blueprint | *Injection:* Audio x-attn. + blueprint
+* **BindWeave** (2026), *"BindWeave: Subject-Consistent Video Generation via Cross-Modal Integration"*. [![arXiv](https://img.shields.io/badge/arXiv-2510.00438-b31b1b.svg)](https://arxiv.org/abs/2510.00438) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1283-L1291)
+  - *Inputs:* Subject images, relational prompt | *Injection:* Qwen2.5-VL → DiT MLP
+* **Kaleido** (2025), *"Kaleido: Open-Sourced Multi-Subject Reference Video Generation Model"*. [![arXiv](https://img.shields.io/badge/arXiv-2510.18573-b31b1b.svg)](https://arxiv.org/abs/2510.18573) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1293-L1301)
+  - *Inputs:* Multiple subject images, prompt | *Injection:* Reference RoPE (R-RoPE)
+* **Kling-Omni** (2025), *"Kling-Omni Technical Report"*. [![arXiv](https://img.shields.io/badge/arXiv-2512.16776-b31b1b.svg)](https://arxiv.org/abs/2512.16776) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L525-L533)
+  - *Inputs:* Text, images, video references | *Injection:* Shifted-window asym. attn.
+* **Custom Forcing** (2026), *"Custom Forcing: Training-Free Subject Customization for Autoregressive Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.02914-b31b1b.svg)](https://arxiv.org/abs/2610.02914) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1223-L1231) · `Real-time`
+  - *Inputs:* 5 subject anchor images, prompt | *Injection:* Persistent KV + DVA/ACG
+
+---
+
+## 4. Streaming Distillation, Codecs & Serving Infrastructure
+
+### 4.1 Causal Training & Few-Step Distillation
+
+* **CausVid** (2025), *"From Slow Bidirectional to Fast Autoregressive Video Diffusion Models"* — bidirectional-to-causal AR distillation. [![arXiv](https://img.shields.io/badge/arXiv-2412.07772-b31b1b.svg)](https://arxiv.org/abs/2412.07772) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L779-L787)
+* **Self Forcing** (2025), *"Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion"* — train-test rollout alignment via DMD. [![arXiv](https://img.shields.io/badge/arXiv-2506.08009-b31b1b.svg)](https://arxiv.org/abs/2506.08009) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L789-L797)
+* **LongLive** (2025), *"LongLive: Real-time Interactive Long Video Generation"* — frame sink + short-window interactive streaming. [![arXiv](https://img.shields.io/badge/arXiv-2509.22622-b31b1b.svg)](https://arxiv.org/abs/2509.22622) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L818-L826)
+* **Causal Forcing / CF++** (2026), *"Causal Forcing: Autoregressive Diffusion Distillation Done Right for High-Quality Real-Time Interactive Video Generation"* — clean-history causal distillation. [![arXiv](https://img.shields.io/badge/arXiv-2602.02214-b31b1b.svg)](https://arxiv.org/abs/2602.02214) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1443-L1451)
+* **AnyFlow** (2026), *"AnyFlow: Any-Step Video Diffusion Model with On-Policy Flow Map Distillation"* — teacher-forced streaming flow matching. [![arXiv](https://img.shields.io/badge/arXiv-2605.13724-b31b1b.svg)](https://arxiv.org/abs/2605.13724) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1463-L1471)
+* **AAPT / APT2** (2025), *"Autoregressive Adversarial Post-Training for Real-Time Interactive Video Generation"* — autoregressive adversarial post-training. [![arXiv](https://img.shields.io/badge/arXiv-2506.09350-b31b1b.svg)](https://arxiv.org/abs/2506.09350) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L799-L807)
+
+### 4.2 Streaming Codecs, Pixel-Space Heads & Serving
+
+* **TAEHV** (2025), *"TAEHV: Tiny Autoencoder for Hunyuan Video"* — tiny autoencoder for real-time Wan decoding. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://github.com/madebyollin/taehv) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2622-L2628)
+* **DWD** (2026), *"Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers"* — decoding without a VAE decoder. [![arXiv](https://img.shields.io/badge/arXiv-2611.22287-b31b1b.svg)](https://arxiv.org/abs/2611.22287) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2638-L2646)
+* **PixVid** (2026), *"Back to Pixels: Lifting Latent Video Diffusion into Pixel Space"* — lightweight pixel-space head replacing 3D VAE. [![arXiv](https://img.shields.io/badge/arXiv-2611.17336-b31b1b.svg)](https://arxiv.org/abs/2611.17336) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2648-L2656)
+* **JVT** (2026), *"JVT: Just Video Transformer makes pixel-space video diffusion simple"* — native pixel-space video transformer with disparity. [![arXiv](https://img.shields.io/badge/arXiv-2611.18549-b31b1b.svg)](https://arxiv.org/abs/2611.18549) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2658-L2666)
+* **FastFrames** (2026), *"FastFrames: Video Generation at Interactive Latency"* — 36 ms framewise AR generation. [![arXiv](https://img.shields.io/badge/arXiv-2611.23226-b31b1b.svg)](https://arxiv.org/abs/2611.23226) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2483-L2491)
+* **StreamDiffusion** (2023), *"StreamDiffusion: A Pipeline-level Solution for Real-time Interactive Generation"* — stream-batch real-time diffusion pipeline. [![arXiv](https://img.shields.io/badge/arXiv-2312.12491-b31b1b.svg)](https://arxiv.org/abs/2312.12491) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2786-L2794)
+* **StreamDiffusionV2** (2026), *"StreamDiffusionV2: A Streaming System for Dynamic and Interactive Video Generation"* — SLO-aware multi-GPU streaming orchestration. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://proceedings.mlsys.org/paper_files/paper/2026/hash/698cfaf72a208aef2e78bcac55b74328-Abstract-Conference.html) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2737-L2744)
+* **PhysisServe** (2026), *"PhysisServe: Efficient Autoregressive Denoising Serving with Fine-Grained Stage-wise Pipelining"* — fine-grained step-block virtual-rank serving. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://physis-ai.com/blog/physisserve/en) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2796-L2802)
+* **TurboDiffusion** (2025), *"TurboDiffusion: Accelerating Video Diffusion Models by 100-200 Times"* — SageAttention + W8A8 step distillation. [![arXiv](https://img.shields.io/badge/arXiv-2512.16093-b31b1b.svg)](https://arxiv.org/abs/2512.16093) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2766-L2774)
+
+---
+
+## 5. Evaluation Benchmarks
+
+### 5.1 Stage 1: Specification Construction
+
+* **3DCodeBench** (2026), *"3DCodeBench: Benchmarking Agentic Procedural 3D Modeling Via Code"*. [![arXiv](https://img.shields.io/badge/arXiv-2606.01057-b31b1b.svg)](https://arxiv.org/abs/2606.01057) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2834-L2842)
+  - *Target: GT mesh, renders · 2 tracks · 212 cases*
+* **Code4Scene** (2026), *"Code4Scene: Benchmarking Coding Agents for Constructing and Editing 3D Scenes"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.36777-b31b1b.svg)](https://arxiv.org/abs/2609.36777) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2844-L2852)
+  - *Target: Checklist; GT · 2 tasks · 170 cases*
+* **4DCodeBench** (2026), *"4DCodeBench: Benchmarking Agents on Inverse Graphics of Dynamic Scenes"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.03715-b31b1b.svg)](https://arxiv.org/abs/2610.03715) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2854-L2862)
+  - *Target: Video; 4D GT · 2 sets · 200 cases*
+* **BVB** (2026), *"BVB: Benchmarking Agentic Video Understanding via Programmatic Reconstruction in Blender"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.15478-b31b1b.svg)](https://arxiv.org/abs/2609.15478) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2864-L2872)
+  - *Target: Video & QA · 1 task · 288 cases*
+* **CodeCap-Bench** (2026), *"CodeCap-Bench: Can Code Serve as a Good Video Caption?"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.37341-b31b1b.svg)](https://arxiv.org/abs/2610.37341) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2874-L2882)
+  - *Target: Video, focal pts. · 5 cat. · 323 cases*
+* **CineRecon** (2026), *"CineRecon: Benchmarking Frontier Models for Agentic Cinematic Reconstruction"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.16577-b31b1b.svg)](https://arxiv.org/abs/2610.16577) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1523-L1531)
+  - *Target: Video; checklists · 3 settings · 360 cases*
+* **MAVEBench** (2026), *"MAVE: Reconstructing Editable 3D Blockouts from Film Shots"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.22464-b31b1b.svg)](https://arxiv.org/abs/2611.22464) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2029-L2037)
+  - *Target: Cam., mask, depth · 3 axes · 50 cases*
+* **VibePrevisBench** (2026), *"VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.15789-b31b1b.svg)](https://arxiv.org/abs/2611.15789) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1323-L1331)
+  - *Target: Hidden facts · 4 briefs · 242 cases*
+
+### 5.2 Stage 2: Specification Rendering
+
+* **PROWBench** (2026), *"PROWBench: Do Video Models Render What the Program Specifies?"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.02205-b31b1b.svg)](https://arxiv.org/abs/2610.02205) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L140-L148)
+  - *Target: Engine log · 5 subsets · 170 cases*
+* **WorldDraft** (2026), *"WorldDraft: If Code Builds the World, Can Video Models Just Render It?"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.16217-b31b1b.svg)](https://arxiv.org/abs/2611.16217) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L150-L158)
+  - *Target: Sim. state; prompt · 48 worlds · 432 cases*
+* **ProxyGenBench** (2026), *"ProxyGenBench: Benchmarking Proxy-Guided Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.34457-b31b1b.svg)](https://arxiv.org/abs/2611.34457) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1721-L1729)
+  - *Target: Checklists; inputs · 3 tasks · 312 cases*
+* **RenderBench** (2026), *"RenderBench: Benchmarking Render-to-Real Video Transfer with Reconstructed Digital Twins"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.08684-b31b1b.svg)](https://arxiv.org/abs/2610.08684) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2884-L2892)
+  - *Target: Real target video · 2 tracks · 12 cases*
+* **ProxyBench** (2026), *"Proxy2World: Learning to Generate Worlds From Lightweight Proxies without Seeing Them"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.35023-b31b1b.svg)](https://arxiv.org/abs/2609.35023) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L907-L915)
+  - *Target: Input path; proxy · – · 300 cases*
+* **OmniVBench** (2026), *"OmniVBench: A Benchmark and Large-Scale Dataset for Omni Reference-to-Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.22069-b31b1b.svg)](https://arxiv.org/abs/2609.22069) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L339-L347)
+  - *Target: Ref. checklists · 7 families · 813 cases*
+* **PAI-Bench-C** (2026), *"PAI-Bench: A Comprehensive Benchmark For Physical AI"*. [![arXiv](https://img.shields.io/badge/arXiv-2512.01989-b31b1b.svg)](https://arxiv.org/abs/2512.01989) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2894-L2902)
+  - *Target: Source controls · 5 controls · 600 cases*
+* **WYD** (2026), *"What Are You Doing? A Closer Look at Controllable Human Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2503.04666-b31b1b.svg)](https://arxiv.org/abs/2503.04666) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2904-L2912)
+  - *Target: Video, mask, pose · 9 cat. · 1,544 cases*
+
+### 5.3 Stage 3: Final Video & Interactive World Models
+
+* **VBench** (2024), *"VBench: Comprehensive Benchmark Suite for Video Generative Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2311.17982-b31b1b.svg)](https://arxiv.org/abs/2311.17982) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2914-L2922)
+  - *Target: Prompt, labels · 16 dims · ~100 cases*
+* **VBench-2.0** (2025), *"VBench-2.0: Advancing Video Generation Benchmark Suite for Intrinsic Faithfulness"*. [![arXiv](https://img.shields.io/badge/arXiv-2503.21755-b31b1b.svg)](https://arxiv.org/abs/2503.21755) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2924-L2932)
+  - *Target: Expected outcomes · 18 dims · ~70 cases*
+* **WorldScore** (2025), *"WorldScore: A Unified Evaluation Benchmark for World Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2504.00983-b31b1b.svg)](https://arxiv.org/abs/2504.00983) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2934-L2942)
+  - *Target: Path, objects · 2 types · 3,000 cases*
+* **Orbia** (2026), *"Orbia: Do Generated Videos Form a Consistent 3D World?"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.20693-b31b1b.svg)](https://arxiv.org/abs/2610.20693) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2944-L2952)
+  - *Target: RGB-D; 1st visit · 2 lengths · 720 cases*
+* **StrideWorld** (2026), *"StrideWorld: Benchmarking Scene Rigidity and Action Consistency in Interactive Video World Model"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.24408-b31b1b.svg)](https://arxiv.org/abs/2611.24408) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1513-L1521)
+  - *Target: GT depth; stride · 6 actions · 140 cases*
+* **GAUGE** (2026), *"GAUGE: A Measurement-Grounded Benchmark for Physical Fidelity in Simulation Engines and Video World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.05948-b31b1b.svg)](https://arxiv.org/abs/2608.05948) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2954-L2962)
+  - *Target: Real trajectories · 5 tasks · 9 cases*
+* **RigidBench** (2026), *"RigidBench: Evaluating Rigid-Body Physics in Video Generation Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.15555-b31b1b.svg)](https://arxiv.org/abs/2608.15555) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2964-L2972)
+  - *Target: Sim. rollout · 5 tasks · 100 cases*
+* **WMEval** (2026), *"WMEval: Evaluating Interactive World Models Grounded on Physical Simulations"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.33894-b31b1b.svg)](https://arxiv.org/abs/2610.33894) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L160-L168)
+  - *Target: Unity rollout, logs · 6 dims · 9 cases*
+* **StreamEval** (2026), *"StreamEval: Evaluating Interactive Streaming Video Generation Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.28402-b31b1b.svg)](https://arxiv.org/abs/2610.28402) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L170-L178)
+  - *Target: Checkpoint oracles · 5 tasks · 300 cases*
+* **WBench** (2026), *"WBench: A Comprehensive Multi-turn Benchmark for Interactive Video World Model Evaluation"*. [![arXiv](https://img.shields.io/badge/arXiv-2605.25874-b31b1b.svg)](https://arxiv.org/abs/2605.25874) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2974-L2982)
+  - *Target: Path; 1st frame · 4 types · 289 cases*
+* **WorldMark** (2026), *"WorldMark: A Unified Benchmark Suite for Interactive Video World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2604.21686-b31b1b.svg)](https://arxiv.org/abs/2604.21686) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2984-L2992)
+  - *Target: Flow; past frames · 2 views · 500 cases*
+* **PlayWorld** (2026), *"PlayWorld: Benchmarking World Models with Agent Players over Long-Horizon Objectives"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.13552-b31b1b.svg)](https://arxiv.org/abs/2608.13552) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L2994-L3002)
+  - *Target: Yes/no rubric · – · 171 cases*
+* **StateBench** (2026), *"Do Video Generators Track the World Across Segments? A Benchmark and Method for World-State Reasoning in Video Continuation"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.03673-b31b1b.svg)](https://arxiv.org/abs/2609.03673) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L3004-L3012)
+  - *Target: Annotated state · 3 types · 200 cases*
+* **Visual Shell Game** (2026), *"Can Video World Models Track Unobserved World States?"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.30692-b31b1b.svg)](https://arxiv.org/abs/2608.30692) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L3014-L3022)
+  - *Target: Simulated ball · – · 64 cases*
+
+---
+
+## 6. Contrasting Paradigms
+
+### 6.1 Implicit End-to-End Video World Models
+
+* **Genie 3** (2025), *"Genie 3: A New Frontier for World Models"* — 24 FPS 720p interactive implicit world model. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L809-L816)
+* **Genie 4** (2026), *"Genie 4: A New Generation of World Simulation"* — native audio/dialogue + Gemini guiding agent. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1065-L1072)
+* **Cosmos 3** (2026), *"Cosmos 3: Omnimodal World Models for Physical AI"* — unified VLM, video generator, and world simulator. [![arXiv](https://img.shields.io/badge/arXiv-2606.02800-b31b1b.svg)](https://arxiv.org/abs/2606.02800) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L867-L875)
+* **HY-WorldPlay** (2025), *"WorldPlay: Towards Long-Term Geometric Consistency for Real-Time Interactive World Modeling"* — interactive action-conditioned world model. [![arXiv](https://img.shields.io/badge/arXiv-2512.14614-b31b1b.svg)](https://arxiv.org/abs/2512.14614) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L828-L836)
+* **LingBot-World 2.0** (2026), *"Infinite Worlds with Versatile Interactions"* — long-horizon interactive world simulation. [![arXiv](https://img.shields.io/badge/arXiv-2607.07534-b31b1b.svg)](https://arxiv.org/abs/2607.07534) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1433-L1441)
+* **SolarWM** (2026), *"SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models"* — causal interactive world model. [![arXiv](https://img.shields.io/badge/arXiv-2609.02886-b31b1b.svg)](https://arxiv.org/abs/2609.02886) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1045-L1053)
+* **Alaya-EVOKE** (2026), *"Alaya-EVOKE: From Linear-Scaling Supervision to Endless World"* — implicit interactive video world model. [![arXiv](https://img.shields.io/badge/arXiv-2608.13546-b31b1b.svg)](https://arxiv.org/abs/2608.13546) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1015-L1023)
+* **EchoWM** (2026), *"EchoWM: Open and Enterable Omnimodal World Models"* — implicit interactive video world model. [![arXiv](https://img.shields.io/badge/arXiv-2608.23189-b31b1b.svg)](https://arxiv.org/abs/2608.23189) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1025-L1033)
+* **Matrix-Game 3.5** (2026), *"Matrix-Game 3.5: Enhancing Real-Time Streaming Interactive World Models with Patch Memory"* — implicit interactive game world model. [![arXiv](https://img.shields.io/badge/arXiv-2608.29910-b31b1b.svg)](https://arxiv.org/abs/2608.29910) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1035-L1043)
+* **Hy-Nomas** (2026), *"Hy-Nomas: Towards Free-form Interactive World Generation"* — implicit interactive video world model. [![arXiv](https://img.shields.io/badge/arXiv-2610.36729-b31b1b.svg)](https://arxiv.org/abs/2610.36729) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1055-L1063)
+
+### 6.2 Code-Native Video & Procedural 3D Worlds
+
+* **Code2Video** (2025), *"Code2Video: A Code-centric Paradigm for Educational Video Generation"* — executable code-centric educational video. [![arXiv](https://img.shields.io/badge/arXiv-2510.01174-b31b1b.svg)](https://arxiv.org/abs/2510.01174) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1333-L1341)
+* **Paper2Video** (2025), *"Paper2Video: Automatic Video Generation from Scientific Papers"* — programmatic scientific presentation video. [![arXiv](https://img.shields.io/badge/arXiv-2510.05096-b31b1b.svg)](https://arxiv.org/abs/2510.05096) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1343-L1351)
+* **VCode** (2025), *"VCode: a Multimodal Coding Benchmark with SVG as Symbolic Visual Representation"* — SVG symbolic visual coding benchmark. [![arXiv](https://img.shields.io/badge/arXiv-2511.02778-b31b1b.svg)](https://arxiv.org/abs/2511.02778) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1353-L1361)
+* **MeshAxiom** (2026), *"MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds"* — agent-native editable low-poly 3D asset stack. [![arXiv](https://img.shields.io/badge/arXiv-2611.36484-b31b1b.svg)](https://arxiv.org/abs/2611.36484) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1393-L1401)
+* **Claude Fable 5.2** (2026), *"Introducing Claude Fable 5.2 and Claude Mythos 5.2"* — procedural WebGL2/WebGPU 3D scenes & tool-use robotics. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://www.anthropic.com/claude-fable-and-mythos-5-2) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L3344-L3351)
+* **PhysLoop** (2026), *"PhysLoop: Harnessing LLMs' Physics Awareness for Self-Improving Video Generation Models"* — simulation-only vs. video-refined photorealism. [![arXiv](https://img.shields.io/badge/arXiv-2611.16748-b31b1b.svg)](https://arxiv.org/abs/2611.16748) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L3265-L3273)
+
+---
+
+## 7. Related Surveys & Roadmaps
+
+* **Video Generation Meets Agent Harness** (2026), *"Video Generation Meets Agent Harness: Agentic Video Generation, Agentic World Modeling and Recursive Self-Improvement"* — agent runtime & explicit world state (§4.3). [![arXiv](https://img.shields.io/badge/arXiv-2610.40191-b31b1b.svg)](https://arxiv.org/abs/2610.40191) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L219-L227)
+* **Agentic Visual Generation** (2026), *"Agentic Visual Generation: From Generative Models to Agentic Control"* — upstream controller autonomy (L0–L4). [![arXiv](https://img.shields.io/badge/arXiv-2609.06758-b31b1b.svg)](https://arxiv.org/abs/2609.06758) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L229-L237)
+* **Interactive Video World Modeling** (2026), *"Towards Interactive Video World Modeling: Frontiers, Challenges, Benchmarks, and Future Trends"* — frontiers, challenges, and WM benchmarks. [![arXiv](https://img.shields.io/badge/arXiv-2606.01164-b31b1b.svg)](https://arxiv.org/abs/2606.01164) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1631-L1639)
+* **Reading, Writing, Sharing, and Interacting** (2026), *"Reading, Writing, Sharing, and Interacting with the World through Video"* — world-centric video foundation models. [![arXiv](https://img.shields.io/badge/arXiv-2610.31668-b31b1b.svg)](https://arxiv.org/abs/2610.31668) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1551-L1559)
+* **Visual World Simulation Roadmap** (2025), *"Simulating the Visual World with Artificial Intelligence: A Roadmap"* — end-to-end implicit video world models. [![arXiv](https://img.shields.io/badge/arXiv-2511.08585-b31b1b.svg)](https://arxiv.org/abs/2511.08585) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1561-L1569)
+* **World Action Models Survey** (2026), *"World Action Models: A Survey"* — embodied predictive-action world models. [![arXiv](https://img.shields.io/badge/arXiv-2606.20781-b31b1b.svg)](https://arxiv.org/abs/2606.20781) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1571-L1579)
+* **Controllable Video Generation Survey** (2025), *"Controllable Video Generation: A Survey"* — conditioning modalities taxonomy. [![arXiv](https://img.shields.io/badge/arXiv-2507.16869-b31b1b.svg)](https://arxiv.org/abs/2507.16869) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1681-L1689)
+* **3D and 4D World Modeling** (2025), *"3D and 4D World Modeling: A Survey"* — native 3D/4D world representations. [![arXiv](https://img.shields.io/badge/arXiv-2509.07996-b31b1b.svg)](https://arxiv.org/abs/2509.07996) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L1711-L1719)
+
+---
+
+## 8. Citation
+
+If you find this repository or survey useful, please consider citing:
 
 ```bibtex
 @article{li2026generativerenderers,
