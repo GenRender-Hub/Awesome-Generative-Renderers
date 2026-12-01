@@ -17,6 +17,22 @@ SURVEY_DIR = Path("/data/workspace/project/GenRender-Survey")
 HUB_DIR = Path(__file__).resolve().parents[1]
 
 
+SURVEY_BIBTEX = """@article{li2026generativerenderers,
+  title   = {Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond},
+  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai
+             and Jin, Yijie and Lang, Zirui and Fang, Guian and Hong, Haoqin and Liu, Xuyang
+             and Tian, Yuxuan and Feng, Chaoran and Su, Yue and Du, Enjun and Huang, Shihong
+             and Chen, Yuzhe and Chen, Jiarui and Fang, Jiaxin and Cheng, Kexu and Wang, Hanqing
+             and Wu, Xiangnan and Wu, Jingwen and Chen, Haojing and Huang, Ye and Zhang, Zhenhao
+             and Li, Siyuan and Wu, Dengpeng and Chen, Haodong and Lan, Disen and Wang, Yuanlei
+             and Zhang, Tinghe and Xie, Wulin and Wu, Shu and Huang, Yan and Ma, Yanbiao
+             and Zhang, Shaofeng and Gu, Yuchao and Lin, Kevin Qinghong and Ding, Fangqiang
+             and Zhang, Linfeng and Lam, Wai},
+  journal = {arXiv preprint},
+  year    = {2026}
+}"""
+
+
 def clean_tex(s: str) -> str:
     s = re.sub(r"\\citep?\{[^}]*\}", "", s)
     s = re.sub(r"\\textcolor\{[^}]*\}\{([^}]*)\}", r"\1", s)
@@ -655,12 +671,7 @@ def render_readme(
         "If you find this repository or survey useful, please consider citing:",
         "",
         "```bibtex",
-        "@article{li2026generativerenderers,",
-        "  title   = {Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond},",
-        "  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai and Jin, Yijie and Lang, Zirui and Fang, Guian and others and Wu, Shu and Huang, Yan and Ma, Yanbiao and Zhang, Shaofeng and Gu, Yuchao and Lin, Kevin Qinghong and Ding, Fangqiang and Zhang, Linfeng and Lam, Wai},",
-        "  journal = {arXiv preprint},",
-        "  year    = {2026}",
-        "}",
+        SURVEY_BIBTEX,
         "```",
         "",
     ]
@@ -712,15 +723,7 @@ def main() -> None:
 
     bib_lines = write_references_bib(papers)
 
-    (HUB_DIR / "citation.bib").write_text(
-        "@article{li2026generativerenderers,\n"
-        "  title   = {Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond},\n"
-        "  author  = {Li, Xinye and Zhang, Liuzhou and Sun, Te and Luo, Shipeng and Lin, Lingshuai and Jin, Yijie and Lang, Zirui and Fang, Guian and others and Wu, Shu and Huang, Yan and Ma, Yanbiao and Zhang, Shaofeng and Gu, Yuchao and Lin, Kevin Qinghong and Ding, Fangqiang and Zhang, Linfeng and Lam, Wai},\n"
-        "  journal = {arXiv preprint},\n"
-        "  year    = {2026}\n"
-        "}\n",
-        encoding="utf-8",
-    )
+    (HUB_DIR / "citation.bib").write_text(SURVEY_BIBTEX + "\n", encoding="utf-8")
 
     readme = render_readme(systems, benches, len(papers), bib, bib_lines)
     (HUB_DIR / "README.md").write_text(readme, encoding="utf-8")
