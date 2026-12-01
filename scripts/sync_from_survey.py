@@ -26,8 +26,8 @@ SURVEY_BIBTEX = """@article{li2026generativerenderers,
              and Wu, Xiangnan and Wu, Jingwen and Chen, Haojing and Huang, Ye and Zhang, Zhenhao
              and Li, Siyuan and Wu, Dengpeng and Chen, Haodong and Lan, Disen and Wang, Yuanlei
              and Zhang, Tinghe and Xie, Wulin and Wu, Shu and Huang, Yan and Ma, Yanbiao
-             and Zhang, Shaofeng and Gu, Yuchao and Lin, Kevin Qinghong and Ding, Fangqiang
-             and Zhang, Linfeng and Lam, Wai},
+             and Zhang, Shaofeng and Gu, Yuchao and Lin, Kevin Qinghong and Deng, Zhijie
+             and Ding, Fangqiang and Zhang, Linfeng and Lam, Wai},
   journal = {arXiv preprint},
   year    = {2026}
 }"""
