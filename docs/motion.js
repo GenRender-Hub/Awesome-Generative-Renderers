@@ -200,6 +200,28 @@
     }, { threshold: 0.45 }).observe(box);
   }
 
+  /* ---------- ladder rail: fill up to the active rung ---------- */
+  function initLadderRail() {
+    const paths = $("#ladder-paths");
+    if (!paths) return;
+    const update = () => {
+      const active = paths.querySelector(".path.active");
+      const node = active && active.querySelector(".rung-code");
+      const box = paths.getBoundingClientRect();
+      paths.style.setProperty("--rail-h", `${Math.max(1, box.height - 44)}px`);
+      if (!node) { paths.style.setProperty("--climb", "0px"); return; }
+      const r = node.getBoundingClientRect();
+      const fromBottom = box.bottom - 22 - (r.top + r.height / 2);
+      paths.style.setProperty("--climb", `${Math.max(0, fromBottom).toFixed(1)}px`);
+    };
+    new MutationObserver(() => requestAnimationFrame(() => setTimeout(update, 30))).observe(paths, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", update);
+    // the active rung animates open, so measure again once it has settled
+    paths.addEventListener("transitionend", update);
+    update();
+    setTimeout(update, 600);
+  }
+
   /* ---------- metro: play the timeline once ---------- */
   function initMetro() {
     const host = $("#metro-svg-host");
@@ -343,6 +365,7 @@
     initTilt("#ladder-paths .path", 6);
     initTilt("#wd-cards .wd-card", 4);
     initLadder();
+    initLadderRail();
     initMetro();
     staggerChildren($("#matrix-tbody"));
     staggerChildren($("#paper-list"));
