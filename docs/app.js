@@ -111,293 +111,207 @@
 
   /* ---- Pure-Code Interactive Architectural Blueprint per Tier ---- */
   function buildTierBlueprint(tier) {
+    // One scene drawn five ways: the courtyard knockdown at 0:04, with the upstream
+    // specification on the left and what the renderer can rely on at 0:04 on the right.
     const timingMap = {
-      T0:  "INPUT-DEPENDENT · TEXT ONLY",
-      T1:  "INPUT-DEPENDENT · PORTRAIT ANCHORS",
-      T2:  "INPUT-DEPENDENT · MULTIMODAL BUNDLE",
+      T0: "INPUT-DEPENDENT · TEXT ONLY",
+      T1: "INPUT-DEPENDENT · PORTRAIT ANCHORS",
+      T2: "INPUT-DEPENDENT · MULTIMODAL BUNDLE",
       T3a: "S(1:T) PRE-FIXED BEFORE SAMPLING",
-      T3b: "CAUSAL STREAM · CHUNK k -> k+1",
+      T3b: "CAUSAL STREAM · CHUNK k → k+1",
+    };
+    const ACCENT = { T0: "#63b8a0", T1: "#dcae5c", T2: "#e3907f", T3a: "#b893cc", T3b: "#82abd6" };
+    const ac = ACCENT[tier] || "#9fb0aa";
+    const RED = "#e5735f", BLUE = "#6fa2d4", GOLD = "#f2c45f", MINT = "#86d8bf";
+    const INK = "#e8eeeb", MUTE = "rgba(232,238,235,0.58)", FAINT = "rgba(232,238,235,0.13)";
+    const SANS = "Inter, system-ui, -apple-system, sans-serif";
+    const MONO = "JetBrains Mono, ui-monospace, monospace";
+    const GROUND = 204;
+
+    const txt = (x, y, s, o = {}) =>
+      `<text x="${x}" y="${y}" font-family="${o.mono ? MONO : SANS}" font-size="${o.size || 12}" font-weight="${o.w || 500}" fill="${o.fill || INK}"` +
+      `${o.anchor ? ` text-anchor="${o.anchor}"` : ""}${o.ls ? ` letter-spacing="${o.ls}"` : ""}${o.op ? ` opacity="${o.op}"` : ""}${o.cls ? ` class="${o.cls}"` : ""}>${s}</text>`;
+    const pill = (x, y, label, color) => {
+      const w = Math.round(label.length * 6.2 + 24);
+      return `<rect x="${x}" y="${y}" width="${w}" height="22" rx="11" fill="${color}" fill-opacity="0.13" stroke="${color}" stroke-opacity="0.5"/>` +
+        txt(x + w / 2, y + 15, label, { size: 11, w: 600, fill: color, anchor: "middle" });
     };
 
-    const upstreamSVG = {
-      T0: `
-        <rect x="22" y="54" width="186" height="148" rx="10" fill="#14211d" stroke="#3c8272" stroke-width="1.4"/>
-        <text x="36" y="76" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#7fd0ba" letter-spacing="1">PROMPT BUFFER</text>
-        <rect x="36" y="88" width="158" height="72" rx="6" fill="#0c1513" stroke="rgba(127,208,186,0.28)"/>
-        <text x="45" y="106" font-family="JetBrains Mono,monospace" font-size="9.3" fill="#dcebe6">"Two fighters duel in</text>
-        <text x="45" y="121" font-family="JetBrains Mono,monospace" font-size="9.3" fill="#dcebe6">a stone courtyard;</text>
-        <text x="45" y="136" font-family="JetBrains Mono,monospace" font-size="9.3" fill="#f0c87d">red falls at 0:04..."</text>
-        <rect x="150" y="128" width="6" height="11" fill="#7fd0ba" class="lbp-blink"/>
-        <text x="36" y="182" font-family="JetBrains Mono,monospace" font-size="8.4" fill="rgba(220,235,230,0.62)">LLM rewriter · no geometry</text>
-      `,
-      T1: `
-        <rect x="22" y="42" width="186" height="172" rx="10" fill="#1b1812" stroke="#c99a4b" stroke-width="1.4"/>
-        <text x="36" y="63" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#e8c37c" letter-spacing="1">SUBJECT PORTRAITS</text>
-        <g transform="translate(36,74)">
-          <rect width="74" height="78" rx="7" fill="#291a18" stroke="#d97566" stroke-width="1.3"/>
-          <circle cx="37" cy="28" r="12" fill="#d97566" fill-opacity="0.28" stroke="#f09586" stroke-width="1.4"/>
-          <path d="M18 62c3-14 35-14 38 0" fill="#d97566" fill-opacity="0.24" stroke="#f09586" stroke-width="1.3"/>
-          <text x="37" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#f6b5aa">RED · ID</text>
-        </g>
-        <g transform="translate(120,74)">
-          <rect width="74" height="78" rx="7" fill="#15212d" stroke="#6d98c4" stroke-width="1.3"/>
-          <circle cx="37" cy="28" r="12" fill="#6d98c4" fill-opacity="0.28" stroke="#9ec4eb" stroke-width="1.4"/>
-          <path d="M18 62c3-14 35-14 38 0" fill="#6d98c4" fill-opacity="0.24" stroke="#9ec4eb" stroke-width="1.3"/>
-          <text x="37" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#b4d4f5">BLUE · ID</text>
-        </g>
-        <rect x="36" y="162" width="158" height="36" rx="6" fill="#11100d" stroke="rgba(232,195,124,0.32)" stroke-dasharray="3 3"/>
-        <text x="45" y="178" font-family="JetBrains Mono,monospace" font-size="8.4" fill="#e8c37c">+ text prompt</text>
-        <text x="45" y="191" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(240,234,220,0.58)">motion &amp; layout left open</text>
-      `,
-      T2: `
-        <rect x="22" y="34" width="186" height="188" rx="10" fill="#1e1514" stroke="#c86b5e" stroke-width="1.4"/>
-        <text x="36" y="54" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#ef9c8f" letter-spacing="1">MULTIMODAL BUNDLE</text>
-        <rect x="36" y="64" width="74" height="34" rx="5" fill="#2c1918" stroke="#e0887b" stroke-width="1.1"/>
-        <text x="73" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.3" font-weight="700" fill="#f7bbb1">RED + BLUE ID</text>
-        <rect x="118" y="64" width="76" height="34" rx="5" fill="#1b1822" stroke="#b79cc4" stroke-width="1.1"/>
-        <text x="156" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.3" font-weight="700" fill="#d9c4e3">0:04 CUE</text>
-        <rect x="36" y="106" width="158" height="44" rx="5" fill="#141112" stroke="rgba(239,156,143,0.45)"/>
-        <text x="44" y="120" font-family="JetBrains Mono,monospace" font-size="7.8" fill="rgba(246,220,214,0.75)">DRIVING MOTION CLIP</text>
-        <g stroke="#ef9c8f" stroke-width="1.2" opacity="0.88">
-          <rect x="44" y="126" width="26" height="17" rx="2" fill="rgba(239,156,143,0.1)"/>
-          <rect x="76" y="126" width="26" height="17" rx="2" fill="rgba(239,156,143,0.14)"/>
-          <rect x="108" y="126" width="26" height="17" rx="2" fill="rgba(239,156,143,0.18)"/>
-          <rect x="140" y="126" width="26" height="17" rx="2" fill="rgba(239,156,143,0.25)"/>
-          <path d="M51 140l6-9 5 4M84 140l5-10 6 5M116 139l6-8 6 7M146 140l12-2" fill="none"/>
-        </g>
-        <rect x="36" y="158" width="158" height="48" rx="5" fill="#141112" stroke="rgba(232,195,124,0.45)"/>
-        <text x="44" y="172" font-family="JetBrains Mono,monospace" font-size="7.8" fill="#e8c37c">AUDIO + TIMED SCRIPT</text>
-        <path d="M44 191h12l4-10 5 18 5-14 5 12 4-8 6 11 5-16 5 14 4-7 6 9 5-12 5 8h40" fill="none" stroke="#e8c37c" stroke-width="1.5" stroke-linecap="round"/>
-      `,
-      T3a: `
-        <rect x="22" y="34" width="186" height="188" rx="10" fill="#1a1620" stroke="#9e7fb0" stroke-width="1.5"/>
-        <text x="36" y="54" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#cfb6df" letter-spacing="1">PRE-FIXED 3D CLIP S(1:T)</text>
-        <rect x="36" y="64" width="158" height="90" rx="6" fill="#110f16" stroke="rgba(207,182,223,0.38)"/>
-        <path d="M44 140 L186 140 M60 140 L76 118 L154 118 L170 140 M88 118 L88 76 M142 118 L142 76" stroke="rgba(207,182,223,0.25)" stroke-width="1" fill="none"/>
-        <!-- Articulated clay proxy skeletons -->
-        <g stroke="#d5bde4" stroke-width="1.6" stroke-linecap="round" fill="none">
-          <circle cx="88" cy="118" r="5" fill="#d5bde4" fill-opacity="0.25"/>
-          <path d="M88 123 L78 134 L66 136 M88 123 L99 131 L110 136 M85 126 L101 124"/>
-          <circle cx="136" cy="92" r="5" fill="#d5bde4" fill-opacity="0.25"/>
-          <path d="M136 97 L134 118 L124 136 M134 118 L146 136 M136 104 L117 112"/>
-        </g>
-        <!-- Camera frustum path -->
-        <path d="M52 84 Q102 68 158 80" fill="none" stroke="#a684bd" stroke-width="1.3" stroke-dasharray="3 2"/>
-        <polygon points="52,84 62,79 62,89" fill="#a684bd"/>
-        <text x="44" y="150" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#b79cc9">CLAY / SKELETON / CAM LOCKED</text>
-        <rect x="36" y="162" width="158" height="44" rx="6" fill="#131018" stroke="rgba(207,182,223,0.28)"/>
-        <text x="44" y="177" font-family="JetBrains Mono,monospace" font-size="8" fill="#e8c37c">+ PORTRAIT REFS (A)</text>
-        <rect x="44" y="185" width="142" height="10" rx="4" fill="#282033"/>
-        <rect x="44" y="185" width="142" height="10" rx="4" fill="#9e7fb0" fill-opacity="0.55"/>
-        <line x1="138" y1="183" x2="138" y2="197" stroke="#f5c35e" stroke-width="1.8"/>
-        <text x="142" y="193" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700" fill="#fff">0:04</text>
-      `,
-      T3b: `
-        <rect x="22" y="34" width="186" height="188" rx="10" fill="#111a22" stroke="#6a95bf" stroke-width="1.5"/>
-        <text x="36" y="54" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#9bc3e8" letter-spacing="1">LIVE ENGINE STATE s(t)</text>
-        <rect x="36" y="64" width="158" height="66" rx="6" fill="#0b1218" stroke="rgba(155,195,232,0.35)"/>
-        <text x="44" y="80" font-family="JetBrains Mono,monospace" font-size="8.2" fill="#82d9be">entity[red].state = DOWN</text>
-        <text x="44" y="95" font-family="JetBrains Mono,monospace" font-size="8.2" fill="#9bc3e8">entity[blue].pose = PIVOT</text>
-        <text x="44" y="110" font-family="JetBrains Mono,monospace" font-size="8.2" fill="#e8c37c">tick = 0:04 · chunk_k</text>
-        <text x="44" y="123" font-family="JetBrains Mono,monospace" font-size="7.6" fill="rgba(155,195,232,0.62)">authoritative rule ledger</text>
-        <!-- Chunk queue -->
-        <text x="36" y="148" font-family="JetBrains Mono,monospace" font-size="7.8" fill="rgba(155,195,232,0.75)">CAUSAL CHUNK STREAM</text>
-        <g transform="translate(36,155)">
-          <rect x="0" y="0" width="44" height="24" rx="4" fill="#182735" stroke="#4e6e91"/>
-          <text x="22" y="15" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#8fb3d4">k-1</text>
-          <rect x="54" y="0" width="48" height="24" rx="4" fill="#244462" stroke="#8fc1ed" stroke-width="1.5"/>
-          <text x="78" y="15" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.2" font-weight="700" fill="#fff">k LIVE</text>
-          <rect x="112" y="0" width="46" height="24" rx="4" fill="#131f2a" stroke="#4e6e91" stroke-dasharray="3 2"/>
-          <text x="135" y="15" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#6f8da8">k+1</text>
-        </g>
-        <text x="36" y="202" font-family="JetBrains Mono,monospace" font-size="7.8" fill="#82d9be">KV memory yields to s(t)</text>
-      `,
+    // Clay-mannequin fighters: thick round strokes, a filled head; ghosts are dotted outlines.
+    const POSES = {
+      stand: { head: [0, -82], neck: [0, -68], hip: [0, -36], legs: [[[-7, -18], [-11, 0]], [[7, -18], [12, 0]]], arms: [[[-13, -55], [-6, -67]], [[13, -54], [19, -64]]] },
+      punch: { head: [-3, -81], neck: [0, -68], hip: [3, -36], legs: [[[-9, -18], [-16, 0]], [[10, -17], [15, 0]]], arms: [[[-18, -63], [-38, -66]], [[12, -55], [5, -65]]] },
+      fall: { head: [-30, -64], neck: [-22, -54], hip: [-2, -30], legs: [[[6, -15], [12, 0]], [[-8, -14], [-8, 0]]], arms: [[[-34, -44], [-44, -36]], [[-12, -50], [-4, -60]]] },
+      down: { head: [-46, -10], neck: [-33, -10], hip: [0, -9], legs: [[[17, -14], [35, -7]], [[16, -5], [37, -3]]], arms: [[[-25, -24], [-14, -29]], [[-41, -1], [-53, -3]]] },
+    };
+    const fighter = (x, y, pose, color, o = {}) => {
+      const p = POSES[pose];
+      const P = ([a, b]) => `${(x + a).toFixed(1)} ${(y + b).toFixed(1)}`;
+      const limb = (from, [mid, end]) => `M${P(from)} L${P(mid)} L${P(end)}`;
+      const d = [`M${P(p.neck)} L${P(p.hip)}`, ...p.legs.map((l) => limb(p.hip, l)), ...p.arms.map((a) => limb(p.neck, a))].join(" ");
+      const ghost = !!o.ghost;
+      const head = ghost
+        ? `<circle cx="${x + p.head[0]}" cy="${y + p.head[1]}" r="9.5" stroke="${color}" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>`
+        : `<circle cx="${x + p.head[0]}" cy="${y + p.head[1]}" r="10" fill="${color}"/>`;
+      return `<g opacity="${o.op ?? 1}"${o.cls ? ` class="${o.cls}"` : ""}>` +
+        `<path d="${d}" stroke="${color}" stroke-width="${ghost ? 2.6 : 7}" stroke-linecap="round" stroke-linejoin="round"${ghost ? ` stroke-dasharray="0.5 6"` : ""}/>` +
+        head + `</g>`;
+    };
+    const headRing = (x, y, pose, color) => {
+      const [a, b] = POSES[pose].head;
+      return `<circle cx="${x + a}" cy="${y + b}" r="10" fill="${color}"/>` +
+        `<circle cx="${x + a}" cy="${y + b}" r="16" stroke="${GOLD}" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+    };
+    const box = (x, y, w, h, color, tag) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" stroke="${color}" stroke-width="1.4" stroke-dasharray="5 4" fill="${color}" fill-opacity="0.06"/>` +
+      (tag ? txt(x, y - 7, tag, { mono: true, size: 10, w: 600, fill: color, ls: 0.4 }) : "");
+    const arrow = (x1, x2, y, color, o = {}) =>
+      `<path d="M${x1} ${y} H${x2 - 8}" stroke="${color}" stroke-width="2"${o.dashed ? ` class="lbp-flow"` : ""}/>` +
+      `<path d="M${x2 - 9} ${y - 5} L${x2} ${y} L${x2 - 9} ${y + 5}" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+    // ---------- left: what the upstream side settles ----------
+    const left = {
+      T0:
+        txt(40, 60, "Text prompt", { size: 14, w: 600 }) +
+        `<rect x="40" y="76" width="204" height="104" rx="9" fill="rgba(0,0,0,0.24)" stroke="${FAINT}"/>` +
+        txt(54, 102, "“Two fighters duel in a", { size: 12.5, fill: INK }) +
+        txt(54, 122, "stone courtyard; the red", { size: 12.5, fill: INK }) +
+        `<text x="54" y="142" font-family="${SANS}" font-size="12.5" font-weight="500" fill="${INK}">fighter <tspan fill="${GOLD}" font-weight="600">falls at 0:04.</tspan>”</text>` +
+        `<rect x="178" y="153" width="7" height="14" rx="1" fill="${ac}" class="lbp-blink"/>` +
+        txt(40, 206, "Rewriters add detail,", { size: 11.5, fill: MUTE }) +
+        txt(40, 223, "never geometry or timing.", { size: 11.5, fill: MUTE }),
+      T1:
+        txt(40, 60, "Subject portraits", { size: 14, w: 600 }) +
+        [[40, RED, "Red fighter"], [148, BLUE, "Blue fighter"]].map(([x, c, name]) =>
+          `<rect x="${x}" y="76" width="96" height="100" rx="10" fill="${c}" fill-opacity="0.1" stroke="${c}" stroke-opacity="0.6"/>` +
+          `<circle cx="${x + 48}" cy="110" r="15" fill="${c}"/>` +
+          `<path d="M${x + 18} 172 C${x + 20} 144 ${x + 76} 144 ${x + 78} 172 Z" fill="${c}" fill-opacity="0.55"/>` +
+          txt(x + 48, 195, name, { size: 11.5, anchor: "middle" })).join("") +
+        txt(40, 223, "+ text · motion left open", { size: 11.5, fill: MUTE }),
+      T2:
+        txt(40, 60, "Multimodal bundle", { size: 14, w: 600 }) +
+        `<rect x="40" y="74" width="204" height="34" rx="8" fill="rgba(255,255,255,0.04)" stroke="${FAINT}"/>` +
+        `<circle cx="58" cy="91" r="7" fill="${RED}"/><circle cx="76" cy="91" r="7" fill="${BLUE}"/>` +
+        txt(94, 95, "Portraits", { size: 12 }) +
+        `<rect x="40" y="114" width="204" height="34" rx="8" fill="rgba(255,255,255,0.04)" stroke="${FAINT}"/>` +
+        [0, 1, 2, 3].map((i) => `<rect x="${50 + i * 22}" y="122" width="18" height="18" rx="3" stroke="${ac}" stroke-opacity="${0.45 + i * 0.15}" fill="${ac}" fill-opacity="${0.06 + i * 0.05}"/>`).join("") +
+        `<path d="M54 137 l5 -9 4 5 M76 137 l4 -10 5 6 M98 137 l6 -8 4 4 M118 136 l10 -2" stroke="${ac}" stroke-width="1.4" stroke-linecap="round"/>` +
+        txt(146, 135, "Driving clip", { size: 12 }) +
+        `<rect x="40" y="154" width="204" height="34" rx="8" fill="rgba(255,255,255,0.04)" stroke="${FAINT}"/>` +
+        `<path d="M50 171 h8 l3 -8 4 15 4 -12 4 10 3 -6 4 9 4 -13 4 11 3 -5 4 7 h22" stroke="${GOLD}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+        txt(146, 175, "Audio + script", { size: 12 }) +
+        pill(40, 202, "cue · fall at 0:04", GOLD),
+      T3a:
+        txt(40, 60, "Pre-fixed 3D clip", { size: 14, w: 600 }) +
+        `<rect x="40" y="74" width="204" height="108" rx="9" fill="rgba(0,0,0,0.24)" stroke="${FAINT}"/>` +
+        `<path d="M54 168 L104 140 L232 142 L184 172 Z" fill="${ac}" fill-opacity="0.08" stroke="${ac}" stroke-opacity="0.35"/>` +
+        `<g transform="translate(124 163) scale(0.5)">${fighter(0, 0, "down", "#d9c7e3")}</g>` +
+        `<g transform="translate(196 160) scale(0.5)">${fighter(0, 0, "punch", "#d9c7e3")}</g>` +
+        `<rect x="52" y="86" width="16" height="11" rx="2" stroke="${ac}" stroke-width="1.4"/><path d="M68 89 l7 -3 v11 l-7 -3" stroke="${ac}" stroke-width="1.4" stroke-linejoin="round"/>` +
+        `<path d="M80 92 Q150 74 226 96" stroke="${ac}" stroke-width="1.4" stroke-dasharray="4 4"/>` +
+        `<line x1="48" y1="204" x2="236" y2="204" stroke="${FAINT}" stroke-width="2"/>` +
+        [48, 95, 189, 236].map((x) => `<line x1="${x}" y1="199" x2="${x}" y2="209" stroke="${MUTE}" stroke-width="1.2"/>`).join("") +
+        `<rect x="137" y="199" width="10" height="10" rx="1.5" transform="rotate(45 142 204)" fill="${GOLD}"/>` +
+        txt(48, 226, "0:00", { mono: true, size: 10, fill: MUTE }) +
+        txt(142, 226, "0:04 fixed", { mono: true, size: 10, w: 600, fill: GOLD, anchor: "middle" }) +
+        txt(236, 226, "0:08", { mono: true, size: 10, fill: MUTE, anchor: "end" }),
+      T3b:
+        txt(40, 60, "Live engine state s(t)", { size: 14, w: 600 }) +
+        `<rect x="40" y="74" width="204" height="78" rx="9" fill="rgba(0,0,0,0.3)" stroke="${FAINT}"/>` +
+        txt(54, 98, "red.state  = DOWN", { mono: true, size: 11, fill: MINT }) +
+        txt(54, 117, "blue.pose  = PIVOT", { mono: true, size: 11, fill: "#a9cbee" }) +
+        txt(54, 136, "tick = 0:04 · chunk k", { mono: true, size: 11, fill: GOLD }) +
+        `<rect x="40" y="166" width="58" height="26" rx="6" stroke="${FAINT}" fill="rgba(255,255,255,0.03)"/>` +
+        txt(69, 183, "k−1", { mono: true, size: 10.5, fill: MUTE, anchor: "middle" }) +
+        `<rect x="106" y="166" width="72" height="26" rx="6" stroke="${ac}" stroke-width="1.5" fill="${ac}" fill-opacity="0.28"/>` +
+        txt(142, 183, "k · live", { mono: true, size: 10.5, w: 700, anchor: "middle" }) +
+        `<rect x="186" y="166" width="58" height="26" rx="6" stroke="${FAINT}" stroke-dasharray="3 3"/>` +
+        txt(215, 183, "k+1", { mono: true, size: 10.5, fill: MUTE, anchor: "middle" }) +
+        txt(40, 222, "Visual memory yields to s(t).", { size: 11.5, fill: MUTE }),
     };
 
-    const busSVG = {
-      T0: `
-        <path d="M210 128 H320" stroke="#53a490" stroke-width="2" stroke-dasharray="4 4" class="lbp-flow"/>
-        <polygon points="322,128 313,123 313,133" fill="#53a490"/>
-        <rect x="225" y="102" width="78" height="19" rx="9" fill="#14231f" stroke="#3c8272"/>
-        <text x="264" y="114.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#8cd9c4">TEXT PRIOR</text>
-      `,
-      T1: `
-        <path d="M210 104 H320" stroke="#d8a852" stroke-width="2.3" class="lbp-flow"/>
-        <polygon points="322,104 313,99 313,109" fill="#d8a852"/>
-        <path d="M210 162 H320" stroke="rgba(216,168,82,0.45)" stroke-width="1.4" stroke-dasharray="3 4"/>
-        <rect x="226" y="79" width="76" height="18" rx="9" fill="#211b11" stroke="#c99a4b"/>
-        <text x="264" y="91" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.8" fill="#f0cb82">ID LOCKED</text>
-        <text x="264" y="176" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.6" fill="rgba(240,203,130,0.65)">MOTION OPEN</text>
-      `,
-      T2: `
-        <path d="M210 82 C258 82, 266 112, 320 112" fill="none" stroke="#e0887b" stroke-width="1.8" class="lbp-flow"/>
-        <path d="M210 128 H320" fill="none" stroke="#ef9c8f" stroke-width="2.1" class="lbp-flow"/>
-        <path d="M210 180 C258 180, 266 144, 320 144" fill="none" stroke="#e8c37c" stroke-width="1.8" class="lbp-flow"/>
-        <polygon points="322,128 313,123 313,133" fill="#ef9c8f"/>
-        <rect x="222" y="117" width="84" height="21" rx="10" fill="#261716" stroke="#c86b5e"/>
-        <text x="264" y="130.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.8" font-weight="700" fill="#f7bbb1">MODEL ROUTES</text>
-      `,
-      T3a: `
-        <path d="M210 112 H320" stroke="#b38ecc" stroke-width="3.2" class="lbp-flow"/>
-        <polygon points="324,112 313,106 313,118" fill="#b38ecc"/>
-        <path d="M210 176 C262 176, 268 142, 320 142" fill="none" stroke="#d8a852" stroke-width="1.7" stroke-dasharray="4 3"/>
-        <rect x="220" y="84" width="88" height="20" rx="10" fill="#22192b" stroke="#9e7fb0"/>
-        <text x="264" y="97" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.8" font-weight="700" fill="#dec8ec">FRAME-ALIGNED</text>
-        <text x="264" y="186" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.6" fill="#e8c37c">+ APPEARANCE</text>
-      `,
-      T3b: `
-        <path d="M210 112 H320" stroke="#7fb2e3" stroke-width="3.2" stroke-dasharray="9 5" class="lbp-flow"/>
-        <polygon points="324,112 313,106 313,118" fill="#7fb2e3"/>
-        <path d="M320 196 C276 214, 252 214, 210 196" fill="none" stroke="#5cc4a5" stroke-width="1.6" stroke-dasharray="4 3"/>
-        <polygon points="208,195 218,192 214,202" fill="#5cc4a5"/>
-        <rect x="220" y="84" width="88" height="20" rx="10" fill="#132231" stroke="#6a95bf"/>
-        <text x="264" y="97" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.8" font-weight="700" fill="#b7daf7">CHUNK STREAM</text>
-        <text x="264" y="226" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#7fd0ba">NEXT ACTION LOOP</text>
-      `,
+    // ---------- middle: how the specification reaches the renderer ----------
+    const mid = {
+      T0: arrow(268, 336, 134, ac, { dashed: true }) + txt(302, 122, "described", { mono: true, size: 10, fill: ac, anchor: "middle" }),
+      T1: arrow(268, 336, 120, GOLD) + txt(302, 108, "identity", { mono: true, size: 10, fill: GOLD, anchor: "middle" }) +
+        `<path d="M268 160 H330" stroke="${GOLD}" stroke-opacity="0.35" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>` +
+        txt(302, 178, "motion open", { mono: true, size: 9.5, fill: MUTE, anchor: "middle" }),
+      T2: [91, 131, 171].map((y) => `<path d="M262 ${y} C292 ${y} 300 134 328 134" stroke="${ac}" stroke-opacity="0.75" stroke-width="1.8" class="lbp-flow"/>`).join("") +
+        `<path d="M327 129 L336 134 L327 139" stroke="${ac}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
+        txt(302, 206, "routed", { mono: true, size: 10, fill: ac, anchor: "middle" }),
+      T3a: arrow(268, 336, 134, ac) + txt(302, 122, "frame-", { mono: true, size: 10, fill: ac, anchor: "middle" }) +
+        txt(302, 152, "aligned", { mono: true, size: 10, fill: ac, anchor: "middle" }),
+      T3b: arrow(268, 336, 120, ac, { dashed: true }) + txt(302, 108, "chunk k", { mono: true, size: 10, fill: ac, anchor: "middle" }) +
+        `<path d="M336 166 C320 192 284 192 270 170" stroke="${MINT}" stroke-width="1.6" stroke-dasharray="4 4"/>` +
+        `<path d="M266 178 L270 169 L278 175" stroke="${MINT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+        txt(302, 206, "next action", { mono: true, size: 9.5, fill: MINT, anchor: "middle" }),
     };
 
-    // Right Courtyard Duel Viewport (x=328..658, y=34..222)
-    const stageSVG = {
-      T0: `
-        <!-- Unpinned ghosted fighters + ambiguous camera -->
-        <g opacity="0.42" class="lbp-drift">
-          <circle cx="424" cy="116" r="11" fill="none" stroke="#e07a6a" stroke-width="1.6" stroke-dasharray="3 3"/>
-          <path d="M424 127 L418 164 L404 192 M418 164 L434 192 M424 138 L450 144" stroke="#e07a6a" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
-        </g>
-        <g opacity="0.82">
-          <circle cx="446" cy="112" r="11" fill="rgba(224,122,106,0.22)" stroke="#f09586" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <path d="M446 123 L442 162 L428 192 M442 162 L458 192 M446 136 L476 142" stroke="#f09586" stroke-width="2.2" stroke-dasharray="5 3" fill="none"/>
-          <text x="446" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.2" fill="#f09586">RED? (STANDING)</text>
-        </g>
-        <g opacity="0.78">
-          <circle cx="556" cy="114" r="11" fill="rgba(123,174,224,0.22)" stroke="#9ec4eb" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <path d="M556 125 L558 162 L544 192 M558 162 L572 192 M556 138 L526 144" stroke="#9ec4eb" stroke-width="2.2" stroke-dasharray="5 3" fill="none"/>
-          <text x="556" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.2" fill="#9ec4eb">BLUE?</text>
-        </g>
-        <rect x="346" y="46" width="132" height="19" rx="4" fill="rgba(14,22,20,0.8)" stroke="rgba(127,208,186,0.4)"/>
-        <text x="354" y="59" font-family="JetBrains Mono,monospace" font-size="8" fill="#8cd9c4">LAYOUT &amp; FACES INVENTED</text>
-      `,
-      T1: `
-        <!-- Sharp locked heads with gold rings, loose dashed bodies -->
-        <g>
-          <circle cx="444" cy="110" r="16" fill="none" stroke="#e8c37c" stroke-width="1.4" stroke-dasharray="3 2"/>
-          <circle cx="444" cy="110" r="11" fill="#c95b4c" stroke="#f7c8bd" stroke-width="1.6"/>
-          <path d="M444 121 L440 160 L426 192 M440 160 L456 192 M444 134 L474 142" stroke="rgba(240,149,134,0.72)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
-          <text x="444" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#f0cb82">ID LOCKED</text>
-        </g>
-        <g>
-          <circle cx="556" cy="110" r="16" fill="none" stroke="#e8c37c" stroke-width="1.4" stroke-dasharray="3 2"/>
-          <circle cx="556" cy="110" r="11" fill="#4f7eac" stroke="#bdd9f5" stroke-width="1.6"/>
-          <path d="M556 121 L558 160 L544 192 M558 160 L572 192 M556 134 L526 142" stroke="rgba(158,196,235,0.72)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
-          <text x="556" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#f0cb82">ID LOCKED</text>
-        </g>
-        <rect x="346" y="46" width="154" height="19" rx="4" fill="rgba(26,21,13,0.85)" stroke="rgba(232,195,124,0.5)"/>
-        <text x="354" y="59" font-family="JetBrains Mono,monospace" font-size="8" fill="#f0cb82">CAST FIXED · POSE DRIFTS</text>
-      `,
-      T2: `
-        <!-- Solid bodies with routing ambiguity swap arc -->
-        <g>
-          <circle cx="436" cy="128" r="11" fill="#c95b4c" stroke="#f7c8bd" stroke-width="1.6"/>
-          <path d="M436 139 L426 168 L406 190 M426 168 L448 190 M436 146 L468 140" stroke="#e6897b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        </g>
-        <g>
-          <circle cx="552" cy="108" r="11" fill="#4f7eac" stroke="#bdd9f5" stroke-width="1.6"/>
-          <path d="M552 119 L548 158 L532 190 M548 158 L568 190 M552 132 L512 138" stroke="#85b5e3" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        </g>
-        <!-- Swap / leakage warning arc -->
-        <path d="M454 114 Q494 86 534 102" fill="none" stroke="#ef9c8f" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <text x="494" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.8" fill="#f7bbb1">OUTFIT / ENTITY ROUTING</text>
-        <rect x="346" y="46" width="174" height="19" rx="4" fill="rgba(34,20,19,0.85)" stroke="rgba(239,156,143,0.55)"/>
-        <text x="354" y="59" font-family="JetBrains Mono,monospace" font-size="8" fill="#f7bbb1">REFS COMPOSED · NO 3D LOCK</text>
-      `,
-      T3a: `
-        <!-- Locked 3D camera frustum + precise 0:04 knockdown geometry -->
-        <path d="M352 72 L456 176 L352 196 Z" fill="rgba(158,127,176,0.11)" stroke="rgba(207,182,223,0.4)" stroke-width="1" stroke-dasharray="3 3"/>
-        <circle cx="352" cy="72" r="4" fill="#cfb6df"/>
-        <!-- Red fighter precisely knocked down on ground at 0:04 -->
-        <g>
-          <rect x="394" y="156" width="96" height="40" rx="5" fill="rgba(158,127,176,0.12)" stroke="#b38ecc" stroke-width="1.2" stroke-dasharray="4 2"/>
-          <circle cx="468" cy="172" r="9.5" fill="#c95b4c" stroke="#f7c8bd" stroke-width="1.6"/>
-          <path d="M459 175 L430 182 L404 188 M430 182 L416 172 M450 177 L466 188" stroke="#f09586" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-          <text x="442" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#dec8ec">RED · DOWN @ 0:04</text>
-        </g>
-        <!-- Blue fighter locked in standing victory stance -->
-        <g>
-          <rect x="526" y="92" width="66" height="104" rx="5" fill="rgba(158,127,176,0.1)" stroke="#b38ecc" stroke-width="1.2" stroke-dasharray="4 2"/>
-          <circle cx="558" cy="108" r="10.5" fill="#4f7eac" stroke="#bdd9f5" stroke-width="1.6"/>
-          <path d="M558 119 L556 158 L540 190 M556 158 L576 190 M558 131 L526 146" stroke="#8fc1ed" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-          <text x="559" y="86" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#dec8ec">BLUE · LOCKED</text>
-        </g>
-        <rect x="346" y="46" width="166" height="19" rx="4" fill="rgba(30,22,38,0.88)" stroke="#9e7fb0"/>
-        <text x="354" y="59" font-family="JetBrains Mono,monospace" font-size="8" fill="#dec8ec">CLIP GEOMETRY ALIGNED</text>
-      `,
-      T3b: `
-        <!-- Live 3D bounding boxes + suppressed stale visual memory ghost -->
-        <!-- Suppressed stale memory ghost (crossed out) -->
-        <g opacity="0.34">
-          <circle cx="446" cy="112" r="9.5" fill="none" stroke="#e07a6a" stroke-width="1.2" stroke-dasharray="2 2"/>
-          <path d="M446 122 L446 154 M436 106 L456 126 M456 106 L436 126" stroke="#e07a6a" stroke-width="1.4" fill="none"/>
-          <text x="446" y="98" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.2" fill="#f09586">STALE KV OVERRIDDEN</text>
-        </g>
-        <!-- Authoritative 3D box keeping Red DOWN -->
-        <g>
-          <rect x="392" y="154" width="102" height="42" rx="4" fill="rgba(106,149,191,0.16)" stroke="#7fb2e3" stroke-width="1.6"/>
-          <circle cx="470" cy="172" r="9.5" fill="#c95b4c" stroke="#f7c8bd" stroke-width="1.6"/>
-          <path d="M461 175 L430 182 L404 188 M430 182 L416 172 M452 177 L468 188" stroke="#f09586" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-          <rect x="392" y="140" width="84" height="14" rx="2" fill="#244462"/>
-          <text x="434" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700" fill="#fff">ID#01 · DOWN</text>
-        </g>
-        <!-- Authoritative 3D box for Blue pivoting -->
-        <g>
-          <rect x="524" y="90" width="70" height="106" rx="4" fill="rgba(106,149,191,0.14)" stroke="#7fb2e3" stroke-width="1.6"/>
-          <circle cx="558" cy="108" r="10.5" fill="#4f7eac" stroke="#bdd9f5" stroke-width="1.6"/>
-          <path d="M558 119 L556 158 L540 190 M556 158 L576 190 M558 131 L526 146" stroke="#8fc1ed" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-          <rect x="524" y="76" width="70" height="14" rx="2" fill="#244462"/>
-          <text x="559" y="86" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700" fill="#fff">ID#02 · LIVE</text>
-        </g>
-        <rect x="346" y="46" width="184" height="19" rx="4" fill="rgba(14,28,40,0.9)" stroke="#6a95bf"/>
-        <text x="354" y="59" font-family="JetBrains Mono,monospace" font-size="8" fill="#9bc3e8">LIVE STATE OVERRIDES MEMORY</text>
-      `,
+    // ---------- right: the shot at 0:04 ----------
+    const R = 448, B = 566;
+    const stage = {
+      T0:
+        pill(356, 44, "Who falls, where, when: invented", ac) +
+        fighter(R - 14, GROUND, "stand", RED, { ghost: true, op: 0.75, cls: "lbp-drift" }) +
+        fighter(R + 8, GROUND, "fall", RED, { ghost: true, op: 0.45 }) +
+        fighter(B + 12, GROUND, "stand", BLUE, { ghost: true, op: 0.75 }) +
+        fighter(B - 14, GROUND, "punch", BLUE, { ghost: true, op: 0.4, cls: "lbp-drift" }) +
+        txt(R - 14, 108, "?", { size: 15, w: 600, fill: MUTE, anchor: "middle" }) +
+        txt(B + 12, 108, "?", { size: 15, w: 600, fill: MUTE, anchor: "middle" }),
+      T1:
+        pill(356, 44, "Faces fixed · motion invented", GOLD) +
+        fighter(R - 10, GROUND, "stand", RED, { ghost: true, op: 0.7 }) +
+        fighter(R + 10, GROUND, "fall", RED, { ghost: true, op: 0.38, cls: "lbp-drift" }) +
+        headRing(R - 10, GROUND, "stand", RED) +
+        fighter(B, GROUND, "punch", BLUE, { ghost: true, op: 0.7 }) +
+        headRing(B, GROUND, "punch", BLUE),
+      T2:
+        pill(356, 44, "References composed · no shared 3D", ac) +
+        fighter(R + 22, GROUND, "fall", RED, { ghost: true, op: 0.35, cls: "lbp-drift" }) +
+        fighter(R, GROUND, "fall", RED) +
+        fighter(B, GROUND, "punch", BLUE) +
+        `<path d="M${R - 30} 128 C${R + 10} 82 ${B - 30} 82 ${B - 3} 112" stroke="${ac}" stroke-width="1.5" stroke-dasharray="4 4"/>` +
+        txt((R + B) / 2 - 10, 92, "identities can swap", { mono: true, size: 9.5, fill: ac, anchor: "middle" }),
+      T3a:
+        pill(356, 44, "Pose and timing aligned", ac) +
+        box(R - 64, GROUND - 30, 106, 34, ac, "down · 0:04") +
+        fighter(R, GROUND, "down", RED) +
+        box(B - 46, GROUND - 100, 72, 104, ac, "locked") +
+        fighter(B, GROUND, "punch", BLUE),
+      T3b:
+        pill(356, 44, "Live state overrides memory", ac) +
+        box(R - 84, GROUND - 30, 106, 34, ac, "ID 01 · down") +
+        fighter(R - 20, GROUND, "down", RED) +
+        fighter(R + 36, GROUND, "stand", RED, { ghost: true, op: 0.5 }) +
+        `<path d="M${R + 26} ${GROUND - 92} l20 20 M${R + 46} ${GROUND - 92} l-20 20" stroke="${RED}" stroke-width="2" stroke-linecap="round" opacity="0.85"/>` +
+        txt(R + 36, GROUND - 100, "stale memory", { mono: true, size: 9.5, fill: MUTE, anchor: "middle" }) +
+        box(B - 32, GROUND - 100, 72, 104, ac, "ID 02 · live") +
+        `<circle cx="${B + 36}" cy="${GROUND - 107}" r="3.5" fill="${MINT}" class="lbp-blink"/>` +
+        fighter(B + 14, GROUND, "punch", BLUE),
     };
 
     const svg = `
-      <svg class="lbp-svg" viewBox="0 0 680 246" fill="none" role="img" aria-label="Interactive architectural specification diagram for ${tier}">
-        <!-- Subtle blueprint grid -->
-        <defs>
-          <pattern id="lbp-grid" width="18" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="1.5" cy="1.5" r="0.85" fill="rgba(255,255,255,0.09)"/>
-          </pattern>
-        </defs>
-        <rect x="0" y="0" width="680" height="246" fill="url(#lbp-grid)"/>
-
-        <!-- Column micro-headers -->
-        <text x="24" y="21" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" fill="rgba(255,255,255,0.45)" letter-spacing="1.2">01 · UPSTREAM SPECIFICATION</text>
-        <text x="330" y="21" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" fill="rgba(255,255,255,0.45)" letter-spacing="1.2">02 · COURTYARD DUEL CANVAS (t = 0:04)</text>
-
-        <!-- Upstream panel -->
-        ${upstreamSVG[tier]}
-
-        <!-- Signal bus -->
-        ${busSVG[tier]}
-
-        <!-- Right courtyard canvas frame -->
-        <rect x="328" y="34" width="330" height="188" rx="10" fill="#0d1614" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
-        <!-- Perspective courtyard stone floor lines -->
-        <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
-          <line x1="336" y1="194" x2="650" y2="194"/>
-          <line x1="354" y1="176" x2="632" y2="176"/>
-          <line x1="378" y1="160" x2="608" y2="160"/>
-          <line x1="410" y1="160" x2="368" y2="216"/>
-          <line x1="493" y1="160" x2="493" y2="216"/>
-          <line x1="576" y1="160" x2="618" y2="216"/>
+      <svg class="lbp-svg" viewBox="0 0 680 256" fill="none" role="img" aria-label="Courtyard knockdown at 0:04 under ${tier}">
+        ${txt(22, 20, "UPSTREAM SPECIFICATION", { mono: true, size: 9.5, w: 600, fill: MUTE, ls: 1.6 })}
+        ${txt(342, 20, "THE SHOT AT 0:04", { mono: true, size: 9.5, w: 600, fill: MUTE, ls: 1.6 })}
+        <rect x="22" y="32" width="240" height="212" rx="14" fill="rgba(255,255,255,0.03)" stroke="${ac}" stroke-opacity="0.5"/>
+        ${left[tier] || ""}
+        ${mid[tier] || ""}
+        <rect x="342" y="32" width="316" height="212" rx="14" fill="rgba(255,255,255,0.025)" stroke="${FAINT}"/>
+        <g stroke="rgba(232,238,235,0.07)" stroke-width="1">
+          <line x1="356" y1="${GROUND}" x2="644" y2="${GROUND}"/>
+          <line x1="372" y1="184" x2="628" y2="184"/>
+          <line x1="392" y1="166" x2="608" y2="166"/>
+          <line x1="430" y1="166" x2="386" y2="${GROUND + 10}"/>
+          <line x1="500" y1="166" x2="500" y2="${GROUND + 10}"/>
+          <line x1="570" y1="166" x2="614" y2="${GROUND + 10}"/>
         </g>
-        ${stageSVG[tier]}
-        <!-- Subtle timeline ruler at bottom of right canvas -->
-        <line x1="346" y1="210" x2="640" y2="210" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
-        <circle cx="520" cy="210" r="3.2" fill="#f5c35e"/>
-        <text x="346" y="206" font-family="JetBrains Mono,monospace" font-size="7.4" fill="rgba(255,255,255,0.42)">0:00</text>
-        <text x="520" y="204" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.6" font-weight="700" fill="#f5c35e">0:04</text>
-        <text x="640" y="206" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="7.4" fill="rgba(255,255,255,0.42)">0:08</text>
+        ${stage[tier] || ""}
+        <line x1="360" y1="228" x2="640" y2="228" stroke="${FAINT}" stroke-width="1.5"/>
+        <circle cx="500" cy="228" r="4" fill="${GOLD}"/>
+        ${txt(360, 240, "0:00", { mono: true, size: 9.5, fill: MUTE })}
+        ${txt(500, 241, "0:04", { mono: true, size: 10, w: 700, fill: GOLD, anchor: "middle" })}
+        ${txt(640, 240, "0:08", { mono: true, size: 9.5, fill: MUTE, anchor: "end" })}
       </svg>
     `;
     return { svg, timing: timingMap[tier] || "" };

@@ -563,7 +563,7 @@ footer .foot-links a:hover { color: var(--mint); }
   color: var(--muted);
 }
 #perspective .ladder-rail::before { content: "↑  External state decides"; top: 0; color: var(--blue); }
-#perspective .ladder-rail::after { content: "Generator decides"; bottom: 0; padding-left: 26px; }
+#perspective .ladder-rail::after { content: "Generator decides"; bottom: 0; padding-left: 36px; }
 #perspective .paths {
   position: relative;
   flex-direction: column-reverse;
@@ -576,7 +576,7 @@ footer .foot-links a:hover { color: var(--mint); }
 #perspective .paths::after {
   content: "";
   position: absolute;
-  left: 17px;
+  left: 27px;
   width: 2px;
   bottom: 22px;
   border-radius: 2px;
@@ -592,7 +592,7 @@ footer .foot-links a:hover { color: var(--mint); }
   transition: height 0.7s var(--ease-out);
 }
 #perspective .ladder-zone-lbl {
-  padding: 10px 0 4px 52px;
+  padding: 10px 0 4px 62px;
   font-size: 9px;
   letter-spacing: 0.16em;
   color: var(--muted);
@@ -615,6 +615,8 @@ footer .foot-links a:hover { color: var(--mint); }
   z-index: 1;
   --rx: 0deg; --ry: 0deg;
   transform: none;
+  overflow: visible;
+  margin-left: 10px;
   transition: background 0.45s ease, padding 0.45s var(--ease-out);
 }
 #perspective .path:hover { transform: none; box-shadow: none; }
@@ -631,7 +633,7 @@ footer .foot-links a:hover { color: var(--mint); }
   letter-spacing: -0.02em;
   transition: transform 0.45s var(--ease-out), background 0.35s ease, color 0.35s ease, box-shadow 0.45s ease;
 }
-#perspective .path:hover .rung-code { transform: scale(1.08); }
+#perspective .path:hover .rung-code { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
 #perspective .path .rung-body { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 #perspective .path .rung-body strong {
   font-size: 15px;
