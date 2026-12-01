@@ -1,9 +1,9 @@
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-344-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-52-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
+[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-346-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-54-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
 
-A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **344 verified references** and comparing **70 representative systems** across tiers 1–3 (`26` pre-fixed T3a renderers, `26` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
+A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **346 verified references** and comparing **72 representative systems** across tiers 1–3 (`27` pre-fixed T3a renderers, `27` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
 
 🌐 **Interactive Survey Hub & Searchable Library:** [https://genrender-hub.github.io/](https://genrender-hub.github.io/)
 
@@ -23,7 +23,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 
 > **Orthogonality note:** The **T3a vs. T3b** boundary is defined by *specification timing and causality* (whether $S_{1:T}$ is pre-fixed before sampling vs. causally driven by an evolving state), **not** wall-clock inference speed. A distilled pre-fixed clip renderer running faster than real-time remains T3a, whereas a causal stateful renderer running at 1 FPS remains T3b.
 
-## Tier 3b: Streamed & Stateful Renderers (26 systems)
+## Tier 3b: Streamed & Stateful Renderers (27 systems)
 
 | System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |
 |---|---|---|---|---|---|
@@ -52,9 +52,10 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [GameWM](https://arxiv.org/abs/2611.19247) | 2026 | Rules, state, layout, hit timing | DUV, depth, sem., capsule, sheet, 1st | H3 ref. / prefix + LoRA | Yes (13–18 FPS) |
 | [Code World Model 2.0](https://arxiv.org/abs/2611.22925) | 2026 | Scene state, multi-gran. motion, cam. | Coarse/fine proxies, 1st frame, text | H3 ref. + ProForcing | Yes (18 FPS) |
 | [ContextRenderer](https://arxiv.org/abs/2611.25838) | 2026 | Game state, interactions, style shifts | Multi-format proxy, dyn. text, subject refs. | Shared-RoPE seq. (H3/Wan) | No |
+| [M2R](https://arxiv.org/abs/2611.32445) | 2026 | Meshes, object poses, agent boxes | Flat-shaded mesh proxy, 1st frame, text, keys | Additive proxy embed. + surface KV memory | Yes (41 FPS) |
 | [MemoRenderer](https://arxiv.org/abs/2611.37359) | 2026 | Scene state, geometry, instance identity | Normal, instance, world/canon. coord. maps, 1st frame, text | Ch. concat. + instance KV bank (geom. retrieval) | Yes (26 FPS) |
 
-## Tier 3a: Pre-Fixed Clip Generative Renderers (26 systems)
+## Tier 3a: Pre-Fixed Clip Generative Renderers (27 systems)
 
 | System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Variant |
 |---|---|---|---|---|---|
@@ -84,6 +85,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [AnyGameRenderer](https://arxiv.org/abs/2610.31466) | 2026 | Entities, layout, game timing | Crude gameplay RGB, style ref., text | H3 ref. + LoRA | No |
 | [Video-Coder](https://arxiv.org/abs/2611.09894) | 2026 | Multi-turn 3D scene & motion | Blender white-box draft video, text | Frozen H3 ref. pathway | No |
 | [CoCode-World](https://arxiv.org/abs/2611.15602) | 2026 | Shared 3D scene, 2-player cams. & IDs | Paired 3D proxy videos, joint ref., text | H3 2-view ref. + LoRA | No |
+| [Eidetic CWM](https://arxiv.org/abs/2611.28878) | 2026 | Static code scene, camera route | Gray proxy + 3DGS appearance render, recent frames, text | H3 ref. blocks + LoRA | No |
 
 ## Tiers 1–2: Reference & Compositional Lineage (18 representative systems)
 

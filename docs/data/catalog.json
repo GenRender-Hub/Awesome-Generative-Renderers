@@ -7,11 +7,11 @@
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
     "counts": {
-      "cited_works": 344,
-      "systems_total": 70,
-      "tier3_total": 52,
-      "tier3a": 26,
-      "tier3b": 26,
+      "cited_works": 346,
+      "systems_total": 72,
+      "tier3_total": 54,
+      "tier3a": 27,
+      "tier3b": 27,
       "tier12": 18,
       "benchmarks": 30
     }
@@ -591,6 +591,28 @@
     },
     {
       "kind": "system",
+      "name": "Eidetic CWM",
+      "tier": "T3a",
+      "key": "tian2026eideticcwm",
+      "title": "Eidetic Code World Model",
+      "authors": "Tian, Wenqing and Zhang, Zijian and Liu, Qiang and Wang, Liang",
+      "year": "2026",
+      "date": "2026",
+      "url": "https://arxiv.org/abs/2611.28878",
+      "project_url": "",
+      "backbone": "",
+      "upstream": "Static code scene, camera route",
+      "inputs": "Gray proxy + 3DGS appearance render, recent frames, text",
+      "state_owner": "Code state + 3DGS memory",
+      "injection": "H3 ref. blocks + LoRA",
+      "injection_family": "In-Context / Ref Seq",
+      "training_data": "NR",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@misc{tian2026eideticcwm,\n  title = {{Eidetic Code World Model}},\n  author = {Tian, Wenqing and Zhang, Zijian and Liu, Qiang and Wang, Liang},\n  howpublished = {arXiv preprint arXiv:2611.28878},\n  year = {2026},\n  eprint = {2611.28878},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.28878},\n}"
+    },
+    {
+      "kind": "system",
       "name": "FrameDiffuser",
       "tier": "T3b",
       "key": "beisswenger2025framediffuser",
@@ -1138,6 +1160,28 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{wang2026contextrenderer,\n  author = {Wang, Runze and Zha, Fei and He, Bing and Xu, Ke and Wu, Zhongyuan and Xie, Yuxuan and Wu, Wenzheng and Liu, Zhongyuan and Cai, Youcheng and Liu, Ligang},\n  title = {{ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds}},\n  howpublished = {arXiv preprint arXiv:2611.25838},\n  year = {2026},\n  eprint = {2611.25838},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.25838}\n}"
+    },
+    {
+      "kind": "system",
+      "name": "M2R",
+      "tier": "T3b",
+      "key": "shin2026m2r",
+      "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
+      "authors": "Shin, Joonghyuk and Trevithick, Alex and Tothova",
+      "year": "2026",
+      "date": "2026",
+      "url": "https://arxiv.org/abs/2611.32445",
+      "project_url": "",
+      "backbone": "",
+      "upstream": "Meshes, object poses, agent boxes",
+      "inputs": "Flat-shaded mesh proxy, 1st frame, text, keys",
+      "state_owner": "Explicit mesh world",
+      "injection": "Additive proxy embed. + surface KV memory",
+      "injection_family": "Input / Feature Fusion",
+      "training_data": "≈200k UE episodes (Isekai3D)",
+      "realtime": true,
+      "realtime_note": "Yes (41 FPS)",
+      "bibtex": "@misc{shin2026m2r,\n  title = {{A Mesh to Remember: Persistent Appearance for Interactive Video Worlds}},\n  author = {Shin, Joonghyuk and Trevithick, Alex and T{\\'o}thov{\\'a}, Katar{\\'i}na and Zhu, Liyuan and Huang, Shengyu and Park, Jaesik and De Mello, Shalini and Leal-Taix{\\'e}, Laura and de Lutio, Riccardo and Turki, Haithem},\n  howpublished = {arXiv preprint arXiv:2611.32445},\n  year = {2026},\n  eprint = {2611.32445},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.32445},\n}"
     },
     {
       "kind": "system",
@@ -2205,6 +2249,21 @@
       "realtime": true,
       "realtime_note": "Yes (26 FPS)",
       "bibtex": "@misc{lin2026memorenderer,\n  author = {Lin, Ming and Yin, Li and Huang, Zehuan and Wang, Yuzhen and Sun, Yang-Tian and Feng, Haoran and Zhang, Jianyi and Song, Zhenghao and Fan, Hongxing and Cao, Yan-Pei and Sheng, Lu},\n  title = {{MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory}},\n  howpublished = {arXiv preprint arXiv:2611.37359},\n  year = {2026},\n  eprint = {2611.37359},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.37359}\n}"
+    },
+    {
+      "key": "shin2026m2r",
+      "name": "M2R",
+      "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
+      "authors": "Shin, Joonghyuk and Trevithick, Alex and Tothova",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2611.32445",
+      "url": "https://arxiv.org/abs/2611.32445",
+      "track": "T3b",
+      "summary": "Meshes, object poses, agent boxes · Flat-shaded mesh proxy, 1st frame, text, keys · Additive proxy embed. + surface KV memory",
+      "realtime": true,
+      "realtime_note": "Yes (41 FPS)",
+      "bibtex": "@misc{shin2026m2r,\n  title = {{A Mesh to Remember: Persistent Appearance for Interactive Video Worlds}},\n  author = {Shin, Joonghyuk and Trevithick, Alex and T{\\'o}thov{\\'a}, Katar{\\'i}na and Zhu, Liyuan and Huang, Shengyu and Park, Jaesik and De Mello, Shalini and Leal-Taix{\\'e}, Laura and de Lutio, Riccardo and Turki, Haithem},\n  howpublished = {arXiv preprint arXiv:2611.32445},\n  year = {2026},\n  eprint = {2611.32445},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.32445},\n}"
     },
     {
       "key": "li2026cocodeworld",
@@ -3557,21 +3616,6 @@
       "bibtex": "@misc{yu2026gsexplorer,\n  author = {Yu, Sicheng and Liu, Liu and Wang, Xinjie and Wang, Xinjiang and Ding, Taojun and Hu, Wenhao and Zhao, Beizhen and Yan, Puxin and Su, Zhizhong and Wang, Hao},\n  title = {{GSExplorer: Interactive World Generation with a Persistent 3D Gaussian World State}},\n  howpublished = {arXiv preprint arXiv:2611.01543},\n  year = {2026},\n  eprint = {2611.01543},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.01543}\n}"
     },
     {
-      "key": "zhang2026uniworld",
-      "name": "UniWorld",
-      "title": "UniWorld: A Unified World Model for Real-Time Visual World Simulation",
-      "authors": "Zhang, Xin and Chen, Yabo and Wang, Shuaiwei and Duan, Zixuan and Huang, Haibin and Xu, Feng and Li, Xuelong",
-      "year": "2026",
-      "venue": "arXiv",
-      "eprint": "2610.32381",
-      "url": "https://arxiv.org/abs/2610.32381",
-      "track": "T3b",
-      "summary": "Rolling depth trajectory, edits · Windowed depth latents, ref. image, text · H3 ControlNet-Union",
-      "realtime": true,
-      "realtime_note": "Yes (14+ FPS)",
-      "bibtex": "@misc{zhang2026uniworld,\n  author = {Zhang, Xin and Chen, Yabo and Wang, Shuaiwei and Duan, Zixuan and Huang, Haibin and Xu, Feng and Li, Xuelong},\n  title = {{UniWorld: A Unified World Model for Real-Time Visual World Simulation}},\n  howpublished = {arXiv preprint arXiv:2610.32381},\n  year = {2026},\n  eprint = {2610.32381},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.32381}\n}"
-    },
-    {
       "key": "zhang2026playgen2",
       "name": "PlayGen2",
       "title": "PlayGen2: Learning Real-Time Playable Worlds with Explicit 3D State",
@@ -4772,6 +4816,21 @@
       "bibtex": "@misc{alibabapai2025wan22fun,\n  author = {{Alibaba PAI}},\n  title = {{Wan2.2-Fun-5B-Control}},\n  howpublished = {Hugging Face model weights},\n  year = {2025},\n  url = {https://huggingface.co/alibaba-pai/Wan2.2-Fun-5B-Control}\n}"
     },
     {
+      "key": "lee2026dexplicit",
+      "name": "DeXplicit",
+      "title": "DeXplicit: Making Physical State Explicit in Dexterous Manipulation World Models",
+      "authors": "Lee, Adam and Xu, Mutian and Cao, Yukang and Tian, Shulin and Liu, Ziwei",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2610.30781",
+      "url": "https://arxiv.org/abs/2610.30781",
+      "track": "T3b",
+      "summary": "Hand actions → metric 3D state · Projected 3D point scaffold, history · Scaffold fusion (2-step)",
+      "realtime": true,
+      "realtime_note": "Yes",
+      "bibtex": "@misc{lee2026dexplicit,\n  author = {Lee, Adam and Xu, Mutian and Cao, Yukang and Tian, Shulin and Liu, Ziwei},\n  title = {{DeXplicit: Making Physical State Explicit in Dexterous Manipulation World Models}},\n  howpublished = {arXiv preprint arXiv:2610.30781},\n  year = {2026},\n  eprint = {2610.30781},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.30781}\n}"
+    },
+    {
       "key": "cheng2025wananimate",
       "name": "",
       "title": "Wan-Animate: Unified Character Animation and Replacement with Holistic Replication",
@@ -4935,21 +4994,6 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@misc{alayaworld2026,\n  author = {{AlayaWorld Team} and Zhang, Kaipeng and Li, Chuanhao and Zhan, Yifan and Ge, Yongtao and Yin, Yuanyang and Tan, Jiaming and He, Kang and Fan, Liaoyuan and Zhai, Mingliang and Liu, Ruicong and Xu, Xiaojie and Chu, Xuangeng and Li, Zhen and Lin, Zhengyuan and Wang, Zhixiang and Meng, Zian and Gao, Zihui},\n  title = {{AlayaWorld: Interactive Long-Horizon World Modeling -- Full Technical Report}},\n  howpublished = {arXiv preprint arXiv:2607.18367},\n  year = {2026},\n  eprint = {2607.18367},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.18367}\n}"
-    },
-    {
-      "key": "lee2026dexplicit",
-      "name": "DeXplicit",
-      "title": "DeXplicit: Making Physical State Explicit in Dexterous Manipulation World Models",
-      "authors": "Lee, Adam and Xu, Mutian and Cao, Yukang and Tian, Shulin and Liu, Ziwei",
-      "year": "2026",
-      "venue": "arXiv",
-      "eprint": "2610.30781",
-      "url": "https://arxiv.org/abs/2610.30781",
-      "track": "T3b",
-      "summary": "Hand actions → metric 3D state · Projected 3D point scaffold, history · Scaffold fusion (2-step)",
-      "realtime": true,
-      "realtime_note": "Yes",
-      "bibtex": "@misc{lee2026dexplicit,\n  author = {Lee, Adam and Xu, Mutian and Cao, Yukang and Tian, Shulin and Liu, Ziwei},\n  title = {{DeXplicit: Making Physical State Explicit in Dexterous Manipulation World Models}},\n  howpublished = {arXiv preprint arXiv:2610.30781},\n  year = {2026},\n  eprint = {2610.30781},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.30781}\n}"
     },
     {
       "key": "vidu2026reference",
@@ -5612,6 +5656,21 @@
       "bibtex": "@misc{zhou2026proxyup,\n  author = {Zhou, Zanwei and Cen, Jiazhong and Fang, Jiemin and He, Yumeng and Yang, Chen and Li, Sikuang and Meng, Fanpeng and Bao, Zhikuan and Shen, Wei and Tian, Qi},\n  title = {{ProxyUp: Training-Free Proxy-Conditioned Video Generation for Controllable Dynamics}},\n  howpublished = {arXiv preprint arXiv:2607.03732},\n  year = {2026},\n  eprint = {2607.03732},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.03732}\n}"
     },
     {
+      "key": "zhang2026uniworld",
+      "name": "UniWorld",
+      "title": "UniWorld: A Unified World Model for Real-Time Visual World Simulation",
+      "authors": "Zhang, Xin and Chen, Yabo and Wang, Shuaiwei and Duan, Zixuan and Huang, Haibin and Xu, Feng and Li, Xuelong",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2610.32381",
+      "url": "https://arxiv.org/abs/2610.32381",
+      "track": "T3b",
+      "summary": "Rolling depth trajectory, edits · Windowed depth latents, ref. image, text · H3 ControlNet-Union",
+      "realtime": true,
+      "realtime_note": "Yes (14+ FPS)",
+      "bibtex": "@misc{zhang2026uniworld,\n  author = {Zhang, Xin and Chen, Yabo and Wang, Shuaiwei and Duan, Zixuan and Huang, Haibin and Xu, Feng and Li, Xuelong},\n  title = {{UniWorld: A Unified World Model for Real-Time Visual World Simulation}},\n  howpublished = {arXiv preprint arXiv:2610.32381},\n  year = {2026},\n  eprint = {2610.32381},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.32381}\n}"
+    },
+    {
       "key": "tang2026paiactor",
       "name": "",
       "title": "PAI-Actor: Cinematic Multi-Character Replacement in Dynamic Scenes",
@@ -5940,6 +5999,21 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@misc{zhang2026solarwmmemory,\n  author = {Zhang, Zixin and Huang, Junchao and Du, Yihua and Lu, Dongyue and Zhao, Zhuoran and Kong, Xianghao and Chen, Bohong and Fang, Guian and Yan, Dongyu and Liu, Yaoyang and Qian, Shengju},\n  title = {{SolarWM H3 + Memory}: Training Memory for Video World Model Is Easier Than You Think},\n  howpublished = {SolarX-Team blog post},\n  year = {2026},\n  url = {https://solarx-team.github.io/SolarWM-H3-Memory/},\n  note = {November 2026; accessed November 18, 2026}\n}"
+    },
+    {
+      "key": "tian2026eideticcwm",
+      "name": "Eidetic CWM",
+      "title": "Eidetic Code World Model",
+      "authors": "Tian, Wenqing and Zhang, Zijian and Liu, Qiang and Wang, Liang",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2611.28878",
+      "url": "https://arxiv.org/abs/2611.28878",
+      "track": "T3a",
+      "summary": "Static code scene, camera route · Gray proxy + 3DGS appearance render, recent frames, text · H3 ref. blocks + LoRA",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@misc{tian2026eideticcwm,\n  title = {{Eidetic Code World Model}},\n  author = {Tian, Wenqing and Zhang, Zijian and Liu, Qiang and Wang, Liang},\n  howpublished = {arXiv preprint arXiv:2611.28878},\n  year = {2026},\n  eprint = {2611.28878},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.28878},\n}"
     },
     {
       "key": "hu2026longliverag",

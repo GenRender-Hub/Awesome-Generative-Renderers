@@ -660,7 +660,7 @@
 <line x1="1492.0" y1="487.0" x2="1522.0" y2="487.0" stroke="#806886" stroke-width="5.2"/><line x1="1493.0" y1="487.0" x2="1521.0" y2="487.0" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3"/><text x="1528.0" y="494.0" font-size="14" font-weight="700" fill="#5F4964">3b</text>
 <text x="948.0" y="518.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Interactive game engines &amp; live structure streams</text>
 <text x="948.0" y="687.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Coding agents &amp; executable rule harnesses</text>
-<text x="948.0" y="861.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Persistent world state &amp; rolling geometric streams</text>
+<text x="948.0" y="861.0" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Explicit 3D state: 3DGS maps, meshes &amp; occupancy</text>
 <rect x="934.0" y="947.0" width="658.0" height="133.0" rx="10" fill="#F2F6FA" stroke="#526F91" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="948.0" y="970.0" font-size="14.6" font-weight="700" fill="#3C5877">Contrasting Route: Implicit End-to-End WMs (Aug–Nov, Ch. 9)</text>
 <a class="metro-tchip" data-pw="mh3" href="https://arxiv.org/abs/2608.25927" target="_blank" rel="noopener">
@@ -843,11 +843,11 @@
 <image href="assets/org_icons/hkust.png" x="948.0" y="884.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
 <text x="970.0" y="898.5" font-size="11.6" font-weight="500" fill="#293431">GSExplorer</text>
 </a>
-<a class="metro-tchip" data-pw="mbr" href="https://arxiv.org/abs/2610.32381" target="_blank" rel="noopener">
-<title>UniWorld: A Unified World Model for Real-Time Visual World Simulation</title>
-<rect class="m-pill-bg" x="1159.0" y="874.8" width="208.0" height="38.5" rx="6" fill="#F6F3F7" stroke="#C6B9C9" stroke-opacity="0.78" stroke-width="1.2"/>
-<image href="assets/org_icons/fudan.png" x="1166.0" y="884.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
-<text x="1188.0" y="898.5" font-size="11.6" font-weight="500" fill="#293431">UniWorld</text>
+<a class="metro-tchip" data-pw="mfus" href="https://arxiv.org/abs/2611.32445" target="_blank" rel="noopener">
+<title>A Mesh to Remember: Persistent Appearance for Interactive Video Worlds</title>
+<rect class="m-pill-bg" x="1159.0" y="874.8" width="208.0" height="38.5" rx="6" fill="#EFEBF0" stroke="#806886" stroke-opacity="0.78" stroke-width="1.2"/>
+<image href="assets/org_icons/nvidia.png" x="1166.0" y="884.8" width="18.5" height="18.5" preserveAspectRatio="xMidYMid meet"/>
+<text x="1188.0" y="898.5" font-size="11.6" font-weight="500" fill="#293431">M2R</text>
 </a>
 <a class="metro-tchip" data-pw="mxat" href="https://arxiv.org/abs/2611.07867" target="_blank" rel="noopener">
 <title>PlayGen2: Learning Real-Time Playable Worlds with Explicit 3D State</title>
@@ -908,12 +908,12 @@
 <text x="863.0" y="1150.0" text-anchor="middle" font-size="14" font-weight="700" fill="#293431">Jul '26</text>
 <text x="1263.0" y="1150.0" text-anchor="middle" font-size="14.2" font-weight="700" fill="#5F4964">Aug – Nov 2026 Terminal (chip colors match pathways in b)</text>
 <rect x="8.0" y="1168.0" width="1592.0" height="228.0" rx="11" fill="#FFFFFF" stroke="#D6D0C3" stroke-width="1.4"/>
-<text x="24.0" y="1192.0" font-size="16.5" font-weight="700" fill="#293431">b. Injection pathways (all 52 tier-3 systems)</text>
+<text x="24.0" y="1192.0" font-size="16.5" font-weight="700" fill="#293431">b. Injection pathways (all 54 tier-3 systems)</text>
 <rect x="24.0" y="1208.0" width="340.0" height="31.0" rx="7" fill="#F2ECF4" stroke="#B6A3BC" stroke-width="1.1"/>
-<text x="194.0" y="1229.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#5F4964">34 since mid-Aug '26 · 18 in October alone</text>
+<text x="194.0" y="1229.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#5F4964">36 since mid-Aug '26 · 18 in October alone</text>
 <g class="metro-pw-legend" data-pw="mfus" style="cursor:pointer;">
 <rect x="24.0" y="1257.0" width="17.5" height="13.5" rx="3" fill="#806886" stroke="rgba(0,0,0,0.18)" stroke-width="0.8"/>
-<text x="47.0" y="1269.5" font-size="13.5" fill="#293431">Input or feature fusion (17)</text>
+<text x="47.0" y="1269.5" font-size="13.5" fill="#293431">Input or feature fusion (18)</text>
 </g>
 <g class="metro-pw-legend" data-pw="mbr" style="cursor:pointer;">
 <rect x="298.0" y="1257.0" width="17.5" height="13.5" rx="3" fill="#C6B9C9" stroke="rgba(0,0,0,0.18)" stroke-width="0.8"/>
@@ -921,7 +921,7 @@
 </g>
 <g class="metro-pw-legend" data-pw="mh3" style="cursor:pointer;">
 <rect x="24.0" y="1289.0" width="17.5" height="13.5" rx="3" fill="#AD803B" stroke="rgba(0,0,0,0.18)" stroke-width="0.8"/>
-<text x="47.0" y="1301.5" font-size="13.5" fill="#293431">MiniMax-H3 ref. seq. (13)</text>
+<text x="47.0" y="1301.5" font-size="13.5" fill="#293431">MiniMax-H3 ref. seq. (14)</text>
 </g>
 <g class="metro-pw-legend" data-pw="mctx" style="cursor:pointer;">
 <rect x="298.0" y="1289.0" width="17.5" height="13.5" rx="3" fill="#526F91" stroke="rgba(0,0,0,0.18)" stroke-width="0.8"/>
@@ -939,7 +939,7 @@
 <rect x="24.0" y="1353.0" width="17.5" height="13.5" rx="3" fill="#AEB3B2" stroke="rgba(0,0,0,0.18)" stroke-width="0.8"/>
 <text x="47.0" y="1365.5" font-size="13.5" fill="#293431">Undisclosed (1)</text>
 </g>
-<line x1="580.0" y1="1324.0" x2="1518.0" y2="1324.0" stroke="#848E8B" stroke-width="1.3"/>
+<line x1="580.0" y1="1324.0" x2="1526.0" y2="1324.0" stroke="#848E8B" stroke-width="1.3"/>
 <rect class="metro-bar-blk" data-pw="mfus" x="596.5" y="1310.4" width="27" height="11.6" rx="2.2" fill="#806886" stroke="#fff" stroke-width="0.9"/>
 <rect class="metro-bar-blk" data-pw="mfus" x="596.5" y="1297.4" width="27" height="11.6" rx="2.2" fill="#806886" stroke="#fff" stroke-width="0.9"/>
 <text x="610.0" y="1292.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#293431">2</text>
@@ -1010,20 +1010,22 @@
 <rect class="metro-bar-blk" data-pw="mnr" x="1406.5" y="1206.4" width="27" height="11.6" rx="2.2" fill="#AEB3B2" stroke="#fff" stroke-width="0.9"/>
 <text x="1405.0" y="1201.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">18</text>
 <text x="1405.0" y="1344.0" text-anchor="middle" font-size="13.2" font-weight="800" fill="#293431">Oct</text>
-<rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1310.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1297.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1284.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1271.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mh3" x="1476.5" y="1258.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mfus" x="1476.5" y="1245.4" width="27" height="11.6" rx="2.2" fill="#806886" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mbr" x="1476.5" y="1232.4" width="27" height="11.6" rx="2.2" fill="#C6B9C9" stroke="#fff" stroke-width="0.9"/>
-<rect class="metro-bar-blk" data-pw="mxat" x="1476.5" y="1219.4" width="27" height="11.6" rx="2.2" fill="#5A7C74" stroke="#fff" stroke-width="0.9"/>
-<text x="1490.0" y="1214.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#293431">8</text>
+<rect class="metro-bar-blk" data-pw="mh3" x="1461.5" y="1310.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mh3" x="1461.5" y="1297.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mh3" x="1461.5" y="1284.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mh3" x="1461.5" y="1271.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mh3" x="1461.5" y="1258.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mh3" x="1491.5" y="1310.4" width="27" height="11.6" rx="2.2" fill="#AD803B" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mfus" x="1491.5" y="1297.4" width="27" height="11.6" rx="2.2" fill="#806886" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mfus" x="1491.5" y="1284.4" width="27" height="11.6" rx="2.2" fill="#806886" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mbr" x="1491.5" y="1271.4" width="27" height="11.6" rx="2.2" fill="#C6B9C9" stroke="#fff" stroke-width="0.9"/>
+<rect class="metro-bar-blk" data-pw="mxat" x="1491.5" y="1258.4" width="27" height="11.6" rx="2.2" fill="#5A7C74" stroke="#fff" stroke-width="0.9"/>
+<text x="1490.0" y="1253.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#293431">10</text>
 <text x="1490.0" y="1344.0" text-anchor="middle" font-size="13.2" font-weight="500" fill="#293431">Nov</text>
-<path d="M 1226.0 1190.0 L 1226.0 1181.0 L 1506.0 1181.0 L 1506.0 1190.0" fill="none" stroke="#5F4964" stroke-width="1.4"/>
-<text x="1220.0" y="1188.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#5F4964">Late-2026 surge (34) →</text>
+<path d="M 1226.0 1190.0 L 1226.0 1181.0 L 1519.0 1181.0 L 1519.0 1190.0" fill="none" stroke="#5F4964" stroke-width="1.4"/>
+<text x="1220.0" y="1188.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#5F4964">Late-2026 surge (36) →</text>
 <path d="M 595.0 1355.0 L 595.0 1362.0 L 865.0 1362.0 L 865.0 1355.0" fill="none" stroke="#8C9693" stroke-width="1.2"/>
 <text x="730.0" y="1380.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4E5B57">2025 (6)</text>
-<path d="M 907.0 1355.0 L 907.0 1362.0 L 1506.0 1362.0 L 1506.0 1355.0" fill="none" stroke="#7A6082" stroke-width="1.2"/>
-<text x="1206.5" y="1380.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">2026 (46)</text>
+<path d="M 907.0 1355.0 L 907.0 1362.0 L 1519.0 1362.0 L 1519.0 1355.0" fill="none" stroke="#7A6082" stroke-width="1.2"/>
+<text x="1213.0" y="1380.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">2026 (48)</text>
 </svg>

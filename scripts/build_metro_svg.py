@@ -276,7 +276,7 @@ def build_svg() -> str:
     out.append(f'<line x1="{sx(149.2)}" y1="{sy(93.1)}" x2="{sx(152.2)}" y2="{sy(93.1)}" stroke="{PAL["grplum"]}" stroke-width="5.2"/><line x1="{sx(149.3)}" y1="{sy(93.1)}" x2="{sx(152.1)}" y2="{sy(93.1)}" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3"/><text x="{sx(152.8)}" y="{sy(92.4)}" font-size="14" font-weight="700" fill="#5F4964">3b</text>')
     out.append(f'<text x="{sx(94.8)}" y="{sy(90.0)}" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Interactive game engines &amp; live structure streams</text>')
     out.append(f'<text x="{sx(94.8)}" y="{sy(73.1)}" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Coding agents &amp; executable rule harnesses</text>')
-    out.append(f'<text x="{sx(94.8)}" y="{sy(55.7)}" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Persistent world state &amp; rolling geometric streams</text>')
+    out.append(f'<text x="{sx(94.8)}" y="{sy(55.7)}" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Explicit 3D state: 3DGS maps, meshes &amp; occupancy</text>')
 
     # Implicit WM Contrast box (y=33.8..47.1)
     out.append(f'<rect x="{sx(93.4)}" y="{sy(47.1)}" width="{sx(65.8)}" height="{13.3*S}" rx="10" fill="#F2F6FA" stroke="{PAL["grblue"]}" stroke-width="1.5" stroke-dasharray="6 4"/>')
@@ -317,14 +317,14 @@ def build_svg() -> str:
 
     # ---- Panel (b): Injection pathways & monthly surge chart (y=2.2..25.0) ----
     out.append(f'<rect x="{sx(0.8)}" y="{sy(25.0)}" width="{sx(159.2)}" height="{22.8*S}" rx="11" fill="#FFFFFF" stroke="{PAL["grrule"]}" stroke-width="1.4"/>')
-    out.append(f'<text x="{sx(2.4)}" y="{sy(22.6)}" font-size="16.5" font-weight="700" fill="{PAL["grslate"]}">b. Injection pathways (all 52 tier-3 systems)</text>')
+    out.append(f'<text x="{sx(2.4)}" y="{sy(22.6)}" font-size="16.5" font-weight="700" fill="{PAL["grslate"]}">b. Injection pathways (all 54 tier-3 systems)</text>')
     out.append(f'<rect x="{sx(2.4)}" y="{sy(21.0)}" width="{sx(34.0)}" height="{3.1*S}" rx="7" fill="#F2ECF4" stroke="#B6A3BC" stroke-width="1.1"/>')
-    out.append(f'<text x="{sx(19.4)}" y="{sy(18.9)}" text-anchor="middle" font-size="13.2" font-weight="700" fill="#5F4964">34 since mid-Aug \'26 · 18 in October alone</text>')
+    out.append(f'<text x="{sx(19.4)}" y="{sy(18.9)}" text-anchor="middle" font-size="13.2" font-weight="700" fill="#5F4964">36 since mid-Aug \'26 · 18 in October alone</text>')
 
     legend_items = [
-        ("mfus", "Input or feature fusion (17)", 2.4, 15.2),
+        ("mfus", "Input or feature fusion (18)", 2.4, 15.2),
         ("mbr",  "Control branch or adapter (13)", 29.8, 15.2),
-        ("mh3",  "MiniMax-H3 ref. seq. (13)", 2.4, 12.0),
+        ("mh3",  "MiniMax-H3 ref. seq. (14)", 2.4, 12.0),
         ("mctx", "Other in-context seq. (4)", 29.8, 12.0),
         ("mxat", "Cross-attention (3)", 2.4, 8.8),
         ("mtf",  "Training-free inv. (1)", 29.8, 8.8),
@@ -337,7 +337,7 @@ def build_svg() -> str:
         out.append("</g>")
 
     # Monthly stacked bars (exact coordinates from metro.tex!)
-    out.append(f'<line x1="{sx(58.0)}" y1="{sy(9.4)}" x2="{sx(151.8)}" y2="{sy(9.4)}" stroke="#848E8B" stroke-width="1.3"/>')
+    out.append(f'<line x1="{sx(58.0)}" y1="{sy(9.4)}" x2="{sx(152.6)}" y2="{sy(9.4)}" stroke="#848E8B" stroke-width="1.3"/>')
     bars = [
         (61.0, "Jan", ["mfus","mfus"], False),
         (67.0, "Mar", ["mbr"], False),
@@ -351,39 +351,38 @@ def build_svg() -> str:
         (116.8,"Jul", ["mfus","mfus","mfus","mbr","mbr","mtf"], False),
         (124.6,"Aug", ["mh3","mctx","mxat"], False),
         (131.6,"Sep", ["mh3","mfus","mbr","mbr","mbr"], False),
-        (140.5,"Oct", ["mh3"]*6 + ["mfus"]*5 + ["mbr"]*3 + ["mctx"]*2 + ["mxat","mnr"], True),
-        (149.0,"Nov", ["mh3"]*5 + ["mfus","mbr","mxat"], False),
+        (140.5,"Oct", ["mh3"]*6 + ["mfus"]*5 + ["mbr"]*3 + ["mctx"]*2 + ["mxat","mnr"], (139.0, 142.0)),
+        (149.0,"Nov", ["mh3"]*5 + ["mh3","mfus","mfus","mbr","mxat"], (147.5, 150.5)),
     ]
-    for bx, mlbl, items, is_oct in bars:
-        if not is_oct:
+    for bx, mlbl, items, two_cols in bars:
+        is_oct = mlbl == "Oct" and bool(two_cols)
+        if not two_cols:
             for idx, pw in enumerate(items, 1):
                 by = 9.6 + (idx - 1) * 1.30
                 out.append(f'<rect class="metro-bar-blk" data-pw="{pw}" x="{sx(bx-1.35)}" y="{sy(by+1.16)}" width="27" height="11.6" rx="2.2" fill="{PAL[pw]}" stroke="#fff" stroke-width="0.9"/>')
             top_y = 9.6 + len(items) * 1.30
             out.append(f'<text x="{sx(bx)}" y="{sy(top_y + 0.35)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="{PAL["grslate"]}">{len(items)}</text>')
         else:
-            # Double-column 2x9 for October (18!)
-            col1, col2 = items[:9], items[9:]
-            for idx, pw in enumerate(col1, 1):
-                by = 9.6 + (idx - 1) * 1.30
-                out.append(f'<rect class="metro-bar-blk" data-pw="{pw}" x="{sx(139.0-1.35)}" y="{sy(by+1.16)}" width="27" height="11.6" rx="2.2" fill="{PAL[pw]}" stroke="#fff" stroke-width="0.9"/>')
-            for idx, pw in enumerate(col2, 1):
-                by = 9.6 + (idx - 1) * 1.30
-                out.append(f'<rect class="metro-bar-blk" data-pw="{pw}" x="{sx(142.0-1.35)}" y="{sy(by+1.16)}" width="27" height="11.6" rx="2.2" fill="{PAL[pw]}" stroke="#fff" stroke-width="0.9"/>')
-            top_y = 9.6 + 9 * 1.30
-            out.append(f'<text x="{sx(140.5)}" y="{sy(top_y + 0.35)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">18</text>')
+            # Two stacked columns: October (2x9 = 18) and November (2x5 = 10)
+            half = (len(items) + 1) // 2
+            for cx_col, col in zip(two_cols, (items[:half], items[half:])):
+                for idx, pw in enumerate(col, 1):
+                    by = 9.6 + (idx - 1) * 1.30
+                    out.append(f'<rect class="metro-bar-blk" data-pw="{pw}" x="{sx(cx_col-1.35)}" y="{sy(by+1.16)}" width="27" height="11.6" rx="2.2" fill="{PAL[pw]}" stroke="#fff" stroke-width="0.9"/>')
+            top_y = 9.6 + half * 1.30
+            out.append(f'<text x="{sx(bx)}" y="{sy(top_y + 0.35)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="{"#5F4964" if is_oct else PAL["grslate"]}">{len(items)}</text>')
         fw = "800" if is_oct else "500"
         out.append(f'<text x="{sx(bx)}" y="{sy(7.4)}" text-anchor="middle" font-size="13.2" font-weight="{fw}" fill="{PAL["grslate"]}">{mlbl}</text>')
 
     # Surge bracket & 2025 / 2026 year brackets
-    out.append(f'<path d="M {sx(122.6)} {sy(22.8)} L {sx(122.6)} {sy(23.7)} L {sx(150.6)} {sy(23.7)} L {sx(150.6)} {sy(22.8)}" fill="none" stroke="#5F4964" stroke-width="1.4"/>')
-    out.append(f'<text x="{sx(122.0)}" y="{sy(23.0)}" text-anchor="end" font-size="13.5" font-weight="700" fill="#5F4964">Late-2026 surge (34) →</text>')
+    out.append(f'<path d="M {sx(122.6)} {sy(22.8)} L {sx(122.6)} {sy(23.7)} L {sx(151.9)} {sy(23.7)} L {sx(151.9)} {sy(22.8)}" fill="none" stroke="#5F4964" stroke-width="1.4"/>')
+    out.append(f'<text x="{sx(122.0)}" y="{sy(23.0)}" text-anchor="end" font-size="13.5" font-weight="700" fill="#5F4964">Late-2026 surge (36) →</text>')
 
     out.append(f'<path d="M {sx(59.5)} {sy(6.3)} L {sx(59.5)} {sy(5.6)} L {sx(86.5)} {sy(5.6)} L {sx(86.5)} {sy(6.3)}" fill="none" stroke="#8C9693" stroke-width="1.2"/>')
     out.append(f'<text x="{sx(73.0)}" y="{sy(3.8)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4E5B57">2025 (6)</text>')
 
-    out.append(f'<path d="M {sx(90.7)} {sy(6.3)} L {sx(90.7)} {sy(5.6)} L {sx(150.6)} {sy(5.6)} L {sx(150.6)} {sy(6.3)}" fill="none" stroke="#7A6082" stroke-width="1.2"/>')
-    out.append(f'<text x="{sx(120.65)}" y="{sy(3.8)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">2026 (46)</text>')
+    out.append(f'<path d="M {sx(90.7)} {sy(6.3)} L {sx(90.7)} {sy(5.6)} L {sx(151.9)} {sy(5.6)} L {sx(151.9)} {sy(6.3)}" fill="none" stroke="#7A6082" stroke-width="1.2"/>')
+    out.append(f'<text x="{sx(121.3)}" y="{sy(3.8)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">2026 (48)</text>')
 
     out.append("</svg>")
     return "\n".join(out)
