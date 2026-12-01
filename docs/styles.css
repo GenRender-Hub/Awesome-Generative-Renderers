@@ -375,17 +375,17 @@ img { max-width: 100%; height: auto; }
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 14px 22px;
-  padding: 16px 8px;
+  gap: 12px 17px;
+  padding: 15px 6px;
   margin: 0 auto;
-  max-width: 1140px;
+  max-width: 1180px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.lockup-wall img { height: 27px; width: auto; max-width: 160px; object-fit: contain; transition: transform 0.15s; }
+.lockup-wall img { height: 25px; width: auto; max-width: 152px; object-fit: contain; transition: transform 0.15s; }
 .lockup-wall img:hover { transform: translateY(-1.5px); }
-.lockup-wall img.tall { height: 31px; }
-.lockup-wall img.wide { height: 22px; }
+.lockup-wall img.tall { height: 29px; }
+.lockup-wall img.wide { height: 21px; }
 
 .stats-row {
   display: flex;
