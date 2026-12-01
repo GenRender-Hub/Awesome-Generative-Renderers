@@ -622,7 +622,7 @@
     const wdStatus = document.getElementById("wd-loop-status");
     const wdSvgHost = document.getElementById("wd-loop-svg-host");
     let activeWd = "director";
-    let activeVMode = "pair";
+    let activeVMode = "wipe";
 
     const setWhoDecides = (key) => {
       const d = WD_DOMAINS[key];
@@ -634,7 +634,8 @@
       wdTitle.textContent = d.title;
       wdStatus.textContent = d.loopStatus;
       wdSvgHost.innerHTML = d.svg();
-      if (activeVMode === "pair") {
+      document.getElementById("wd-video-pair").classList.toggle("is-wipe", activeVMode === "wipe");
+      if (activeVMode === "pair" || activeVMode === "wipe") {
         wdLeftPill.textContent = "3D Proxy · S(t)";
         wdRightPill.textContent = "Rendered Video · Y(t)";
         loadSyncedVideos(wdLeft, wdRight, `assets/ramp/proxy_${key}.mp4`, `assets/ramp/render_${key}.mp4`, `assets/ramp/poster_${key}.jpg`);

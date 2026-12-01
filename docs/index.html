@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="motion.css" />
 </head>
 <body>
   <header class="site-header">
@@ -35,6 +36,13 @@
     <!-- MINIMAL FULL-BLEED CINEMASCOPE OPENING FILM -->
     <section class="opening-cinema opening-film" id="opening-cinema" aria-labelledby="hero-title">
       <video class="cinema-vid cinema-film-vid" id="hero-film" src="assets/ramp/hero_opening.mp4" poster="assets/ramp/hero_opening_poster.jpg" autoplay loop muted playsinline preload="auto"></video>
+
+      <!-- Viewfinder: crop marks and a live timecode read from the film -->
+      <div class="vf" aria-hidden="true">
+        <i class="vf-c tl"></i><i class="vf-c tr"></i><i class="vf-c bl"></i><i class="vf-c br"></i>
+        <div class="vf-hud vf-left"><span class="vf-rec"></span>REC&nbsp;&nbsp;TC <b id="vf-tc">00:00:00:00</b></div>
+        <div class="vf-hud vf-right">S(t) → Y(t)&nbsp;&nbsp;·&nbsp;&nbsp;24 FPS&nbsp;&nbsp;·&nbsp;&nbsp;16:9</div>
+      </div>
 
       <!-- Whisper-soft top & bottom editorial scrims -->
       <div class="cinema-scrim-top" aria-hidden="true"></div>
@@ -98,6 +106,12 @@
         <div class="stage-tl-fill" id="hero-tl-fill"></div>
       </div>
     </section>
+
+    <!-- RUNNING CREDITS: every tier-3 renderer in the master table -->
+    <div class="reel" aria-label="Tier-3 renderers in the master table">
+      <div class="reel-label"><span>Now rendering</span><b id="reel-count">54</b><span>tier-3 systems</span></div>
+      <div class="reel-window"><div class="reel-track" id="reel-track"></div></div>
+    </div>
 
     <!-- AUTHORS, QUICK RESOURCES & 15 OFFICIAL UNIVERSITY CALLIGRAPHY LOCKUPS -->
     <section class="cover-people" aria-label="Authors and institutions">
@@ -220,12 +234,13 @@
     </section>
 
     <!-- CHAPTER 3 DRIVING DOMAINS: WHO DECIDES WHAT HAPPENS NEXT? -->
-    <section class="sec alt" id="who-decides">
+    <section class="sec alt is-night" id="who-decides" data-shot="01" data-chapter="Who decides">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow"><span class="status-dot"></span> Chapter 3 · Driving Domains</div>
-            <h2>Who Decides What Happens Next When Video Models Become Renderers?</h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 01</b><span>Ch. 3 · Driving domains</span><span class="slate-tc"></span></div>
+            <h2 class="claim">One shot, <em>three decision loops.</em></h2>
+            <p class="claim-q">Who decides what happens next when video models become renderers?</p>
           </div>
           <p>One ramp shot—a red ball rolling down to knock aside a blue ball blocking the exit—splits into <b>three closed decision loops</b> depending on who owns the final say. Click a domain below to watch the paired <b>3D Proxy → Rendered Video</b> and trace how authority flows around the renderer.</p>
         </div>
@@ -290,7 +305,8 @@
                 <strong id="wd-stage-title">Targeted Revision: Delayed Impact (+0.6 s) on Locked Camera</strong>
               </div>
               <div class="wd-mode-toggle" id="wd-mode-toggle">
-                <button type="button" class="wd-mbtn active" data-vmode="pair">Side-by-Side</button>
+                <button type="button" class="wd-mbtn active" data-vmode="wipe">Wipe</button>
+                <button type="button" class="wd-mbtn" data-vmode="pair">Side-by-Side</button>
                 <button type="button" class="wd-mbtn" data-vmode="compare">Compare vs Base</button>
               </div>
             </div>
@@ -300,6 +316,7 @@
                 <span class="wd-vpill is-left" id="wd-left-pill">3D Proxy · S(t)</span>
                 <video id="wd-vid-left" src="assets/ramp/proxy_director.mp4" autoplay loop muted playsinline></video>
               </div>
+              <div class="wd-wipe-handle" aria-hidden="true"><span>Proxy</span><i></i><span>Render</span></div>
               <div class="wd-v-arrow" aria-hidden="true">
                 <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h22M19 8l8 8-8 8"/></svg>
               </div>
@@ -323,12 +340,12 @@
     </section>
 
     <!-- PERSPECTIVE: SPECIFICATION LADDER WITH BESPOKE SVG GLYPHS -->
-    <section class="sec" id="perspective">
+    <section class="sec" id="perspective" data-shot="02" data-chapter="Ladder">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow"><span class="status-dot"></span> Perspective · Ch. 2</div>
-            <h2>The Specification Ladder</h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 02</b><span>Ch. 2 · The specification ladder</span><span class="slate-tc"></span></div>
+            <h2 class="claim">Climb the ladder, <em>move the scene upstream.</em></h2>
           </div>
           <p>Click any tier card below to inspect its 2×4 factor precision contract (Appearance <i>A</i> vs. Structure <i>S</i>) and the exact failure mode traded into on our courtyard duel scenario.</p>
         </div>
@@ -408,12 +425,12 @@
     <!-- ================================================================
          INTERACTIVE 4-LINE METRO EVOLUTION MAP (ORIGINAL PAPER FIG 2!)
          ================================================================ -->
-    <section class="sec alt" id="metro-roadmap">
+    <section class="sec alt is-night" id="metro-roadmap" data-shot="03" data-chapter="Lineages">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow"><span class="status-dot"></span> Evolution Roadmap · Figure 2</div>
-            <h2>Four Converging Lineages &amp; Late-2026 Tier-3 Surge</h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 03</b><span>Figure 2 · Evolution roadmap</span><span class="slate-tc"></span></div>
+            <h2 class="claim">Four lineages, <em>one terminal.</em></h2>
           </div>
           <p>Interactive web edition of the survey's 4-line metro evolution map (2016–Nov 2026): 57 chronological stations with institution emblems converging into 38 late-2026 terminal systems, plus the monthly injection-pathway surge chart.</p>
         </div>
@@ -441,12 +458,12 @@
     </section>
 
     <!-- SYSTEM COMPARISON MATRIX (72 SYSTEMS) -->
-    <section class="sec" id="matrix">
+    <section class="sec" id="matrix" data-shot="04" data-chapter="Systems">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow"><span class="status-dot"></span> Master Table · 72 Systems</div>
-            <h2>System Comparison Matrix</h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 04</b><span>Appendix B · Master table</span><span class="slate-tc"></span></div>
+            <h2 class="claim"><span class="count-to" data-to="72">72</span> systems, <em>one schema.</em></h2>
           </div>
           <p>Synchronized directly from the Appendix Master Table (27 T3b + 27 T3a + 18 T1–2), cleanly formatted with speed badges and zero LaTeX leaks.</p>
         </div>
@@ -476,12 +493,12 @@
     </section>
 
     <!-- SEARCHABLE RESEARCH LIBRARY (346 CITED WORKS) -->
-    <section class="sec alt" id="library">
+    <section class="sec alt" id="library" data-shot="05" data-chapter="Library">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow"><span class="status-dot"></span> Verified Bibliography · 346 Works</div>
-            <h2>Searchable Research Library</h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 05</b><span>Verified bibliography</span><span class="slate-tc"></span></div>
+            <h2 class="claim"><span class="count-to" data-to="346">346</span> works, <em>one search box.</em></h2>
           </div>
           <p>Every cited work in the survey, filterable by research track, year, and real-time capability, with one-click BibTeX copy.</p>
         </div>
@@ -522,12 +539,12 @@
     </section>
 
     <!-- CITE & CONTRIBUTE -->
-    <section class="sec" id="cite">
+    <section class="sec is-night" id="cite" data-shot="06" data-chapter="Cite">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow"><span class="status-dot"></span> Citation &amp; Community</div>
-            <h2>Cite or Contribute</h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 06</b><span>Citation &amp; community</span><span class="slate-tc"></span></div>
+            <h2 class="claim">Cite, correct, <em>contribute.</em></h2>
           </div>
           <p>Help keep this living catalog current as new Tier-3 renderers, streaming runtimes, and adherence benchmarks appear.</p>
         </div>
@@ -562,6 +579,11 @@
   </main>
 
   <footer>
+    <div class="wrap wrap-credits">
+      <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Cut</b><span>End of reel</span></div>
+      <p class="wrap-line">That&rsquo;s a <em>wrap.</em></p>
+      <a class="rewind" href="#top"><span aria-hidden="true">⟲</span> Rewind to the first frame</a>
+    </div>
     <div class="wrap foot-inner">
       <span>GenRender-Hub · Video Models as Generative Renderers (November 2026)</span>
       <div class="foot-links">
@@ -572,6 +594,13 @@
     </div>
   </footer>
 
+  <nav class="hud" id="hud" aria-label="Chapter timeline">
+    <span class="hud-tc" id="hud-tc">00:00:00:00</span>
+    <div class="hud-track" id="hud-track"></div>
+    <a class="hud-top" href="#top" aria-label="Back to top">↑</a>
+  </nav>
+
   <script src="app.js"></script>
+  <script src="motion.js"></script>
 </body>
 </html>
