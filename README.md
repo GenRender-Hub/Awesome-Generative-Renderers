@@ -1,9 +1,9 @@
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-347-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-52-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
+[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-344-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-52-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
 
-A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **347 verified references** and comparing **70 representative systems** across tiers 1–3 (`26` pre-fixed T3a renderers, `26` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
+A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **344 verified references** and comparing **70 representative systems** across tiers 1–3 (`26` pre-fixed T3a renderers, `26` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
 
 🌐 **Interactive Survey Hub & Searchable Library:** [https://genrender-hub.github.io/](https://genrender-hub.github.io/)
 
@@ -115,11 +115,11 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [3DCodeBench](https://arxiv.org/abs/2606.01057) | Stage 1: Specification Construction | GT mesh, renders | 2 tracks | 212 |
 | [Code4Scene](https://arxiv.org/abs/2609.36777) | Stage 1: Specification Construction | Checklist; GT | 2 tasks | 170 |
 | [4DCodeBench](https://arxiv.org/abs/2610.03715) | Stage 1: Specification Construction | Video; 4D GT | 2 sets | 200 |
-| [BVB](https://arxiv.org/abs/2609.15478) | Stage 1: Specification Construction | Video and its QA | 1 task | 288 |
-| [CodeCap-Bench](https://arxiv.org/abs/2610.37341) | Stage 1: Specification Construction | Video, focal points | 5 cat. | 323 |
+| [BVB](https://arxiv.org/abs/2609.15478) | Stage 1: Specification Construction | Video & QA | 1 task | 288 |
+| [CodeCap-Bench](https://arxiv.org/abs/2610.37341) | Stage 1: Specification Construction | Video, focal pts. | 5 cat. | 323 |
 | [CineRecon](https://arxiv.org/abs/2610.16577) | Stage 1: Specification Construction | Video; checklists | 3 settings | 360 |
-| [MAVEBench](https://arxiv.org/abs/2611.22464) | Stage 1: Specification Construction | 3D cams., masks, depth | 3 axes | 50 |
-| [VibePrevisBench](https://arxiv.org/abs/2611.15789) | Stage 1: Specification Construction | Hidden scene facts | 4 briefs | 242 |
+| [MAVEBench](https://arxiv.org/abs/2611.22464) | Stage 1: Specification Construction | Cam., mask, depth | 3 axes | 50 |
+| [VibePrevisBench](https://arxiv.org/abs/2611.15789) | Stage 1: Specification Construction | Hidden facts | 4 briefs | 242 |
 | [PROWBench](https://arxiv.org/abs/2610.02205) | Stage 2: Rendering | Engine log | 5 subsets | 170 |
 | [WorldDraft](https://arxiv.org/abs/2611.16217) | Stage 2: Rendering | Sim. state; prompt | 48 worlds | 432 |
 | [ProxyGenBench](https://arxiv.org/abs/2611.34457) | Stage 2: Rendering | Checklists; inputs | 3 tasks | 312 |
@@ -128,16 +128,16 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [OmniVBench](https://arxiv.org/abs/2609.22069) | Stage 2: Rendering | Ref. checklists | 7 families | 813 |
 | [PAI-Bench-C](https://arxiv.org/abs/2512.01989) | Stage 2: Rendering | Source controls | 5 controls | 600 |
 | [WYD](https://arxiv.org/abs/2503.04666) | Stage 2: Rendering | Video, mask, pose | 9 cat. | 1,544 |
-| [VBench](https://arxiv.org/abs/2311.17982) | Stage 3: Final Video / System | Prompt and labels | 16 dims | ~100 |
+| [VBench](https://arxiv.org/abs/2311.17982) | Stage 3: Final Video / System | Prompt, labels | 16 dims | ~100 |
 | [VBench-2.0](https://arxiv.org/abs/2503.21755) | Stage 3: Final Video / System | Expected outcomes | 18 dims | ~70 |
-| [WorldScore](https://arxiv.org/abs/2504.00983) | Stage 3: Final Video / System | Input path, objects | 2 types | 3,000 |
-| [Orbia](https://arxiv.org/abs/2610.20693) | Stage 3: Final Video / System | RGB-D; first visit | 2 lengths | 720 |
+| [WorldScore](https://arxiv.org/abs/2504.00983) | Stage 3: Final Video / System | Path, objects | 2 types | 3,000 |
+| [Orbia](https://arxiv.org/abs/2610.20693) | Stage 3: Final Video / System | RGB-D; 1st visit | 2 lengths | 720 |
 | [StrideWorld](https://arxiv.org/abs/2611.24408) | Stage 3: Final Video / System | GT depth; stride | 6 actions | 140 |
 | [GAUGE](https://arxiv.org/abs/2608.05948) | Stage 3: Final Video / System | Real trajectories | 5 tasks | 9 |
-| [RigidBench](https://arxiv.org/abs/2608.15555) | Stage 3: Final Video / System | Simulator rollout | 5 tasks | 100 |
+| [RigidBench](https://arxiv.org/abs/2608.15555) | Stage 3: Final Video / System | Sim. rollout | 5 tasks | 100 |
 | [WMEval](https://arxiv.org/abs/2610.33894) | Stage 3: Final Video / System | Unity rollout, logs | 6 dims | 9 |
 | [StreamEval](https://arxiv.org/abs/2610.28402) | Stage 3: Final Video / System | Checkpoint oracles | 5 tasks | 300 |
-| [WBench](https://arxiv.org/abs/2605.25874) | Stage 3: Final Video / System | Path; first frame | 4 types | 289 |
+| [WBench](https://arxiv.org/abs/2605.25874) | Stage 3: Final Video / System | Path; 1st frame | 4 types | 289 |
 | [WorldMark](https://arxiv.org/abs/2604.21686) | Stage 3: Final Video / System | Flow; past frames | 2 views | 500 |
 | [PlayWorld](https://arxiv.org/abs/2608.13552) | Stage 3: Final Video / System | Yes/no rubric | – | 171 |
 | [StateBench](https://arxiv.org/abs/2609.03673) | Stage 3: Final Video / System | Annotated state | 3 types | 200 |
