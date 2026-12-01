@@ -3,7 +3,7 @@
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-346-4E6E91?style=flat-square)](docs/references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls)
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-347-4E6E91?style=flat-square)](docs/references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls)
 
 </div>
 
@@ -13,10 +13,10 @@
 
 Frontier video generation is shifting from open-ended content invention toward **faithful conditional rendering**: scene layout, identity, physics, rules, and timing move upstream into external specifications (prompts, reference images, 3D proxies, game engines, and simulators), leaving the video model to preserve what is specified and render the remaining visual detail.
 
-This repository curates the living paper list accompanying our survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond***—tracking **54 Tier-3 structure-conditioned renderers**, **18 representative reference-conditioned systems**, **30 evaluation benchmarks**, and **346 verified references**.
+This repository curates the living paper list accompanying our survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond***—tracking **54 Tier-3 structure-conditioned renderers**, **18 representative reference-conditioned systems**, **30 evaluation benchmarks**, and **347 verified references**.
 
 * **Interactive Survey Hub & Searchable Library:** [genrender-hub.github.io](https://genrender-hub.github.io/)
-* **One-Stop BibTeX Collection:** [`docs/references.bib`](docs/references.bib) (346 verified entries — every `BibTeX` badge below jumps directly to its entry)
+* **One-Stop BibTeX Collection:** [`docs/references.bib`](docs/references.bib) (347 verified entries — every `BibTeX` badge below jumps directly to its entry)
 * **Machine-Readable Tables:** [`data/systems.csv`](data/systems.csv) · [`data/benchmarks.csv`](data/benchmarks.csv) · [`docs/data/catalog.json`](docs/data/catalog.json)
 * **Maintainers & Contributions:** Maintained by [Xinye Li](https://asdfo123.github.io/) ([xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)) and the survey team. Missing a paper or spotted a metric update? [Open an issue](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml) or submit a Pull Request.
 

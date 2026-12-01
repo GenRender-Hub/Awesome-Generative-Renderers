@@ -7,7 +7,7 @@
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
     "counts": {
-      "cited_works": 346,
+      "cited_works": 347,
       "systems_total": 72,
       "tier3_total": 54,
       "tier3a": 27,
@@ -7031,6 +7031,21 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@misc{tong2025thinkingwithvideo,\n  author = {Tong, Jingqi and Mou, Yurong and Li, Hangcheng and Li, Mingzhe and Yang, Yongzhuo and Zhang, Ming and Chen, Qiguang and Liang, Tianyi and Hu, Xiaomeng and Zheng, Yining and Chen, Xinchi and Zhao, Jun and Huang, Xuanjing and Qiu, Xipeng},\n  title = {{Thinking with Video: Video Generation as a Promising Multimodal Reasoning Paradigm}},\n  howpublished = {arXiv preprint arXiv:2511.04570},\n  year = {2025},\n  eprint = {2511.04570},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2511.04570}\n}"
+    },
+    {
+      "key": "cheng2026physrag",
+      "name": "",
+      "title": "PhysRAG: Enhancing Physics-Awareness in Video Generation via Retrieval-Augmented Generation",
+      "authors": "Cheng, Kexu and Liu, Zicheng and Gao, Mingju and Song, Chunhe and Tang, Hao",
+      "year": "2026",
+      "venue": "European Conference on Computer Vision (ECCV)",
+      "eprint": "2606.26916",
+      "url": "https://arxiv.org/abs/2606.26916",
+      "track": "Benchmark",
+      "summary": "European Conference on Computer Vision (ECCV)",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@inproceedings{cheng2026physrag,\n  author = {Cheng, Kexu and Liu, Zicheng and Gao, Mingju and Song, Chunhe and Tang, Hao},\n  title = {{PhysRAG: Enhancing Physics-Awareness in Video Generation via Retrieval-Augmented Generation}},\n  booktitle = {European Conference on Computer Vision (ECCV)},\n  year = {2026},\n  eprint = {2606.26916},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.26916}\n}"
     },
     {
       "key": "zhang2025videorepa",
