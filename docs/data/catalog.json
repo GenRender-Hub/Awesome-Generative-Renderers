@@ -450,7 +450,7 @@
       "upstream": "Layout, motion, physics, camera",
       "inputs": "Three.js proxy video, ref. image",
       "state_owner": "Agent program",
-      "injection": "H3 early-step (25%), TF",
+      "injection": "H3 early-step (25%), training-free",
       "injection_family": "In-Context / Ref Seq",
       "training_data": "None (frozen MiniMax-H3)",
       "realtime": false,
@@ -630,7 +630,7 @@
       "injection_family": "Control Branch / Adapter",
       "training_data": "UE5 per-environment captures",
       "realtime": false,
-      "realtime_note": "≈1 FPS",
+      "realtime_note": "No (≈1 FPS)",
       "bibtex": "@misc{beisswenger2025framediffuser,\n  author = {Beisswenger, Ole and Dihlmann, Jan-Niklas and Lensch, Hendrik P. A.},\n  title = {{FrameDiffuser: G-Buffer-Conditioned Diffusion for Neural Forward Frame Rendering}},\n  howpublished = {arXiv preprint arXiv:2512.16670},\n  year = {2025},\n  eprint = {2512.16670},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2512.16670}\n}"
     },
     {
@@ -1070,7 +1070,7 @@
       "injection_family": "In-Context / Ref Seq",
       "training_data": "10k H3-generated racing clips",
       "realtime": true,
-      "realtime_note": "Yes (8 GPUs)",
+      "realtime_note": "Yes (8× GB200)",
       "bibtex": "@misc{lu2026streamrender,\n  author = {Lu, Yanzuo and Ye, Tian and Li, Yitong and Xue, Shuchen and Liu, Haozhe and Han, Song and Xie, Enze},\n  title = {{StreamRender-H3}: Interactive Coding Worlds with Real-time Streaming Diffusion Render},\n  howpublished = {NVIDIA Research project page and technical blog},\n  year = {2026},\n  url = {https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/},\n  note = {Weights released on Hugging Face October 11, 2026; accessed November 2, 2026}\n}"
     },
     {
@@ -1108,7 +1108,7 @@
       "project_url": "(see arXiv)",
       "backbone": "MiniMax-H3 (33B); Wan2.2-I2V-A14B (14B); Wan2.2-TI2V-5B (5B)",
       "upstream": "Rules, state, layout, hit timing",
-      "inputs": "DUV, depth, sem., capsule, sheet, 1st",
+      "inputs": "DUV, depth, sem., capsule, sheet, 1st frame",
       "state_owner": "GameWM-engine",
       "injection": "H3 ref. / prefix + LoRA",
       "injection_family": "In-Context / Ref Seq",
@@ -1596,7 +1596,7 @@
       "state_owner": "–",
       "injection": "Persistent KV + DVA/ACG",
       "injection_family": "Other / Undisclosed",
-      "training_data": "None (training-free on RF)",
+      "training_data": "None (training-free on Rolling Forcing)",
       "realtime": true,
       "realtime_note": "Yes",
       "bibtex": "@misc{ok2026customforcing,\n  author = {Ok, Yunseung and Kim, Hyunsoo and Kim, Minseo and Kim, Suhyun},\n  title = {{Custom Forcing: Training-Free Subject Customization for Autoregressive Video Generation}},\n  howpublished = {arXiv preprint arXiv:2610.02914},\n  year = {2026},\n  eprint = {2610.02914},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.02914}\n}"
@@ -2215,7 +2215,7 @@
       "eprint": "2611.19247",
       "url": "https://arxiv.org/abs/2611.19247",
       "track": "T3b",
-      "summary": "Rules, state, layout, hit timing · DUV, depth, sem., capsule, sheet, 1st · H3 ref. / prefix + LoRA",
+      "summary": "Rules, state, layout, hit timing · DUV, depth, sem., capsule, sheet, 1st frame · H3 ref. / prefix + LoRA",
       "realtime": true,
       "realtime_note": "Yes (13–18 FPS)",
       "bibtex": "@misc{he2026gamewm,\n  author = {He, Bing and Wang, Runze and Zha, Fei and Wu, Zhongyuan and Xu, Ke and Zhuang, Tao and Xie, Yuxuan and Liu, Zhongyuan},\n  title = {{GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models}},\n  howpublished = {arXiv preprint arXiv:2611.19247},\n  year = {2026},\n  eprint = {2611.19247},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.19247}\n}"
@@ -2622,7 +2622,7 @@
       "track": "T3b",
       "summary": "Track map, physics, racing rules · 13-class semantic stream, ref., narration · H3 ref. + DMD",
       "realtime": true,
-      "realtime_note": "Yes (8 GPUs)",
+      "realtime_note": "Yes (8× GB200)",
       "bibtex": "@misc{lu2026streamrender,\n  author = {Lu, Yanzuo and Ye, Tian and Li, Yitong and Xue, Shuchen and Liu, Haozhe and Han, Song and Xie, Enze},\n  title = {{StreamRender-H3}: Interactive Coding Worlds with Real-time Streaming Diffusion Render},\n  howpublished = {NVIDIA Research project page and technical blog},\n  year = {2026},\n  url = {https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/},\n  note = {Weights released on Hugging Face October 11, 2026; accessed November 2, 2026}\n}"
     },
     {
@@ -2650,7 +2650,7 @@
       "eprint": "",
       "url": "https://code-video-model.github.io/tech_report.pdf",
       "track": "T3a",
-      "summary": "Layout, motion, physics, camera · Three.js proxy video, ref. image · H3 early-step (25%), TF",
+      "summary": "Layout, motion, physics, camera · Three.js proxy video, ref. image · H3 early-step (25%), training-free",
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{cvm2026codevideomodel,\n  author = {{Code Video Model Team}},\n  title = {{Code Video Model}: Conditioning Video Generation on Code},\n  howpublished = {Microsoft Research technical report},\n  year = {2026},\n  url = {https://code-video-model.github.io/tech_report.pdf},\n  note = {Project page: https://code-video-model.github.io/}\n}"
@@ -3177,7 +3177,7 @@
       "track": "T3b",
       "summary": "Geometry, materials, lighting · 9 G-buffer ch. + irradiance, prev. frame · ControlNet + LoRA",
       "realtime": false,
-      "realtime_note": "≈1 FPS",
+      "realtime_note": "No (≈1 FPS)",
       "bibtex": "@misc{beisswenger2025framediffuser,\n  author = {Beisswenger, Ole and Dihlmann, Jan-Niklas and Lensch, Hendrik P. A.},\n  title = {{FrameDiffuser: G-Buffer-Conditioned Diffusion for Neural Forward Frame Rendering}},\n  howpublished = {arXiv preprint arXiv:2512.16670},\n  year = {2025},\n  eprint = {2512.16670},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2512.16670}\n}"
     },
     {
@@ -3993,7 +3993,7 @@
     {
       "key": "chen2025phantomdata",
       "name": "",
-      "title": "Phantom-Data : Towards a General Subject-Consistent Video Generation Dataset",
+      "title": "Phantom-Data: Towards a General Subject-Consistent Video Generation Dataset",
       "authors": "Chen, Zhuowei and Li, Bingchuan and Ma, Tianxiang and Liu, Lijie and Liu, Mingcong and Zhang, Yi and Li, Gen and Li, Xinghui and Zhou, Siyu and He, Qian and Wu, Xinglong",
       "year": "2025",
       "venue": "arXiv",
