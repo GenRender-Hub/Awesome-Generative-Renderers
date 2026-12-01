@@ -1,17 +1,19 @@
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-346-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-54-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
+[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-346-4E6E91?style=flat-square)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-54-785C84?style=flat-square)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=flat-square)](#evaluation-benchmarks)
 
-A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **346 verified references** and comparing **72 representative systems** across tiers 1–3 (`27` pre-fixed T3a renderers, `27` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
+Curated research catalog and interactive companion for the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synchronized directly from the paper's verified bibliography and LaTeX tables: **346 cited works**, **72 compared systems** (`27` pre-fixed T3a, `27` streamed/stateful T3b, `18` reference-conditioned T1–T2), and **30 evaluation benchmarks**.
 
-🌐 **Interactive Survey Hub & Searchable Library:** [https://genrender-hub.github.io/](https://genrender-hub.github.io/)
+**Interactive Survey Hub & Searchable Library:** [genrender-hub.github.io](https://genrender-hub.github.io/) · **Contact:** [xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)
+
+**Contents:** [Specification Ladder](#specification-ladder) · [Streaming Runtime Snapshot](#streaming-runtime-snapshot) · [Tier 3b (27)](#tier-3b-streamed--stateful-renderers) · [Tier 3a (27)](#tier-3a-pre-fixed-clip-renderers) · [Backbones & T1–T2](#base-backbones--reference-lineage) · [Benchmarks (30)](#evaluation-benchmarks) · [Data & Contributing](#machine-readable-data--contributing) · [Citation](#citation)
 
 ![External specification in generative video rendering](docs/assets/teaser.png)
 
-## Core Framework: The Specification Ladder
+## Specification Ladder
 
-Frontier video generation is shifting from open-ended content invention toward **faithful conditional rendering**: decisions about scene layout, identity, rules, and timing move upstream into external specifications, leaving the video model to preserve what is specified and synthesize omitted visual detail.
+Frontier video generation is shifting from open-ended content invention toward **faithful conditional rendering**: scene layout, identity, rules, and timing move upstream into external specifications, leaving the video model to preserve what is specified and synthesize omitted visual detail.
 
 | Tier | Upstream Specification | Precision | Timing | Authority |
 |---|---|---|---|---|
@@ -21,9 +23,38 @@ Frontier video generation is shifting from open-ended content invention toward *
 | **T3a** | Externally constructed structure (clay, G-buffers, code, sim) | Frame-aligned | **Pre-fixed** before sampling | External clip specification |
 | **T3b** | Externally constructed structure from live engine / agent | Frame-aligned | **Streamed** chunk by chunk | External evolving state |
 
-> **Orthogonality note:** The **T3a vs. T3b** boundary is defined by *specification timing and causality* (whether $S_{1:T}$ is pre-fixed before sampling vs. causally driven by an evolving state), **not** wall-clock inference speed. A distilled pre-fixed clip renderer running faster than real-time remains T3a, whereas a causal stateful renderer running at 1 FPS remains T3b.
+> **Timing vs. speed:** The **T3a / T3b** boundary is defined by whether $S_{1:T}$ is pre-fixed before sampling or streamed causally from an evolving state, not by wall-clock FPS.
 
-## Tier 3b: Streamed & Stateful Renderers (27 systems)
+## Streaming Runtime Snapshot
+
+Reported throughput, latency, and peak memory across streaming renderers (as reported in each paper's own hardware, resolution, and measurement boundary; not directly comparable across rows).
+
+| System | Resolution | Hardware | Steps | Throughput (boundary) | Latency (definition) | Memory |
+|---|---|---|---|---|---|---|
+| [Matrix-Game 4.0](https://arxiv.org/abs/2610.27999) | 864×480 | 1×RTX 5090 | 1 / 2 | 83.4 (1-step) / ≈57 (2-step) FPS (steady-state model) | 112 ms keypress-to-frame at 60 FPS game loop (1-step) | 18.2 GiB |
+| ↳ same | 864×480 | RTX 5080 / 5070 Ti | 1 | 67 / 58 FPS (fixed prompts) | NR | 12.8 / 10.9 GiB |
+| [EdenLive 5B](https://assets.vast-eden.ai/assets/edenlive/EdenLive-tech-report.pdf) | 832×480 | 1×H100 | 4 | 73.52 FPS (encode + DiT + decode + transfer) | First chunk 826 ms; input-to-display ≈2 chunks | 28.5 GiB |
+| ↳ EdenLive 5B / 14B | 704p / 480p | 1 / 8×H100 | 4 | 29.80 / 26.76 FPS (same boundary) | First chunk 1162 / 1714 ms | 36.8 / 50.8 GiB |
+| [M2R](https://arxiv.org/abs/2611.32445) | 1280×704 | 1×GB200 | 2 | 41.1 FPS (FastVAE decoder; 19.2 FPS with the Wan2.2 VAE) | 0.19 s from an input to the first frame it affects | 33.6 GiB |
+| [AgentGarten](https://arxiv.org/abs/2610.12374) | 832×480 | 1×H100 | 4 | >35 FPS (incl. encode, decode, transfer) | ≈878 ms | NR |
+| [Magpie](https://arxiv.org/abs/2608.27168) | 1280×768 | 1×H100 | 3 | 32.2 FPS compute (620 ms / 20-frame chunk) | ≈1.55 s end-to-end (0.83 s prep + 0.1 s + 0.62 s) | ≈34 GB |
+| [AlayaRenderer-Flash](https://arxiv.org/abs/2607.18703) | 832×448 | 1×H200 | 4 | 31.54 FPS (encode + DiT + decode); 30 FPS loop | NR | 16.2 GB |
+| [SolarRenderer](https://arxiv.org/abs/2610.28630) | 1344×768 | 1 GPU | 4 | Bidir. 158 frames in ≈209 s; causal "up to 28 FPS" | NR | NR |
+| [MemoRenderer](https://arxiv.org/abs/2611.37359) | 832×480 | 1×H100 | 4 | 25.95 FPS (condition processing to CPU RGB; TinyVAE) | NR | NR |
+| [Wizard](https://arxiv.org/abs/2610.40339) | 832×480 | NR | 2 | 20 FPS | NR | NR |
+| [BoxWorld](https://arxiv.org/abs/2610.36371) | 832×480 | NR (H100 base) | 4 | 20.7 FPS (matching LongLive ) | NR | NR |
+| [UniWorld](https://arxiv.org/abs/2610.32381) | 960×544 | 8×H100 | 8 | 14.47 FPS steady state (DiT only; 14 FPS target) | First window 21.1 s (DiT only, 345 fr.) | 9.0 + 7.0 GiB |
+| [RealWonder](https://arxiv.org/abs/2603.05449) | 832×480 | 1×H200 | 4 | 13.2 FPS interactive physics + DiT | 0.73 s action to outcome; <100 ms/fr.; ≈13.5 s initial 3D recon. | NR |
+| [PlayGen2](https://arxiv.org/abs/2611.07867) | 160×120 | MacBook M4 Pro | 4 / 8 | 6.19 / 4.98 FPS serial (Doom state + neural render) | 161 / 201 ms backend per frame | NR |
+| [StreamRender-H3](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) | 1344×768 | 8×GB200 | 2 | 218 ms two-step DiT per streaming step; VAE decode 23.8 ms per 2 latent frames (720p, 1×GB200) | ≈517 ms (2.56 FPS on 8×H100) | NR |
+| [Code World Model 2.0](https://arxiv.org/abs/2611.22925) | 1344×768 | 8 GPUs (Ulysses-8) | 4 | 18.0 FPS steady-state, 1.82× over 9.9 FPS (TAE + DiT + causal VAE) | 930 ms steady-state chunk period (vs. 1770 ms) | NR |
+| [GameWM (33B)](https://arxiv.org/abs/2611.19247) | 1280×704 | 8×H200 | 4 | 13–18 FPS latent rollout (0.94–1.30 s / 17-fr. chunk) | First chunk 3.1 s (incl. 2.2 s KV prefill; offline VAE) | NR |
+| [Streaming CWM](https://github.com/TingtingLiao/streaming-code-world-model) | 1344×768 | 1×H200 | 4 | 5.1 s per 0.71 s chunk (sub-real-time) | ≈10.2 s | 123 GB |
+| [FrameDiffuser](https://arxiv.org/abs/2512.16670) | NR | 1×RTX 4090 | 10 | ≈1 FPS | NR | NR |
+
+## Tier 3b: Streamed & Stateful Renderers
+
+All **27** surveyed systems where externally constructed structure streams or updates across stateful turns.
 
 | System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |
 |---|---|---|---|---|---|
@@ -55,7 +86,9 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [M2R](https://arxiv.org/abs/2611.32445) | 2026 | Meshes, object poses, agent boxes | Flat-shaded mesh proxy, 1st frame, text, keys | Additive proxy embed. + surface KV memory | Yes (41 FPS) |
 | [MemoRenderer](https://arxiv.org/abs/2611.37359) | 2026 | Scene state, geometry, instance identity | Normal, instance, world/canon. coord. maps, 1st frame, text | Ch. concat. + instance KV bank (geom. retrieval) | Yes (26 FPS) |
 
-## Tier 3a: Pre-Fixed Clip Generative Renderers (27 systems)
+## Tier 3a: Pre-Fixed Clip Renderers
+
+All **27** surveyed systems where externally constructed structure is fixed per clip before sampling.
 
 | System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Variant |
 |---|---|---|---|---|---|
@@ -87,7 +120,25 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [CoCode-World](https://arxiv.org/abs/2611.15602) | 2026 | Shared 3D scene, 2-player cams. & IDs | Paired 3D proxy videos, joint ref., text | H3 2-view ref. + LoRA | No |
 | [Eidetic CWM](https://arxiv.org/abs/2611.28878) | 2026 | Static code scene, camera route | Gray proxy + 3DGS appearance render, recent frames, text | H3 ref. blocks + LoRA | No |
 
-## Tiers 1–2: Reference & Compositional Lineage (18 representative systems)
+## Base Backbones & Reference Lineage
+
+<details>
+<summary><strong>Base video backbones across all 54 Tier-3 renderers</strong> (click to expand)</summary>
+
+| Backbone Family | Native Conditioning Interface | Surveyed Tier-3 Renderers |
+|---|---|---|
+| **Wan family** | Control latents in Fun-Control ; VACE context blocks ; camera adapters | ControlHair , VerseCrafter , Coarse-to-Real , RealWonder , RealMaster , Gen. World Renderer , DriveCtrl , ProxyUp , AlayaRenderer-Flash , Closing the Loop , DAR , RGBX-Next , Magpie , Proxy2World , GenCine , EdenLive , Matrix-Game 4.0 , NeuralSRender , DeXplicit (VACE / Causal-rCM), BoxWorld (via LongLive ), Wizard , Fight World Model , GSExplorer , GameWM (5B/14B) , ContextRenderer (5B/14B) , MemoRenderer (1.3B) |
+| **MiniMax-H3 (33B)** | Unified Ref2VA sequence; H3 ControlNet-Union / LoRA adapters | Code World Model , Streaming CWM , LynnReal-Omni , CoDeR , WorldWeave , Code Video Model , Stateful Harness , SolarRenderer , AnyGameRenderer , UniWorld , Video-Coder , StreamRender-H3 , CoCode-World , GameWM (33B) , Code World Model 2.0 , ContextRenderer (33B) , Eidetic CWM |
+| **Cosmos family** | Modality-specific control branches; UND/GEN sequence towers | Cosmos-Transfer1 , AgentGarten , BodyBridge , M2R (Cosmos3-Nano, 8B) |
+| **CogVideoX / SVD / SD** | Latent channel concat., ControlNet, or hybrid self-attention | Diffusion as Shader , LightCrafter (CogVideoX); DiffusionRenderer (SVD); X2Video , FrameDiffuser (SD) |
+| **LingBot-World** | Dedicated camera conditioning branch | Programmable World Model |
+| **Trained from scratch** | – | PlayGen2 (cross-attending to depth/semantic projections of a learned explicit state) |
+| **Other / undisclosed** | Draft-conditioned video editor; undisclosed | VideoCoCo (OmniWeaving editor); Mallea (undisclosed) |
+
+</details>
+
+<details>
+<summary><strong>Tiers 1–2: Reference &amp; compositional lineage (18 representative systems)</strong> (click to expand)</summary>
 
 | System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |
 |---|---|---|---|---|---|
@@ -110,7 +161,11 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [Kling-Omni](https://arxiv.org/abs/2512.16776) | 2025 | Multimodal context (T2) | Text, images, video references | Shifted-window asym. attn. | No |
 | [Custom Forcing](https://arxiv.org/abs/2610.02914) | 2026 | Streaming subject identity (T1) | 5 subject anchor images, prompt | Persistent KV + DVA/ACG | Yes |
 
-## Evaluation Benchmarks (30 benchmarks across 3 pipeline stages)
+</details>
+
+## Evaluation Benchmarks
+
+**30 benchmarks** grouped by pipeline stage: specification construction (Stage 1), rendering a given specification (Stage 2), and final video or interactive system (Stage 3).
 
 | Benchmark | Stage | Target | Breakdown | Cases |
 |---|---|---|---|---|
@@ -145,9 +200,16 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [StateBench](https://arxiv.org/abs/2609.03673) | Stage 3: Final Video / System | Annotated state | 3 types | 200 |
 | [Visual Shell Game](https://arxiv.org/abs/2608.30692) | Stage 3: Final Video / System | Simulated ball | – | 64 |
 
-## Contributing
+## Machine-Readable Data & Contributing
 
-Want to add a new generative renderer, proxy benchmark, or streaming system? Open a Pull Request editing `docs/data/catalog.json` (or run `python3 scripts/sync_from_survey.py` against updated LaTeX tables) with the verified arXiv link, tier placement, and BibTeX entry, or email [xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk).
+All tables in this repository are exported in machine-readable formats for downstream analysis:
+
+- [`data/systems.csv`](data/systems.csv) — all 72 compared systems across tiers 1–3
+- [`data/benchmarks.csv`](data/benchmarks.csv) — all 30 evaluation benchmarks
+- [`docs/data/catalog.json`](docs/data/catalog.json) — unified JSON catalog backing [genrender-hub.github.io](https://genrender-hub.github.io/)
+- [`docs/references.bib`](docs/references.bib) — complete verified BibTeX (346 entries)
+
+To add a new generative renderer, streaming system, or adherence benchmark—or to report a factual correction—please [open an issue](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml), submit a Pull Request, or email [xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk).
 
 ## Citation
 

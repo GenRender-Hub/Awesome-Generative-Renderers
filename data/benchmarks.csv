@@ -1,0 +1,31 @@
+name,stage,year,url,output_type,target,breakdown,cases
+3DCodeBench,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2606.01057,Both,"GT mesh, renders",2 tracks,212
+Code4Scene,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2609.36777,Scene,Checklist; GT,2 tasks,170
+4DCodeBench,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2610.03715,Both,Video; 4D GT,2 sets,200
+BVB,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2609.15478,Render,Video & QA,1 task,288
+CodeCap-Bench,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2610.37341,Render,"Video, focal pts.",5 cat.,323
+CineRecon,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2610.16577,Render,Video; checklists,3 settings,360
+MAVEBench,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2611.22464,Both,"Cam., mask, depth",3 axes,50
+VibePrevisBench,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2611.15789,Both,Hidden facts,4 briefs,242
+PROWBench,Stage 2: Rendering,2026,https://arxiv.org/abs/2610.02205,Clip,Engine log,5 subsets,170
+WorldDraft,Stage 2: Rendering,2026,https://arxiv.org/abs/2611.16217,Clip,Sim. state; prompt,48 worlds,432
+ProxyGenBench,Stage 2: Rendering,2026,https://arxiv.org/abs/2611.34457,Clip,Checklists; inputs,3 tasks,312
+RenderBench,Stage 2: Rendering,2026,https://arxiv.org/abs/2610.08684,Clip,Real target video,2 tracks,12
+ProxyBench,Stage 2: Rendering,2026,https://arxiv.org/abs/2609.35023,Clip,Input path; proxy,–,300
+OmniVBench,Stage 2: Rendering,2026,https://arxiv.org/abs/2609.22069,Clip,Ref. checklists,7 families,813
+PAI-Bench-C,Stage 2: Rendering,2026,https://arxiv.org/abs/2512.01989,Clip,Source controls,5 controls,600
+WYD,Stage 2: Rendering,2026,https://arxiv.org/abs/2503.04666,Clip,"Video, mask, pose",9 cat.,"1,544"
+VBench,Stage 3: Final Video / System,2024,https://arxiv.org/abs/2311.17982,Clip,"Prompt, labels",16 dims,~100
+VBench-2.0,Stage 3: Final Video / System,2025,https://arxiv.org/abs/2503.21755,Clip,Expected outcomes,18 dims,~70
+WorldScore,Stage 3: Final Video / System,2025,https://arxiv.org/abs/2504.00983,Clip,"Path, objects",2 types,"3,000"
+Orbia,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2610.20693,Clip,RGB-D; 1st visit,2 lengths,720
+StrideWorld,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2611.24408,Stream,GT depth; stride,6 actions,140
+GAUGE,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2608.05948,Clip,Real trajectories,5 tasks,9
+RigidBench,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2608.15555,Clip,Sim. rollout,5 tasks,100
+WMEval,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2610.33894,Stream,"Unity rollout, logs",6 dims,9
+StreamEval,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2610.28402,Stream,Checkpoint oracles,5 tasks,300
+WBench,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2605.25874,Stream,Path; 1st frame,4 types,289
+WorldMark,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2604.21686,Stream,Flow; past frames,2 views,500
+PlayWorld,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2608.13552,Stream,Yes/no rubric,–,171
+StateBench,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2609.03673,Clip,Annotated state,3 types,200
+Visual Shell Game,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2608.30692,Stream,Simulated ball,–,64

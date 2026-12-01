@@ -29,6 +29,7 @@ def clean_tex(s: str) -> str:
     s = s.replace("--", "–").replace("$", "")
     s = re.sub(r"\\[\"'`^~]\{?([A-Za-z])\}?", r"\1", s)
     s = re.sub(r"[{}]", "", s)
+    s = re.sub(r"\s+([,.;:)])", r"\1", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
@@ -303,7 +304,90 @@ def sync_assets() -> None:
         shutil.copy2(fp, lockups_dir / fp.name)
 
 
-def render_readme(systems: list[dict], benches: list[dict], cited_count: int) -> str:
+def parse_efficiency(tex_path: Path, bib: dict[str, dict]) -> list[dict]:
+    rows: list[dict] = []
+    if not tex_path.exists():
+        return rows
+    for line in tex_path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("%") or s.startswith("\\") and not s.startswith(r"\quad"):
+            continue
+        if "&" not in s or r"\cmphead" in s:
+            continue
+        s_clean = re.sub(r"\\\\\s*$", "", s)
+        cols = [c.strip() for c in re.split(r"(?<!\\)&", s_clean)]
+        if len(cols) < 7:
+            continue
+        km = re.search(r"\\citep\{([^}]+)\}", cols[0])
+        key = km.group(1).split(",")[0].strip() if km else ""
+        is_sub = cols[0].startswith(r"\quad")
+        name = clean_tex(cols[0].replace(r"\quad", ""))
+        if is_sub:
+            name = "↳ " + name
+        binfo = bib.get(key, {})
+
+        def tidy(v: str) -> str:
+            v = re.sub(r"\^[a-z]", "", v)
+            v = v.replace("``", '"').replace("''", '"')
+            return clean_tex(v)
+
+        rows.append({
+            "name": name,
+            "url": binfo.get("url", ""),
+            "resolution": tidy(cols[1]),
+            "hardware": tidy(cols[2]),
+            "steps": tidy(cols[3]),
+            "throughput": tidy(cols[4]),
+            "latency": tidy(cols[5]),
+            "memory": tidy(cols[6]),
+        })
+    return rows
+
+
+def parse_backbones(tex_path: Path) -> list[dict]:
+    rows: list[dict] = []
+    if not tex_path.exists():
+        return rows
+    for line in tex_path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if "&" not in s or r"\cmphead" in s or s.startswith("%"):
+            continue
+        s_clean = re.sub(r"\\\\\s*$", "", s)
+        cols = [c.strip() for c in re.split(r"(?<!\\)&", s_clean)]
+        if len(cols) < 3:
+            continue
+        m = re.match(r"\\cmpmethod\{([^}]+)\}\{[^}]+\}", cols[0])
+        family = clean_tex(m.group(1)) if m else clean_tex(cols[0])
+        rows.append({
+            "family": family,
+            "interface": clean_tex(cols[1]),
+            "systems": clean_tex(cols[2]),
+        })
+    return rows
+
+
+def export_csvs(systems: list[dict], benches: list[dict]) -> None:
+    data_dir = HUB_DIR / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    with (data_dir / "systems.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["name", "tier", "year", "url", "settled_upstream", "renderer_inputs", "state_owner", "injection", "injection_family", "training_data", "realtime", "realtime_note"])
+        for x in systems:
+            w.writerow([x["name"], x["tier"], x["year"], x["url"], x["upstream"], x["inputs"], x["state_owner"], x["injection"], x["injection_family"], x["training_data"], x["realtime"], x["realtime_note"]])
+    with (data_dir / "benchmarks.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["name", "stage", "year", "url", "output_type", "target", "breakdown", "cases"])
+        for b in benches:
+            w.writerow([b["name"], b["stage"], b["year"], b["url"], b["output_type"], b["reference"], b["breakdown"], b["cases"]])
+
+
+def render_readme(
+    systems: list[dict],
+    benches: list[dict],
+    cited_count: int,
+    efficiency: list[dict],
+    backbones: list[dict],
+) -> str:
     t3a = [x for x in systems if x["tier"] == "T3a"]
     t3b = [x for x in systems if x["tier"] == "T3b"]
     t12 = [x for x in systems if x["tier"] == "T1-2"]
@@ -313,6 +397,10 @@ def render_readme(systems: list[dict], benches: list[dict], cited_count: int) ->
         rt = md_escape(x["realtime_note"]) if x["realtime_note"] else ("Yes" if x["realtime"] else "No")
         return f"| {link} | {x['year'] or '—'} | {md_escape(x['upstream'])} | {md_escape(x['inputs'])} | {md_escape(x['injection'])} | {rt} |"
 
+    def row_eff(x: dict) -> str:
+        link = f"[{md_escape(x['name'])}]({x['url']})" if x["url"] else md_escape(x["name"])
+        return f"| {link} | {md_escape(x['resolution'])} | {md_escape(x['hardware'])} | {md_escape(x['steps'])} | {md_escape(x['throughput'])} | {md_escape(x['latency'])} | {md_escape(x['memory'])} |"
+
     def row_bench(x: dict) -> str:
         link = f"[{md_escape(x['name'])}]({x['url']})" if x["url"] else md_escape(x["name"])
         return f"| {link} | {md_escape(x['stage'])} | {md_escape(x['reference'])} | {md_escape(x['breakdown'])} | {md_escape(x['cases'] or '—')} |"
@@ -321,21 +409,30 @@ def render_readme(systems: list[dict], benches: list[dict], cited_count: int) ->
         "# Awesome Generative Renderers",
         "### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*",
         "",
-        "[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) "
-        f"[![Cited Works](https://img.shields.io/badge/Cited_Works-{cited_count}-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) "
-        f"[![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-{len(t3a)+len(t3b)}-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) "
-        f"[![Benchmarks](https://img.shields.io/badge/Benchmarks-{len(benches)}-AD803B?style=for-the-badge)](#evaluation-benchmarks) "
-        "[![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)",
+        "[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) "
+        f"[![Cited Works](https://img.shields.io/badge/Cited_Works-{cited_count}-4E6E91?style=flat-square)](https://genrender-hub.github.io/#library) "
+        f"[![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-{len(t3a)+len(t3b)}-785C84?style=flat-square)](#tier-3b-streamed--stateful-renderers) "
+        f"[![Benchmarks](https://img.shields.io/badge/Benchmarks-{len(benches)}-AD803B?style=flat-square)](#evaluation-benchmarks)",
         "",
-        f"A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **{cited_count} verified references** and comparing **{len(systems)} representative systems** across tiers 1–3 (`{len(t3a)}` pre-fixed T3a renderers, `{len(t3b)}` causal/stateful T3b renderers, and `{len(t12)}` reference-conditioned T1–T2 systems).",
+        f"Curated research catalog and interactive companion for the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synchronized directly from the paper's verified bibliography and LaTeX tables: **{cited_count} cited works**, **{len(systems)} compared systems** (`{len(t3a)}` pre-fixed T3a, `{len(t3b)}` streamed/stateful T3b, `{len(t12)}` reference-conditioned T1–T2), and **{len(benches)} evaluation benchmarks**.",
         "",
-        "🌐 **Interactive Survey Hub & Searchable Library:** [https://genrender-hub.github.io/](https://genrender-hub.github.io/)",
+        "**Interactive Survey Hub & Searchable Library:** [genrender-hub.github.io](https://genrender-hub.github.io/) · "
+        "**Contact:** [xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)",
+        "",
+        "**Contents:** [Specification Ladder](#specification-ladder) · "
+        "[Streaming Runtime Snapshot](#streaming-runtime-snapshot) · "
+        f"[Tier 3b ({len(t3b)})](#tier-3b-streamed--stateful-renderers) · "
+        f"[Tier 3a ({len(t3a)})](#tier-3a-pre-fixed-clip-renderers) · "
+        "[Backbones & T1–T2](#base-backbones--reference-lineage) · "
+        f"[Benchmarks ({len(benches)})](#evaluation-benchmarks) · "
+        "[Data & Contributing](#machine-readable-data--contributing) · "
+        "[Citation](#citation)",
         "",
         "![External specification in generative video rendering](docs/assets/teaser.png)",
         "",
-        "## Core Framework: The Specification Ladder",
+        "## Specification Ladder",
         "",
-        "Frontier video generation is shifting from open-ended content invention toward **faithful conditional rendering**: decisions about scene layout, identity, rules, and timing move upstream into external specifications, leaving the video model to preserve what is specified and synthesize omitted visual detail.",
+        "Frontier video generation is shifting from open-ended content invention toward **faithful conditional rendering**: scene layout, identity, rules, and timing move upstream into external specifications, leaving the video model to preserve what is specified and synthesize omitted visual detail.",
         "",
         "| Tier | Upstream Specification | Precision | Timing | Authority |",
         "|---|---|---|---|---|",
@@ -345,35 +442,70 @@ def render_readme(systems: list[dict], benches: list[dict], cited_count: int) ->
         "| **T3a** | Externally constructed structure (clay, G-buffers, code, sim) | Frame-aligned | **Pre-fixed** before sampling | External clip specification |",
         "| **T3b** | Externally constructed structure from live engine / agent | Frame-aligned | **Streamed** chunk by chunk | External evolving state |",
         "",
-        "> **Orthogonality note:** The **T3a vs. T3b** boundary is defined by *specification timing and causality* (whether $S_{1:T}$ is pre-fixed before sampling vs. causally driven by an evolving state), **not** wall-clock inference speed. A distilled pre-fixed clip renderer running faster than real-time remains T3a, whereas a causal stateful renderer running at 1 FPS remains T3b.",
+        "> **Timing vs. speed:** The **T3a / T3b** boundary is defined by whether $S_{1:T}$ is pre-fixed before sampling or streamed causally from an evolving state, not by wall-clock FPS.",
         "",
-        f"## Tier 3b: Streamed & Stateful Renderers ({len(t3b)} systems)",
+        "## Streaming Runtime Snapshot",
+        "",
+        "Reported throughput, latency, and peak memory across streaming renderers (as reported in each paper's own hardware, resolution, and measurement boundary; not directly comparable across rows).",
+        "",
+        "| System | Resolution | Hardware | Steps | Throughput (boundary) | Latency (definition) | Memory |",
+        "|---|---|---|---|---|---|---|",
+        *[row_eff(x) for x in efficiency],
+        "",
+        "## Tier 3b: Streamed & Stateful Renderers",
+        "",
+        f"All **{len(t3b)}** surveyed systems where externally constructed structure streams or updates across stateful turns.",
         "",
         "| System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |",
         "|---|---|---|---|---|---|",
         *[row_sys(x) for x in t3b],
         "",
-        f"## Tier 3a: Pre-Fixed Clip Generative Renderers ({len(t3a)} systems)",
+        "## Tier 3a: Pre-Fixed Clip Renderers",
+        "",
+        f"All **{len(t3a)}** surveyed systems where externally constructed structure is fixed per clip before sampling.",
         "",
         "| System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Variant |",
         "|---|---|---|---|---|---|",
         *[row_sys(x) for x in t3a],
         "",
-        f"## Tiers 1–2: Reference & Compositional Lineage ({len(t12)} representative systems)",
+        "## Base Backbones & Reference Lineage",
+        "",
+        "<details>",
+        f"<summary><strong>Base video backbones across all {len(t3a)+len(t3b)} Tier-3 renderers</strong> (click to expand)</summary>",
+        "",
+        "| Backbone Family | Native Conditioning Interface | Surveyed Tier-3 Renderers |",
+        "|---|---|---|",
+        *[f"| **{md_escape(b['family'])}** | {md_escape(b['interface'])} | {md_escape(b['systems'])} |" for b in backbones],
+        "",
+        "</details>",
+        "",
+        "<details>",
+        f"<summary><strong>Tiers 1–2: Reference &amp; compositional lineage ({len(t12)} representative systems)</strong> (click to expand)</summary>",
         "",
         "| System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |",
         "|---|---|---|---|---|---|",
         *[row_sys(x) for x in t12],
         "",
-        f"## Evaluation Benchmarks ({len(benches)} benchmarks across 3 pipeline stages)",
+        "</details>",
+        "",
+        "## Evaluation Benchmarks",
+        "",
+        f"**{len(benches)} benchmarks** grouped by pipeline stage: specification construction (Stage 1), rendering a given specification (Stage 2), and final video or interactive system (Stage 3).",
         "",
         "| Benchmark | Stage | Target | Breakdown | Cases |",
         "|---|---|---|---|---|",
         *[row_bench(x) for x in benches],
         "",
-        "## Contributing",
+        "## Machine-Readable Data & Contributing",
         "",
-        "Want to add a new generative renderer, proxy benchmark, or streaming system? Open a Pull Request editing `docs/data/catalog.json` (or run `python3 scripts/sync_from_survey.py` against updated LaTeX tables) with the verified arXiv link, tier placement, and BibTeX entry, or email [xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk).",
+        "All tables in this repository are exported in machine-readable formats for downstream analysis:",
+        "",
+        f"- [`data/systems.csv`](data/systems.csv) — all {len(systems)} compared systems across tiers 1–3",
+        f"- [`data/benchmarks.csv`](data/benchmarks.csv) — all {len(benches)} evaluation benchmarks",
+        f"- [`docs/data/catalog.json`](docs/data/catalog.json) — unified JSON catalog backing [genrender-hub.github.io](https://genrender-hub.github.io/)",
+        f"- [`docs/references.bib`](docs/references.bib) — complete verified BibTeX ({cited_count} entries)",
+        "",
+        "To add a new generative renderer, streaming system, or adherence benchmark—or to report a factual correction—please [open an issue](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml), submit a Pull Request, or email [xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk).",
         "",
         "## Citation",
         "",
@@ -403,7 +535,10 @@ def main() -> None:
 
     systems = parse_master_table(SURVEY_DIR / "sections/appendix_master_table.tex", bib, matrix_rows)
     benches = parse_benchmarks(SURVEY_DIR / "tables/benchmark_scope.tex", bib)
+    efficiency = parse_efficiency(SURVEY_DIR / "tables/efficiency.tex", bib)
+    backbones = parse_backbones(SURVEY_DIR / "tables/backbones.tex")
     papers = build_library(cited_keys, bib, systems, benches)
+    export_csvs(systems, benches)
 
     catalog = {
         "meta": {
@@ -447,9 +582,9 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    readme = render_readme(systems, benches, len(papers))
+    readme = render_readme(systems, benches, len(papers), efficiency, backbones)
     (HUB_DIR / "README.md").write_text(readme, encoding="utf-8")
-    print("Synced:", catalog["meta"]["counts"])
+    print("Synced:", catalog["meta"]["counts"], f"efficiency={len(efficiency)} backbones={len(backbones)}")
 
 
 if __name__ == "__main__":

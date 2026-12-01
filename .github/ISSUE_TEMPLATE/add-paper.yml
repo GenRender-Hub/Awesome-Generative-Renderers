@@ -1,0 +1,43 @@
+name: Submit Paper or Correction
+description: Propose a new generative renderer, streaming system, adherence benchmark, or factual correction.
+title: "[Submission] "
+labels: ["paper-submission"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Submission Type
+      options:
+        - Tier 3b (Streamed / Stateful Renderer)
+        - Tier 3a (Pre-Fixed Clip Renderer)
+        - Tier 1-2 (Reference / Compositional System)
+        - Evaluation Benchmark (Stage 1 / 2 / 3)
+        - Factual Correction / Metric Update
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: System or Benchmark Name
+      placeholder: "e.g., MemoRenderer"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Verified arXiv or Project URL
+      placeholder: "https://arxiv.org/abs/2611.xxxxx"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Key Details (Upstream Spec, Inputs, Injection Pathway, Speed/Metrics)
+      placeholder: "Briefly describe what is settled upstream, renderer inputs, injection pathway, and reported throughput/latency (if applicable)."
+    validations:
+      required: true
+  - type: textarea
+    id: bibtex
+    attributes:
+      label: BibTeX Entry
+      render: bibtex
