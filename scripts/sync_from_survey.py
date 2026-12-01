@@ -342,50 +342,64 @@ def write_references_bib(papers: list[dict]) -> dict[str, tuple[int, int]]:
     return line_map
 
 
-def fmt_badges(key: str, eprint: str, url: str, bib_lines: dict[str, tuple[int, int]]) -> str:
+def fmt_badges(
+    key: str,
+    eprint: str,
+    url: str,
+    bib_lines: dict[str, tuple[int, int]],
+    paper_links: dict[str, dict],
+) -> str:
     parts: list[str] = []
+    extra = paper_links.get(key, {})
+    web_u = extra.get("website", "")
+    code_u = extra.get("code", "")
+
     if eprint:
         ep_esc = eprint.replace("-", "--")
         parts.append(f"[![arXiv](https://img.shields.io/badge/arXiv-{ep_esc}-b31b1b.svg)](https://arxiv.org/abs/{eprint})")
     elif url:
-        parts.append(f"[![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)]({url})")
+        if "github.com/" in url and ".github.io" not in url and not code_u:
+            code_u = url
+        elif not web_u:
+            parts.append(f"[![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)]({url})")
+    if web_u:
+        parts.append(f"[![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)]({web_u})")
+    if code_u:
+        parts.append(f"[![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)]({code_u})")
     if key in bib_lines:
         s, e = bib_lines[key]
         parts.append(f"[![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](docs/references.bib#L{s}-L{e})")
     return " ".join(parts)
 
 
-def bullet_sys(x: dict, bib_lines: dict[str, tuple[int, int]]) -> str:
+def bullet_sys(x: dict, bib_lines: dict[str, tuple[int, int]], paper_links: dict[str, dict]) -> str:
     title = x.get("title") or x["name"]
     yr = f" ({x['year']})" if x.get("year") else ""
-    badges = fmt_badges(x["key"], x.get("eprint", ""), x.get("url", ""), bib_lines)
-    rt_tag = ""
-    if x["realtime"] and x["realtime_note"] and x["realtime_note"] != "Yes":
-        rt_tag = f" · `{x['realtime_note'].replace('Yes ', '').strip('()')}`"
-    elif x["realtime"]:
-        rt_tag = " · `Real-time`"
-    elif x["realtime_note"] and x["realtime_note"] not in ("No", "NR"):
-        rt_tag = f" · `{x['realtime_note'].replace('No ', '').strip('()')}`"
-    return f"* **{x['name']}**{yr}, *\"{title}\"*. {badges}{rt_tag}\n  - *Inputs:* {x['inputs']} | *Injection:* {x['injection']}"
+    badges = fmt_badges(x["key"], x.get("eprint", ""), x.get("url", ""), bib_lines, paper_links)
+    return f"* **{x['name']}**{yr}, *\"{title}\"*. {badges}"
 
 
-def bullet_bench(b: dict, bib_lines: dict[str, tuple[int, int]]) -> str:
+def bullet_bench(b: dict, bib_lines: dict[str, tuple[int, int]], paper_links: dict[str, dict]) -> str:
     title = b.get("title") or b["name"]
     yr = f" ({b['year']})" if b.get("year") else ""
-    badges = fmt_badges(b["key"], b.get("eprint", ""), b.get("url", ""), bib_lines)
-    meta = " · ".join(v for v in [f"Target: {b['reference']}" if b.get("reference") else "", b.get("breakdown", ""), f"{b['cases']} cases" if b.get("cases") and b["cases"] != "–" else ""] if v)
-    return f"* **{b['name']}**{yr}, *\"{title}\"*. {badges}\n  - *{meta}*"
+    badges = fmt_badges(b["key"], b.get("eprint", ""), b.get("url", ""), bib_lines, paper_links)
+    return f"* **{b['name']}**{yr}, *\"{title}\"*. {badges}"
 
 
-def bullet_key(label: str, key: str, bib: dict[str, dict], bib_lines: dict[str, tuple[int, int]], note: str = "") -> str:
+def bullet_key(
+    label: str,
+    key: str,
+    bib: dict[str, dict],
+    bib_lines: dict[str, tuple[int, int]],
+    paper_links: dict[str, dict],
+) -> str:
     b = bib.get(key)
     if not b:
         return ""
     yr = f" ({b['year']})" if b.get("year") else ""
-    badges = fmt_badges(key, b.get("eprint", ""), b.get("url", ""), bib_lines)
+    badges = fmt_badges(key, b.get("eprint", ""), b.get("url", ""), bib_lines, paper_links)
     title = b["title"] or label
-    tail = f" — {note}" if note else ""
-    return f"* **{label}**{yr}, *\"{title}\"*{tail}. {badges}"
+    return f"* **{label}**{yr}, *\"{title}\"*. {badges}"
 
 
 def render_readme(
@@ -394,6 +408,7 @@ def render_readme(
     cited_count: int,
     bib: dict[str, dict],
     bib_lines: dict[str, tuple[int, int]],
+    paper_links: dict[str, dict],
 ) -> str:
     sys_by_key = {x["key"]: x for x in systems}
     t3b = [x for x in systems if x["tier"] == "T3b"]
@@ -440,7 +455,7 @@ def render_readme(
     t3a_sim.extend(t3a_extra)
 
     def render_sys_group(keys: list[str]) -> list[str]:
-        return [bullet_sys(sys_by_key[k], bib_lines) for k in keys if k in sys_by_key]
+        return [bullet_sys(sys_by_key[k], bib_lines, paper_links) for k in keys if k in sys_by_key]
 
     b_s1 = [b for b in benches if "Stage 1" in b["stage"]]
     b_s2 = [b for b in benches if "Stage 2" in b["stage"]]
@@ -512,8 +527,8 @@ def render_readme(
 
     def render_curated(items: list[tuple[str, str, str]]) -> list[str]:
         out = []
-        for lbl, k, note in items:
-            line = bullet_key(lbl, k, bib, bib_lines, note)
+        for lbl, k, _note in items:
+            line = bullet_key(lbl, k, bib, bib_lines, paper_links)
             if line:
                 out.append(line)
         return out
@@ -616,7 +631,7 @@ def render_readme(
         "",
         "### 3.2 Subject & Multimodal Reference Lineage",
         "",
-        *[bullet_sys(x, bib_lines) for x in t12],
+        *[bullet_sys(x, bib_lines, paper_links) for x in t12],
         "",
         "---",
         "",
@@ -636,15 +651,15 @@ def render_readme(
         "",
         "### 5.1 Stage 1: Specification Construction",
         "",
-        *[bullet_bench(b, bib_lines) for b in b_s1],
+        *[bullet_bench(b, bib_lines, paper_links) for b in b_s1],
         "",
         "### 5.2 Stage 2: Specification Rendering",
         "",
-        *[bullet_bench(b, bib_lines) for b in b_s2],
+        *[bullet_bench(b, bib_lines, paper_links) for b in b_s2],
         "",
         "### 5.3 Stage 3: Final Video & Interactive World Models",
         "",
-        *[bullet_bench(b, bib_lines) for b in b_s3],
+        *[bullet_bench(b, bib_lines, paper_links) for b in b_s3],
         "",
         "---",
         "",
@@ -725,9 +740,11 @@ def main() -> None:
 
     (HUB_DIR / "citation.bib").write_text(SURVEY_BIBTEX + "\n", encoding="utf-8")
 
-    readme = render_readme(systems, benches, len(papers), bib, bib_lines)
+    pl_path = HUB_DIR / "data/paper_links.json"
+    paper_links = json.loads(pl_path.read_text(encoding="utf-8")) if pl_path.exists() else {}
+    readme = render_readme(systems, benches, len(papers), bib, bib_lines, paper_links)
     (HUB_DIR / "README.md").write_text(readme, encoding="utf-8")
-    print("Synced Awesome README:", catalog["meta"]["counts"], f"bib_anchors={len(bib_lines)}")
+    print("Synced Awesome README:", catalog["meta"]["counts"], f"bib_anchors={len(bib_lines)} verified_links={len(paper_links)}")
 
 
 if __name__ == "__main__":
