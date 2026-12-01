@@ -372,7 +372,7 @@
 
 /* ---------- Ladder: tilt + autoplay timer ---------- */
 .path { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0)); transition: transform 0.5s var(--ease-out), box-shadow 0.4s ease; }
-.path:hover { --ty: -6px; }
+.path:hover { --ty: 0px; }
 .path { position: relative; overflow: hidden; }
 .path::after {
   content: "";

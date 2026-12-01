@@ -342,7 +342,7 @@
       </div>
     </section>
 
-    <!-- PERSPECTIVE: SPECIFICATION LADDER WITH BESPOKE SVG GLYPHS -->
+    <!-- PERSPECTIVE: ARCHITECTURAL SPECIFICATION LADDER + COURTYARD CINEMA MONITOR -->
     <section class="sec" id="perspective" data-shot="02" data-chapter="Ladder">
       <div class="wrap">
         <div class="sec-head">
@@ -350,76 +350,123 @@
             <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 02</b><span>Ch. 2 · The specification ladder</span><span class="slate-tc"></span></div>
             <h2 class="claim">Climb the ladder, <em>move the scene upstream.</em></h2>
           </div>
-          <p>Click any tier card below to inspect its 2×4 factor precision contract (Appearance <i>A</i> vs. Structure <i>S</i>) and the exact failure mode traded into on our courtyard duel scenario.</p>
+          <p>Select any rung along the ladder to watch the same <b>Courtyard Duel (0:04)</b> tighten from text-only invention to causal engine state—alongside its 2×4 factor contract and the exact failure mode traded into.</p>
         </div>
 
-        <div class="paths" id="ladder-paths">
-          <!-- T0 -->
-          <button type="button" class="path t0" data-tier="T0">
-            <div class="path-top"><span>Tier 0</span><span>Described</span></div>
-            <div class="path-glyph" aria-hidden="true">
-              <svg viewBox="0 0 90 50" fill="none"><rect x="2" y="6" width="60" height="36" rx="6" fill="#fff" stroke="#1e5246" stroke-width="1.8"/><path d="M12 17h38M12 25h30M12 33h20" stroke="#1e5246" stroke-width="2.2" stroke-linecap="round"/><path d="M74 12l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5Z" fill="#ad803b"/></svg>
+        <div class="ladder-stage-grid">
+          <!-- LEFT: ASCENDING ARCHITECTURAL LADDER RAIL -->
+          <div class="ladder-rail">
+            <div class="ladder-auth-meter" aria-hidden="true">
+              <div class="ladder-auth-labels">
+                <span>Generator decides</span>
+                <span>External state decides</span>
+              </div>
+              <div class="ladder-auth-track"><div class="ladder-auth-fill" id="ladder-auth-fill" style="width:82%;background:#785c84;"></div></div>
             </div>
-            <h3>Text Specification</h3>
-            <p>Dense captions and LLM rewriters describe the scene in words; the generator invents concrete faces, layout, and timing.</p>
-            <div class="path-footer"><span>Generator interprets</span><span>Inspect →</span></div>
-          </button>
 
-          <!-- T1 -->
-          <button type="button" class="path t1" data-tier="T1">
-            <div class="path-top"><span>Tier 1</span><span>Exemplified</span></div>
-            <div class="path-glyph" aria-hidden="true">
-              <svg viewBox="0 0 90 50" fill="none"><rect x="4" y="8" width="38" height="34" rx="5" fill="#fff" stroke="#ad803b" stroke-width="1.8"/><circle cx="23" cy="20" r="6" fill="#f0d5a4" stroke="#ad803b" stroke-width="1.5"/><path d="M12 37c2-6 20-6 22 0" stroke="#ad803b" stroke-width="1.8" stroke-linecap="round"/><rect x="48" y="14" width="32" height="24" rx="4" fill="#fff" fill-opacity=".65" stroke="#ad803b" stroke-dasharray="3 3" stroke-width="1.4"/><circle cx="42" cy="11" r="4" fill="#ad803b"/></svg>
+            <div class="paths" id="ladder-paths">
+              <div class="ladder-zone-lbl">Described or referenced · Tiers 0–2</div>
+
+              <button type="button" class="path t0" data-tier="T0">
+                <span class="rung-code">T0</span>
+                <span class="rung-body">
+                  <strong>Text Specification</strong>
+                  <small>Prompts &amp; rewriters describe the scene; faces, layout, and timing stay open.</small>
+                </span>
+                <span class="rung-meta"><b>Described</b><i>Prompt</i></span>
+              </button>
+
+              <button type="button" class="path t1" data-tier="T1">
+                <span class="rung-code">T1</span>
+                <span class="rung-body">
+                  <strong>Appearance Anchoring</strong>
+                  <small>Subject portraits lock cast identity while the video prior invents motion &amp; layout.</small>
+                </span>
+                <span class="rung-meta"><b>Exemplified</b><i>R2V</i></span>
+              </button>
+
+              <button type="button" class="path t2" data-tier="T2">
+                <span class="rung-code">T2</span>
+                <span class="rung-body">
+                  <strong>Compositional Spec</strong>
+                  <small>Portraits, driving clips, audio, or extracted pose/depth routed across factors.</small>
+                </span>
+                <span class="rung-meta"><b>Composed</b><i>18 T1–2</i></span>
+              </button>
+
+              <div class="ladder-zone-lbl is-core">Constructed structure · Tier 3 (Core survey focus)</div>
+
+              <button type="button" class="path t3a active" data-tier="T3a">
+                <span class="rung-code">T3a</span>
+                <span class="rung-body">
+                  <strong>Pre-Fixed External Structure</strong>
+                  <small>Editable clay, G-buffers, scene code, or simulator passes finalized before sampling.</small>
+                </span>
+                <span class="rung-meta"><b>Pre-Fixed</b><i>27 T3a</i></span>
+              </button>
+
+              <button type="button" class="path t3b" data-tier="T3b">
+                <span class="rung-code">T3b</span>
+                <span class="rung-body">
+                  <strong>Causal Evolving-State Stream</strong>
+                  <small>Live chunks stream from an interactive engine while visual memory yields to state.</small>
+                </span>
+                <span class="rung-meta"><b>Streamed</b><i>27 T3b</i></span>
+              </button>
             </div>
-            <h3>Appearance Anchoring</h3>
-            <p>Subject reference portraits anchor identity and wardrobe while the video prior decides motion, camera, and layout.</p>
-            <div class="path-footer"><span>R2V lineage</span><span>Inspect →</span></div>
-          </button>
-
-          <!-- T2 -->
-          <button type="button" class="path t2" data-tier="T2">
-            <div class="path-top"><span>Tier 2</span><span>Composed</span></div>
-            <div class="path-glyph" aria-hidden="true">
-              <svg viewBox="0 0 96 50" fill="none"><rect x="3" y="6" width="26" height="18" rx="3.5" fill="#fff" stroke="#a75246" stroke-width="1.6"/><circle cx="16" cy="15" r="4" fill="#e6b6ae"/><rect x="3" y="28" width="26" height="16" rx="3.5" fill="#fff" stroke="#a75246" stroke-width="1.6"/><path d="M8 36h3l2-5 3 9 2-4h6" stroke="#a75246" stroke-width="1.6" stroke-linecap="round"/><path d="M32 16l18 9M32 36l18-9" stroke="#a75246" stroke-width="1.6"/><rect x="52" y="10" width="36" height="30" rx="5" fill="#a75246" fill-opacity=".14" stroke="#a75246" stroke-width="1.8"/><path d="M62 25h16M70 17v16" stroke="#a75246" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Compositional Spec</h3>
-            <p>Multi-modal bundles of images, driving clips, audio, timed text, or extracted pose/depth routed across factors by the model.</p>
-            <div class="path-footer"><span>18 T1–2 systems</span><span>Inspect →</span></div>
-          </button>
-
-          <!-- T3a -->
-          <button type="button" class="path t3a active" data-tier="T3a">
-            <div class="path-top"><span>Tier 3a</span><span>Pre-Fixed</span></div>
-            <div class="path-glyph" aria-hidden="true">
-              <svg viewBox="0 0 96 50" fill="none"><polygon points="30,6 52,17 52,37 30,46 8,37 8,17" fill="#785c84" fill-opacity=".18" stroke="#785c84" stroke-width="1.8"/><path d="M30 6v40M8 17l22 11 22-11" stroke="#785c84" stroke-width="1.5"/><path d="M58 25h12" stroke="#785c84" stroke-width="1.8" stroke-dasharray="3 2"/><rect x="72" y="12" width="20" height="26" rx="4" fill="#785c84"/><path d="M78 21l7 4-7 4Z" fill="#fff"/></svg>
-            </div>
-            <h3>Pre-Fixed Structure</h3>
-            <p>Editable frame-aligned structure (clay, G-buffers, Blender/Three.js code, simulator passes) finalized before sampling.</p>
-            <div class="path-footer"><span>27 T3a systems</span><span>Inspect →</span></div>
-          </button>
-
-          <!-- T3b -->
-          <button type="button" class="path t3b" data-tier="T3b">
-            <div class="path-top"><span>Tier 3b</span><span>Causal Stream</span></div>
-            <div class="path-glyph" aria-hidden="true">
-              <svg viewBox="0 0 96 50" fill="none"><rect x="4" y="10" width="26" height="22" rx="5" fill="#4e6e91" fill-opacity=".18" stroke="#4e6e91" stroke-width="1.8"/><text x="17" y="24" text-anchor="middle" fill="#4e6e91" font-size="9" font-weight="700" font-family="monospace">s(t)</text><path d="M33 21h22" stroke="#4e6e91" stroke-width="2" class="flow-wire"/><rect x="58" y="8" width="32" height="26" rx="5" fill="#4e6e91"/><path d="M69 16l10 5-10 5Z" fill="#fff"/><path d="M74 36v7H17v-8" stroke="#1e5246" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/></svg>
-            </div>
-            <h3>Evolving-State Stream</h3>
-            <p>Live structural chunks stream causally from an interactive engine or harness while visual memory stays subordinate to state.</p>
-            <div class="path-footer"><span>27 T3b systems</span><span>Inspect →</span></div>
-          </button>
-        </div>
-
-        <!-- Live synchronized 2x4 Factor Matrix + Courtyard Duel Diagnostic -->
-        <div class="ladder-live-bar" id="ladder-live-bar">
-          <div>
-            <div class="factor-row" id="row-appearance"></div>
-            <div class="factor-row" id="row-structure"></div>
           </div>
-          <div class="duel-panel">
-            <div class="duel-kicker" id="duel-kicker">Tier 3a · Two Fighters in a Courtyard (0:04 Knockdown)</div>
-            <div><b>Upstream:</b> <span id="duel-up"></span> · <b>Renderer adds:</b> <span id="duel-syn"></span></div>
-            <div class="duel-warn"><b>Failure traded into:</b> <span id="duel-fail"></span></div>
+
+          <!-- RIGHT: WIDESCREEN COURTYARD DUEL STAGE + 2x4 FACTOR CONTRACT -->
+          <div class="ladder-live-bar" id="ladder-live-bar">
+            <div class="ladder-visual-frame">
+              <img class="ladder-frame-img" data-tier="T0" src="assets/ladder/t0.jpg" alt="Tier 0: Text-only specification of the courtyard duel" loading="lazy" />
+              <img class="ladder-frame-img" data-tier="T1" src="assets/ladder/t1.jpg" alt="Tier 1: Portrait appearance anchoring of the courtyard duel" loading="lazy" />
+              <img class="ladder-frame-img" data-tier="T2" src="assets/ladder/t2.jpg" alt="Tier 2: Compositional multimodal specification of the courtyard duel" loading="lazy" />
+              <img class="ladder-frame-img active" data-tier="T3a" src="assets/ladder/t3a.jpg" alt="Tier 3a: Pre-fixed clay proxy split to photoreal render of the courtyard duel" />
+              <img class="ladder-frame-img" data-tier="T3b" src="assets/ladder/t3b.jpg" alt="Tier 3b: Causal live engine bounding-box state streaming to rendered courtyard duel" loading="lazy" />
+
+              <span class="lvf-corner tl" aria-hidden="true"></span>
+              <span class="lvf-corner tr" aria-hidden="true"></span>
+              <span class="lvf-corner bl" aria-hidden="true"></span>
+              <span class="lvf-corner br" aria-hidden="true"></span>
+
+              <div class="lvf-hud-top">
+                <span class="lvf-pill" id="ladder-frame-badge">TIER 3A · PRE-FIXED STRUCTURE</span>
+                <span class="lvf-pill is-subtle" id="ladder-frame-auth">AUTHORITY · EXTERNAL CLIP SPEC</span>
+              </div>
+              <div class="lvf-caption">
+                <div class="duel-kicker" id="duel-kicker">Tier 3a · Pre-Fixed External Structure — Two Fighters in a Courtyard (0:04)</div>
+              </div>
+            </div>
+
+            <div class="ladder-matrix-wrap">
+              <div class="ladder-matrix-head">
+                <span class="lm-title">2×4 Factor Precision Contract</span>
+                <span class="lm-legend">
+                  <i class="lg-open">Open</i>
+                  <i class="lg-desc">Described</i>
+                  <i class="lg-exem">Exemplified</i>
+                  <i class="lg-algn">Aligned</i>
+                </span>
+              </div>
+              <div class="factor-row" id="row-appearance"></div>
+              <div class="factor-row" id="row-structure"></div>
+            </div>
+
+            <div class="duel-panel-grid">
+              <div class="dp-card">
+                <span class="dp-lbl">Settled Upstream</span>
+                <p id="duel-up"></p>
+              </div>
+              <div class="dp-card">
+                <span class="dp-lbl">Renderer Synthesizes</span>
+                <p id="duel-syn"></p>
+              </div>
+              <div class="dp-card is-warn">
+                <span class="dp-lbl">Failure Traded Into</span>
+                <p id="duel-fail"></p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

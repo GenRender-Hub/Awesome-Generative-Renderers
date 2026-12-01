@@ -14,6 +14,9 @@
   const TIER_INFO = {
     T0: {
       color: "#1e5246",
+      badge: "TIER 0 · TEXT SPECIFICATION",
+      auth: "AUTHORITY · GENERATOR INTERPRETS",
+      pct: 14,
       kicker: "Tier 0 · Text Specification — Two Fighters in a Courtyard (0:04)",
       A: [["Identity", "described"], ["Appearance", "described"], ["Voice", "described"], ["Style", "described"]],
       S: [["Layout", "described"], ["Motion", "described"], ["Camera", "described"], ["Events", "described"]],
@@ -23,6 +26,9 @@
     },
     T1: {
       color: "#ad803b",
+      badge: "TIER 1 · APPEARANCE ANCHORING",
+      auth: "AUTHORITY · GENERATOR INTERPRETS",
+      pct: 34,
       kicker: "Tier 1 · Appearance Anchoring — Two Fighters in a Courtyard (0:04)",
       A: [["Identity", "exemplified"], ["Appearance", "exemplified"], ["Voice", "open"], ["Style", "described"]],
       S: [["Layout", "open"], ["Motion", "described"], ["Camera", "described"], ["Events", "described"]],
@@ -32,6 +38,9 @@
     },
     T2: {
       color: "#a75246",
+      badge: "TIER 2 · COMPOSITIONAL SPEC",
+      auth: "AUTHORITY · MODEL ROUTES REFS",
+      pct: 56,
       kicker: "Tier 2 · Compositional Specification — Two Fighters in a Courtyard (0:04)",
       A: [["Identity", "exemplified"], ["Appearance", "exemplified"], ["Voice", "exemplified"], ["Style", "exemplified"]],
       S: [["Layout", "open"], ["Motion", "exemplified"], ["Camera", "exemplified"], ["Events", "exemplified"]],
@@ -41,6 +50,9 @@
     },
     T3a: {
       color: "#785c84",
+      badge: "TIER 3A · PRE-FIXED STRUCTURE",
+      auth: "AUTHORITY · EXTERNAL CLIP SPEC",
+      pct: 82,
       kicker: "Tier 3a · Pre-Fixed External Structure — Two Fighters in a Courtyard (0:04)",
       A: [["Identity", "exemplified"], ["Appearance", "exemplified"], ["Voice", "exemplified"], ["Style", "described"]],
       S: [["Layout", "aligned"], ["Motion", "aligned"], ["Camera", "aligned"], ["Events", "aligned"]],
@@ -50,6 +62,9 @@
     },
     T3b: {
       color: "#4e6e91",
+      badge: "TIER 3B · CAUSAL STATE STREAM",
+      auth: "AUTHORITY · LIVE EVOLVING STATE",
+      pct: 100,
       kicker: "Tier 3b · Causal Evolving-State Stream — Two Fighters in a Courtyard (0:04)",
       A: [["Identity", "exemplified"], ["Appearance", "exemplified"], ["Voice", "exemplified"], ["Style", "described"]],
       S: [["Layout", "aligned"], ["Motion", "aligned"], ["Camera", "aligned"], ["Events", "aligned"]],
@@ -60,9 +75,9 @@
   };
 
   const PATHWAY_META = {
-    mfus: { label: "Input or feature fusion (16)", color: "#785c84", bg: "#f3eef7" },
+    mfus: { label: "Input or feature fusion (18)", color: "#785c84", bg: "#f3eef7" },
     mbr:  { label: "Control branch or adapter (13)", color: "#a58cb1", bg: "#f7f3fa" },
-    mh3:  { label: "MiniMax-H3 ref. seq. (13)", color: "#ad803b", bg: "#f8f1e4" },
+    mh3:  { label: "MiniMax-H3 ref. seq. (14)", color: "#ad803b", bg: "#f8f1e4" },
     mctx: { label: "Other in-context seq. (4)", color: "#4e6e91", bg: "#edf3f9" },
     mxat: { label: "Cross-attention (3)", color: "#2d7868", bg: "#e9f5f1" },
     mtf:  { label: "Training-free inv. (1)", color: "#b66155", bg: "#f9ecea" },
@@ -99,7 +114,15 @@
     const d = TIER_INFO[tier];
     if (!d) return;
     document.querySelectorAll("#ladder-paths .path").forEach((c) => c.classList.toggle("active", c.dataset.tier === tier));
-    document.getElementById("ladder-live-bar").style.borderLeftColor = d.color;
+    document.querySelectorAll(".ladder-frame-img").forEach((im) => im.classList.toggle("active", im.dataset.tier === tier));
+    const bar = document.getElementById("ladder-live-bar");
+    if (bar) bar.style.setProperty("--tier-accent", d.color);
+    const fill = document.getElementById("ladder-auth-fill");
+    if (fill) { fill.style.width = `${d.pct}%`; fill.style.background = d.color; }
+    const badgeEl = document.getElementById("ladder-frame-badge");
+    if (badgeEl) { badgeEl.textContent = d.badge; badgeEl.style.borderColor = d.color; }
+    const authEl = document.getElementById("ladder-frame-auth");
+    if (authEl) authEl.textContent = d.auth;
     const renderRow = (id, lbl, cells) => {
       document.getElementById(id).innerHTML =
         `<span class="factor-lbl">${lbl}</span>` +
@@ -108,7 +131,6 @@
     renderRow("row-appearance", "A · Look", d.A);
     renderRow("row-structure", "S · Struct", d.S);
     document.getElementById("duel-kicker").textContent = d.kicker;
-    document.getElementById("duel-kicker").style.color = d.color;
     document.getElementById("duel-up").textContent = d.up;
     document.getElementById("duel-syn").textContent = d.syn;
     document.getElementById("duel-fail").textContent = d.fail;
