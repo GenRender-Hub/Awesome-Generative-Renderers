@@ -2,18 +2,18 @@
   "meta": {
     "title": "Video Models as Generative Renderers",
     "subtitle": "Foundations, Interfaces, Systems, and Beyond",
-    "updated": "2026-11-26",
+    "updated": "2026-12-01",
     "contact": "xyli@se.cuhk.edu.hk",
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
     "counts": {
-      "cited_works": 343,
-      "systems_total": 69,
-      "tier3_total": 51,
+      "cited_works": 347,
+      "systems_total": 70,
+      "tier3_total": 52,
       "tier3a": 26,
-      "tier3b": 25,
+      "tier3b": 26,
       "tier12": 18,
-      "benchmarks": 31
+      "benchmarks": 30
     }
   },
   "systems": [
@@ -56,7 +56,7 @@
       "state_owner": "Scene renderer",
       "injection": "Concat. + light x-attn.",
       "injection_family": "Input / Feature Fusion",
-      "training_data": "Synthetic + auto-labelled real",
+      "training_data": "Synthetic + auto-labeled real",
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@inproceedings{liang2025diffusionrenderer,\n  author = {Liang, Ruofan and Gojcic, Zan and Ling, Huan and Munkberg, Jacob and Hasselgren, Jon and Lin, Zhi-Hao and Gao, Jun and Keller, Alexander and Vijaykumar, Nandita and Fidler, Sanja and Wang, Zian},\n  title = {{DiffusionRenderer: Neural Inverse and Forward Rendering with Video Diffusion Models}},\n  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year = {2025},\n  eprint = {2501.18590},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2501.18590}\n}"
@@ -74,7 +74,7 @@
       "project_url": "(see arXiv)",
       "backbone": "Cosmos",
       "upstream": "Segmentation, depth, edges",
-      "inputs": "Multi-modal control videos, text",
+      "inputs": "Multimodal control videos, text",
       "state_owner": "Simulator / workflow",
       "injection": "Modality branches",
       "injection_family": "Control Branch / Adapter",
@@ -558,7 +558,7 @@
       "project_url": "",
       "backbone": "",
       "upstream": "Multi-turn 3D scene & motion",
-      "inputs": "Blender white-model draft video, text",
+      "inputs": "Blender white-box draft video, text",
       "state_owner": "RL coding agent",
       "injection": "Frozen H3 ref. pathway",
       "injection_family": "In-Context / Ref Seq",
@@ -733,7 +733,7 @@
       "url": "https://arxiv.org/abs/2609.15863",
       "project_url": "(see arXiv)",
       "backbone": "32B shared MM-DiT (MiniMax-H3-based); 27B Flash",
-      "upstream": "Scene renders, multi-modal refs.",
+      "upstream": "Scene renders, multimodal refs.",
       "inputs": "Typed 3D renders, image/audio refs., text",
       "state_owner": "Agentic workflow",
       "injection": "Typed H3 sequence",
@@ -756,7 +756,7 @@
       "project_url": "",
       "backbone": "",
       "upstream": "Executable world rules & multi-agent",
-      "inputs": "Whitebox Canny + depth, text, reg. obs.",
+      "inputs": "White-box Canny + depth, text, reg. obs.",
       "state_owner": "5-role coding agents",
       "injection": "ControlNet + LoRA (H3)",
       "injection_family": "In-Context / Ref Seq",
@@ -822,7 +822,7 @@
       "project_url": "",
       "backbone": "",
       "upstream": "Object rules, edits, user steering",
-      "inputs": "Whitebox + depth/edges, obj. tex. mem.",
+      "inputs": "White-box + depth/edges, obj. tex. mem.",
       "state_owner": "Coding agent",
       "injection": "NR",
       "injection_family": "Other / Undisclosed",
@@ -960,7 +960,7 @@
       "injection_family": "In-Context / Ref Seq",
       "training_data": "50.3 h Elden Ring, UE, WildWorld",
       "realtime": true,
-      "realtime_note": "Yes (24 FPS)",
+      "realtime_note": "Yes (20 FPS)",
       "bibtex": "@misc{wu2026wizard,\n  author = {Wu, Yuzhe and Lin, Zijun and Jin, Yeying},\n  title = {{Wizard: Manipulate Any World in Real Time via Agentic Control}},\n  howpublished = {arXiv preprint arXiv:2610.40339},\n  year = {2026},\n  eprint = {2610.40339},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.40339}\n}"
     },
     {
@@ -1025,8 +1025,8 @@
       "injection": "Scene/history x-attn.",
       "injection_family": "Cross-Attention",
       "training_data": "Doom state-observation rollouts",
-      "realtime": true,
-      "realtime_note": "Yes (160 ms)",
+      "realtime": false,
+      "realtime_note": "No (6.2 FPS)",
       "bibtex": "@misc{zhang2026playgen2,\n  author = {Zhang, Jihai and Zhou, Yuhan and Li, Junyou and Ye, Deheng and Dou, Qi and Cheng, Yu},\n  title = {{PlayGen2: Learning Real-Time Playable Worlds with Explicit 3D State}},\n  howpublished = {arXiv preprint arXiv:2611.07867},\n  year = {2026},\n  eprint = {2611.07867},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.07867}\n}"
     },
     {
@@ -1138,6 +1138,28 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{wang2026contextrenderer,\n  author = {Wang, Runze and Zha, Fei and He, Bing and Xu, Ke and Wu, Zhongyuan and Xie, Yuxuan and Wu, Wenzheng and Liu, Zhongyuan and Cai, Youcheng and Liu, Ligang},\n  title = {{ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds}},\n  howpublished = {arXiv preprint arXiv:2611.25838},\n  year = {2026},\n  eprint = {2611.25838},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.25838}\n}"
+    },
+    {
+      "kind": "system",
+      "name": "MemoRenderer",
+      "tier": "T3b",
+      "key": "lin2026memorenderer",
+      "title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory",
+      "authors": "Lin, Ming and Yin, Li and Huang, Zehuan and Wang, Yuzhen and Sun, Yang-Tian and Feng, Haoran and Zhang, Jianyi and Song, Zhenghao and Fan, Hongxing and Cao, Yan-Pei and Sheng, Lu",
+      "year": "2026",
+      "date": "2026",
+      "url": "https://arxiv.org/abs/2611.37359",
+      "project_url": "",
+      "backbone": "",
+      "upstream": "Scene state, geometry, instance identity",
+      "inputs": "Normal, instance, world/canon. coord. maps, 1st frame, text",
+      "state_owner": "Code-driven engine",
+      "injection": "Ch. concat. + instance KV bank (geom. retrieval)",
+      "injection_family": "Input / Feature Fusion",
+      "training_data": "20k UE/Blender paired clips",
+      "realtime": true,
+      "realtime_note": "Yes (26 FPS)",
+      "bibtex": "@misc{lin2026memorenderer,\n  author = {Lin, Ming and Yin, Li and Huang, Zehuan and Wang, Yuzhen and Sun, Yang-Tian and Feng, Haoran and Zhang, Jianyi and Song, Zhenghao and Fan, Hongxing and Cao, Yan-Pei and Sheng, Lu},\n  title = {{MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory}},\n  howpublished = {arXiv preprint arXiv:2611.37359},\n  year = {2026},\n  eprint = {2611.37359},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.37359}\n}"
     },
     {
       "kind": "system",
@@ -1354,7 +1376,7 @@
       "state_owner": "–",
       "injection": "LLaVA + AudioNet + patch",
       "injection_family": "Other / Undisclosed",
-      "training_data": "Multi-modal customized corpus",
+      "training_data": "Multimodal customized corpus",
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{hu2025hunyuancustom,\n  author = {Hu, Teng and Yu, Zhentao and Zhou, Zhengguang and Liang, Sen and Zhou, Yuan and Lin, Qin and Lu, Qinglin},\n  title = {{HunyuanCustom: A Multimodal-Driven Architecture for Customized Video Generation}},\n  howpublished = {arXiv preprint arXiv:2505.04512},\n  year = {2025},\n  eprint = {2505.04512},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.04512}\n}"
@@ -1537,22 +1559,6 @@
     }
   ],
   "benchmarks": [
-    {
-      "kind": "benchmark",
-      "name": "Code2Video-Compass",
-      "tier": "Benchmark",
-      "stage": "Stage 1: Specification Construction",
-      "key": "chen2026code2videocompass",
-      "title": "Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation across T2V, I2V, and V2V",
-      "authors": "Chen, Zhenghan and Shao, Zekai and Lin, Xin and Cheng, Leting and Chen, Siming",
-      "year": "2026",
-      "url": "https://arxiv.org/abs/2610.28416",
-      "output_type": "Render",
-      "reference": "Checklist; inputs",
-      "breakdown": "3 tasks",
-      "cases": "2,104",
-      "bibtex": "@misc{chen2026code2videocompass,\n  author = {Chen, Zhenghan and Shao, Zekai and Lin, Xin and Cheng, Leting and Chen, Siming},\n  title = {{Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation across T2V, I2V, and V2V}},\n  howpublished = {arXiv preprint arXiv:2610.28416},\n  year = {2026},\n  eprint = {2610.28416},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.28416}\n}"
-    },
     {
       "kind": "benchmark",
       "name": "3DCodeBench",
@@ -2105,7 +2111,7 @@
       "eprint": "2609.26458",
       "url": "https://arxiv.org/abs/2609.26458",
       "track": "T3b",
-      "summary": "Executable world rules & multi-agent · Whitebox Canny + depth, text, reg. obs. · ControlNet + LoRA (H3)",
+      "summary": "Executable world rules & multi-agent · White-box Canny + depth, text, reg. obs. · ControlNet + LoRA (H3)",
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{fang2026coder,\n  author = {Fang, Zixun and Shao, Yawen and Zhu, Kai and Xiao, Jie and Chen, Shihan and Liu, Yu and Fu, Xueyang and Cao, Yang and Zhai, Wei and Zha, Zheng-Jun},\n  title = {{Code Plans, Diffusion Renders: Open-Ended Generative World Modeling}},\n  howpublished = {arXiv preprint arXiv:2609.26458},\n  year = {2026},\n  eprint = {2609.26458},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.26458}\n}"
@@ -2156,21 +2162,6 @@
       "bibtex": "@misc{wu2026boxworld,\n  author = {Wu, Zike and Hatem, Ahmed and Trivedi, Chintan and Lira, Wallace Michel Pinto and Qin, Xuebin and Wang, Lele and Liao, Renjie},\n  title = {{BoxWorld: Let World Engines Control and Video Generators Render}},\n  howpublished = {arXiv preprint arXiv:2610.36371},\n  year = {2026},\n  eprint = {2610.36371},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.36371}\n}"
     },
     {
-      "key": "liu2026realwonder",
-      "name": "RealWonder",
-      "title": "RealWonder: Real-Time Physical Action-Conditioned Video Generation",
-      "authors": "Liu, Wei and Chen, Ziyu and Li, Zizhang and Wang, Yue and Yu, Hong-Xing and Wu, Jiajun",
-      "year": "2026",
-      "venue": "arXiv",
-      "eprint": "2603.05449",
-      "url": "https://arxiv.org/abs/2603.05449",
-      "track": "T3b",
-      "summary": "3D forces, rigid/fluid physics · Sim. optical flow + coarse RGB, image · Flow concat. + LoRA",
-      "realtime": true,
-      "realtime_note": "Yes (13 FPS)",
-      "bibtex": "@misc{liu2026realwonder,\n  author = {Liu, Wei and Chen, Ziyu and Li, Zizhang and Wang, Yue and Yu, Hong-Xing and Wu, Jiajun},\n  title = {{RealWonder: Real-Time Physical Action-Conditioned Video Generation}},\n  howpublished = {arXiv preprint arXiv:2603.05449},\n  year = {2026},\n  eprint = {2603.05449},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.05449}\n}"
-    },
-    {
       "key": "he2026gamewm",
       "name": "GameWM",
       "title": "GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models",
@@ -2199,6 +2190,21 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{wang2026contextrenderer,\n  author = {Wang, Runze and Zha, Fei and He, Bing and Xu, Ke and Wu, Zhongyuan and Xie, Yuxuan and Wu, Wenzheng and Liu, Zhongyuan and Cai, Youcheng and Liu, Ligang},\n  title = {{ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds}},\n  howpublished = {arXiv preprint arXiv:2611.25838},\n  year = {2026},\n  eprint = {2611.25838},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.25838}\n}"
+    },
+    {
+      "key": "lin2026memorenderer",
+      "name": "MemoRenderer",
+      "title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory",
+      "authors": "Lin, Ming and Yin, Li and Huang, Zehuan and Wang, Yuzhen and Sun, Yang-Tian and Feng, Haoran and Zhang, Jianyi and Song, Zhenghao and Fan, Hongxing and Cao, Yan-Pei and Sheng, Lu",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2611.37359",
+      "url": "https://arxiv.org/abs/2611.37359",
+      "track": "T3b",
+      "summary": "Scene state, geometry, instance identity · Normal, instance, world/canon. coord. maps, 1st frame, text · Ch. concat. + instance KV bank (geom. retrieval)",
+      "realtime": true,
+      "realtime_note": "Yes (26 FPS)",
+      "bibtex": "@misc{lin2026memorenderer,\n  author = {Lin, Ming and Yin, Li and Huang, Zehuan and Wang, Yuzhen and Sun, Yang-Tian and Feng, Haoran and Zhang, Jianyi and Song, Zhenghao and Fan, Hongxing and Cao, Yan-Pei and Sheng, Lu},\n  title = {{MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory}},\n  howpublished = {arXiv preprint arXiv:2611.37359},\n  year = {2026},\n  eprint = {2611.37359},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.37359}\n}"
     },
     {
       "key": "li2026cocodeworld",
@@ -3035,7 +3041,7 @@
       "eprint": "2503.14492",
       "url": "https://arxiv.org/abs/2503.14492",
       "track": "T3a",
-      "summary": "Segmentation, depth, edges · Multi-modal control videos, text · Modality branches",
+      "summary": "Segmentation, depth, edges · Multimodal control videos, text · Modality branches",
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{nvidia2025cosmostransfer1,\n  author = {{NVIDIA} and Alhaija, Hassan Abu and Alvarez, Jose and Bala, Maciej and Cai, Tiffany and Cao, Tianshi and Cha, Liz and Chen, Joshua and Chen, Mike and Ferroni, Francesco and Fidler, Sanja and Fox, Dieter and Ge, Yunhao and Gu, Jinwei and Hassani, Ali and Isaev, Michael and Jannaty, Pooya and Lan, Shiyi and Lasser, Tobias and Ling, Huan and others},\n  title = {{Cosmos-Transfer1: Conditional World Generation with Adaptive Multimodal Control}},\n  howpublished = {arXiv preprint arXiv:2503.14492},\n  year = {2025},\n  eprint = {2503.14492},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2503.14492}\n}"
@@ -3114,6 +3120,21 @@
       "realtime": false,
       "realtime_note": "≈1 FPS",
       "bibtex": "@misc{beisswenger2025framediffuser,\n  author = {Beisswenger, Ole and Dihlmann, Jan-Niklas and Lensch, Hendrik P. A.},\n  title = {{FrameDiffuser: G-Buffer-Conditioned Diffusion for Neural Forward Frame Rendering}},\n  howpublished = {arXiv preprint arXiv:2512.16670},\n  year = {2025},\n  eprint = {2512.16670},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2512.16670}\n}"
+    },
+    {
+      "key": "liu2026realwonder",
+      "name": "RealWonder",
+      "title": "RealWonder: Real-Time Physical Action-Conditioned Video Generation",
+      "authors": "Liu, Wei and Chen, Ziyu and Li, Zizhang and Wang, Yue and Yu, Hong-Xing and Wu, Jiajun",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2603.05449",
+      "url": "https://arxiv.org/abs/2603.05449",
+      "track": "T3b",
+      "summary": "3D forces, rigid/fluid physics · Sim. optical flow + coarse RGB, image · Flow concat. + LoRA",
+      "realtime": true,
+      "realtime_note": "Yes (13 FPS)",
+      "bibtex": "@misc{liu2026realwonder,\n  author = {Liu, Wei and Chen, Ziyu and Li, Zizhang and Wang, Yue and Yu, Hong-Xing and Wu, Jiajun},\n  title = {{RealWonder: Real-Time Physical Action-Conditioned Video Generation}},\n  howpublished = {arXiv preprint arXiv:2603.05449},\n  year = {2026},\n  eprint = {2603.05449},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.05449}\n}"
     },
     {
       "key": "lin2026alayaflash",
@@ -3350,7 +3371,7 @@
       "eprint": "2611.09894",
       "url": "https://arxiv.org/abs/2611.09894",
       "track": "T3a",
-      "summary": "Multi-turn 3D scene & motion · Blender white-model draft video, text · Frozen H3 ref. pathway",
+      "summary": "Multi-turn 3D scene & motion · Blender white-box draft video, text · Frozen H3 ref. pathway",
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{wang2026videocoder,\n  author = {Wang, Chaoyang and Gao, Sicheng and Hu, Junan and Li, Kunyang and Chen, Dongyang and Zhou, Yiyang and Yao, Huaxiu and Lee, Yong Jae and Timofte, Radu and Shang, Yuzhang},\n  title = {{Video-Coder: Reinforcing Agentic Coding for Video Generation}},\n  howpublished = {arXiv preprint arXiv:2611.09894},\n  year = {2026},\n  eprint = {2611.09894},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.09894}\n}"
@@ -3457,7 +3478,7 @@
       "track": "T3b",
       "summary": "Geometry, skeletons, combat state · Height/slot/depth proxy, char. refs. · Concat. + ref. + masks",
       "realtime": true,
-      "realtime_note": "Yes (24 FPS)",
+      "realtime_note": "Yes (20 FPS)",
       "bibtex": "@misc{wu2026wizard,\n  author = {Wu, Yuzhe and Lin, Zijun and Jin, Yeying},\n  title = {{Wizard: Manipulate Any World in Real Time via Agentic Control}},\n  howpublished = {arXiv preprint arXiv:2610.40339},\n  year = {2026},\n  eprint = {2610.40339},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.40339}\n}"
     },
     {
@@ -3500,7 +3521,7 @@
       "eprint": "2610.21283",
       "url": "https://arxiv.org/abs/2610.21283",
       "track": "T3b",
-      "summary": "Object rules, edits, user steering · Whitebox + depth/edges, obj. tex. mem. · NR",
+      "summary": "Object rules, edits, user steering · White-box + depth/edges, obj. tex. mem. · NR",
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{liu2026mallea,\n  author = {Liu, Xuanyi and Li, Ruiqi and Ma, Siwei},\n  title = {{Mallea: Building, Steering, and Memorizing Worlds with Coding Agent}},\n  howpublished = {arXiv preprint arXiv:2610.21283},\n  year = {2026},\n  eprint = {2610.21283},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.21283}\n}"
@@ -3561,8 +3582,8 @@
       "url": "https://arxiv.org/abs/2611.07867",
       "track": "T3b",
       "summary": "Occupancy grid + entity 3D states · Projected depth, semantics, 4 RGB frames · Scene/history x-attn.",
-      "realtime": true,
-      "realtime_note": "Yes (160 ms)",
+      "realtime": false,
+      "realtime_note": "No (6.2 FPS)",
       "bibtex": "@misc{zhang2026playgen2,\n  author = {Zhang, Jihai and Zhou, Yuhan and Li, Junyou and Ye, Deheng and Dou, Qi and Cheng, Yu},\n  title = {{PlayGen2: Learning Real-Time Playable Worlds with Explicit 3D State}},\n  howpublished = {arXiv preprint arXiv:2611.07867},\n  year = {2026},\n  eprint = {2611.07867},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.07867}\n}"
     },
     {
@@ -4092,7 +4113,7 @@
     },
     {
       "key": "chen2026code2videocompass",
-      "name": "Code2Video-Compass",
+      "name": "",
       "title": "Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation across T2V, I2V, and V2V",
       "authors": "Chen, Zhenghan and Shao, Zekai and Lin, Xin and Cheng, Leting and Chen, Siming",
       "year": "2026",
@@ -4100,7 +4121,7 @@
       "eprint": "2610.28416",
       "url": "https://arxiv.org/abs/2610.28416",
       "track": "Benchmark",
-      "summary": "Stage 1: Specification Construction · Checklist; inputs · 3 tasks",
+      "summary": "arXiv",
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@misc{chen2026code2videocompass,\n  author = {Chen, Zhenghan and Shao, Zekai and Lin, Xin and Cheng, Leting and Chen, Siming},\n  title = {{Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation across T2V, I2V, and V2V}},\n  howpublished = {arXiv preprint arXiv:2610.28416},\n  year = {2026},\n  eprint = {2610.28416},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.28416}\n}"
@@ -4134,6 +4155,21 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@misc{wang2026storyengine,\n  author = {Wang, Yingrui and Wang, Zeqing and Jin, Yeying},\n  title = {{StoryEngine: A State-Grounded Agentic Framework for Video Storytelling}},\n  howpublished = {arXiv preprint arXiv:2609.33627},\n  year = {2026},\n  eprint = {2609.33627},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.33627}\n}"
+    },
+    {
+      "key": "yu2026meshaxiom",
+      "name": "",
+      "title": "MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds",
+      "authors": "Yu, Yonghao and Yu, Ruihan and Kuno, Sho and Niu, Muyao and Tsai, Yu-Ju and Huang, Zheng-Hui and Lan, Fengbo and Lin, Guixu and Li, Runyi and Li, Chuanhao and Yang, Ming-Hsuan and Zhang, Kaipeng and Wang, Zhixiang",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2611.36484",
+      "url": "https://arxiv.org/abs/2611.36484",
+      "track": "Foundations & Context",
+      "summary": "arXiv",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@misc{yu2026meshaxiom,\n  author = {Yu, Yonghao and Yu, Ruihan and Kuno, Sho and Niu, Muyao and Tsai, Yu-Ju and Huang, Zheng-Hui and Lan, Fengbo and Lin, Guixu and Li, Runyi and Li, Chuanhao and Yang, Ming-Hsuan and Zhang, Kaipeng and Wang, Zhixiang},\n  title = {{MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds}},\n  howpublished = {arXiv preprint arXiv:2611.36484},\n  year = {2026},\n  eprint = {2611.36484},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.36484}\n}"
     },
     {
       "key": "li2025gamecraft",
@@ -4616,21 +4652,6 @@
       "bibtex": "@misc{kong2025survey4d,\n  author = {Kong, Lingdong and Yang, Yu and Mei, Jianbiao and Liu, Youquan and Liang, Ao and Zhu, Dekai and Lu, Dongyue and Yin, Wei and Hu, Xiaotao and Jia, Mingkai and Deng, Junyuan and Zhang, Kaiwen and Wu, Yang and Yan, Tianyi and Gao, Shenyuan and Wang, Song and Li, Linfeng and Pan, Liang and Liu, Yong and Zhu, Jianke and Ooi, Wei Tsang and Hoi, Steven C. H. and Liu, Ziwei},\n  title = {{3D and 4D World Modeling: A Survey}},\n  howpublished = {arXiv preprint arXiv:2509.07996},\n  year = {2025},\n  eprint = {2509.07996},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2509.07996}\n}"
     },
     {
-      "key": "zhou2025zeroshotr2v",
-      "name": "",
-      "title": "Scaling Zero-Shot Reference-to-Video Generation",
-      "authors": "Zhou, Zijian and Liu, Shikun and Liu, Haozhe and Qiu, Haonan and An, Zhaochong and Ren, Weiming and Liu, Zhiheng and Huang, Xiaoke and Ng, Kam-Woh and Xie, Tian and Han, Xiao and Cong, Yuren and Li, Hang and Zhu, Chuyan and Patel, Aditya and Xiang, Tao and He, Sen",
-      "year": "2026",
-      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
-      "eprint": "2512.06905",
-      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_Scaling_Zero-Shot_Reference-to-Video_Generation_CVPR_2026_paper.html",
-      "track": "Foundations & Context",
-      "summary": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
-      "realtime": false,
-      "realtime_note": "",
-      "bibtex": "@inproceedings{zhou2025zeroshotr2v,\n    author    = {Zhou, Zijian and Liu, Shikun and Liu, Haozhe and Qiu, Haonan and An, Zhaochong and Ren, Weiming and Liu, Zhiheng and Huang, Xiaoke and Ng, Kam-Woh and Xie, Tian and Han, Xiao and Cong, Yuren and Li, Hang and Zhu, Chuyan and Patel, Aditya and Xiang, Tao and He, Sen},\n    title     = {Scaling Zero-Shot Reference-to-Video Generation},\n    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n    month     = {June},\n    year      = {2026},\n    pages     = {9253--9262},\n    eprint    = {2512.06905},\n    url       = {https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_Scaling_Zero-Shot_Reference-to-Video_Generation_CVPR_2026_paper.html}\n}"
-    },
-    {
       "key": "tang2026proxygenbench",
       "name": "ProxyGenBench",
       "title": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
@@ -4644,6 +4665,21 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@misc{tang2026proxygenbench,\n  author = {Tang, Zhenchen and Lu, Haolin and Yang, Songlin and Zhao, Xiaotong and Zhang, Ran and Peng, Bo and Li, Shuai and Fan, Haotian and Zhong, Haobin and Zhang, Yanni and Li, Songlian and Zhang, Ning and Gao, Xun and Zhao, Alan and Dong, Jing},\n  title = {{ProxyGenBench: Benchmarking Proxy-Guided Video Generation}},\n  howpublished = {arXiv preprint arXiv:2611.34457},\n  year = {2026},\n  eprint = {2611.34457},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.34457}\n}"
+    },
+    {
+      "key": "zhou2025zeroshotr2v",
+      "name": "",
+      "title": "Scaling Zero-Shot Reference-to-Video Generation",
+      "authors": "Zhou, Zijian and Liu, Shikun and Liu, Haozhe and Qiu, Haonan and An, Zhaochong and Ren, Weiming and Liu, Zhiheng and Huang, Xiaoke and Ng, Kam-Woh and Xie, Tian and Han, Xiao and Cong, Yuren and Li, Hang and Zhu, Chuyan and Patel, Aditya and Xiang, Tao and He, Sen",
+      "year": "2026",
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "eprint": "2512.06905",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_Scaling_Zero-Shot_Reference-to-Video_Generation_CVPR_2026_paper.html",
+      "track": "Foundations & Context",
+      "summary": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@inproceedings{zhou2025zeroshotr2v,\n    author    = {Zhou, Zijian and Liu, Shikun and Liu, Haozhe and Qiu, Haonan and An, Zhaochong and Ren, Weiming and Liu, Zhiheng and Huang, Xiaoke and Ng, Kam-Woh and Xie, Tian and Han, Xiao and Cong, Yuren and Li, Hang and Zhu, Chuyan and Patel, Aditya and Xiang, Tao and He, Sen},\n    title     = {Scaling Zero-Shot Reference-to-Video Generation},\n    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n    month     = {June},\n    year      = {2026},\n    pages     = {9253--9262},\n    eprint    = {2512.06905},\n    url       = {https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_Scaling_Zero-Shot_Reference-to-Video_Generation_CVPR_2026_paper.html}\n}"
     },
     {
       "key": "ho2022vdm",
@@ -5825,7 +5861,7 @@
       "eprint": "2609.15863",
       "url": "https://arxiv.org/abs/2609.15863",
       "track": "T3b",
-      "summary": "Scene renders, multi-modal refs. · Typed 3D renders, image/audio refs., text · Typed H3 sequence",
+      "summary": "Scene renders, multimodal refs. · Typed 3D renders, image/audio refs., text · Typed H3 sequence",
       "realtime": false,
       "realtime_note": "Flash var.",
       "bibtex": "@misc{mao2026lynnreal,\n  author = {Mao, Xiaofeng and Lin, Peijia and Rui, Shaohao and Zhang, Yibo and Wan, Haibin and Ma, Weijie},\n  title = {{LynnReal-Omni: Native multi-modal Video Generation for Agentic Visual Workflows}},\n  howpublished = {arXiv preprint arXiv:2609.15863},\n  year = {2026},\n  eprint = {2609.15863},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.15863}\n}"
@@ -6204,6 +6240,36 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@misc{chen2026longlive2,\n  author = {Chen, Yukang and Wang, Luozhou and Huang, Wei and Yang, Shuai and Zhang, Bohan and Xiao, Yicheng and Chu, Ruihang and Mao, Weian and Hu, Qixin and Liu, Shaoteng and Zhao, Yuyang and Mao, Huizi and Chen, Ying-Cong and Xie, Enze and Qi, Xiaojuan and Han, Song},\n  title = {{LongLive-2.0: An NVFP4 Parallel Infrastructure for Long Video Generation}},\n  howpublished = {arXiv preprint arXiv:2605.18739},\n  year = {2026},\n  eprint = {2605.18739},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.18739}\n}"
+    },
+    {
+      "key": "kodaira2023streamdiffusion",
+      "name": "",
+      "title": "StreamDiffusion: A Pipeline-level Solution for Real-time Interactive Generation",
+      "authors": "Kodaira, Akio and Xu, Chenfeng and Hazama, Toshiki and Yoshimoto, Takanori and Ohno, Kohei and Mitsuhori, Shogo and Sugano, Soichi and Cho, Hanying and Liu, Zhijian and Tomizuka, Masayoshi and Keutzer, Kurt",
+      "year": "2023",
+      "venue": "arXiv",
+      "eprint": "2312.12491",
+      "url": "https://arxiv.org/abs/2312.12491",
+      "track": "Systems & Training",
+      "summary": "arXiv",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@misc{kodaira2023streamdiffusion,\n  author = {Kodaira, Akio and Xu, Chenfeng and Hazama, Toshiki and Yoshimoto, Takanori and Ohno, Kohei and Mitsuhori, Shogo and Sugano, Soichi and Cho, Hanying and Liu, Zhijian and Tomizuka, Masayoshi and Keutzer, Kurt},\n  title = {{StreamDiffusion: A Pipeline-level Solution for Real-time Interactive Generation}},\n  year = {2023},\n  howpublished = {arXiv preprint arXiv:2312.12491},\n  eprint = {2312.12491},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2312.12491},\n}"
+    },
+    {
+      "key": "physis2026physisserve",
+      "name": "",
+      "title": "PhysisServe: Efficient Autoregressive Denoising Serving with Fine-Grained Stage-wise Pipelining",
+      "authors": "Physis AI Infra Team",
+      "year": "2026",
+      "venue": "",
+      "eprint": "",
+      "url": "https://physis-ai.com/blog/physisserve/en",
+      "track": "Systems & Training",
+      "summary": "",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@misc{physis2026physisserve,\n  author = {{Physis AI Infra Team}},\n  title = {{PhysisServe: Efficient Autoregressive Denoising Serving with Fine-Grained Stage-wise Pipelining}},\n  year = {2026},\n  howpublished = {Physis AI technical blog},\n  url = {https://physis-ai.com/blog/physisserve/en},\n}"
     },
     {
       "key": "jiang2026turboserve",
@@ -6641,21 +6707,6 @@
       "bibtex": "@misc{wang2026filmbench,\n  author = {Wang, Shengyi and Li, Niantong and Hu, Guangzheng and Qi, Hong and Ding, Fei and Qiao, Weixu and Wang, Jinlin and Lv, Xiaotong and Han, Peng and Li, Zimeng and Ding, Fanshu and Wang, Yushu and Wu, Han and Chen, Jingjing and Wang, Chongxiao and Wu, Yanhao and Huang, Chenglong and Zhu, Xiaoqian and Tian, Jie and Li, Hua and others},\n  title = {{FilmBench: A Film-Grade Benchmark for Cinematic Video Generation}},\n  howpublished = {arXiv preprint arXiv:2607.24241},\n  year = {2026},\n  eprint = {2607.24241},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.24241}\n}"
     },
     {
-      "key": "wang2026refalign",
-      "name": "",
-      "title": "RefAlign: Representation Alignment for Reference-to-Video Generation",
-      "authors": "Wang, Lei and Song, YuXin and Wu, Ge and Feng, Haocheng and Zhou, Hang and Wang, Jingdong and Wang, Yaxing and Yang, Jian",
-      "year": "2026",
-      "venue": "European Conference on Computer Vision (ECCV)",
-      "eprint": "2603.25743",
-      "url": "https://arxiv.org/abs/2603.25743",
-      "track": "Foundations & Context",
-      "summary": "European Conference on Computer Vision (ECCV)",
-      "realtime": false,
-      "realtime_note": "",
-      "bibtex": "@inproceedings{wang2026refalign,\n  author = {Wang, Lei and Song, YuXin and Wu, Ge and Feng, Haocheng and Zhou, Hang and Wang, Jingdong and Wang, Yaxing and Yang, Jian},\n  title = {{RefAlign: Representation Alignment for Reference-to-Video Generation}},\n  booktitle = {European Conference on Computer Vision (ECCV)},\n  year = {2026},\n  eprint = {2603.25743},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.25743}\n}"
-    },
-    {
       "key": "unterthiner2018fvd",
       "name": "",
       "title": "Towards Accurate Generative Models of Video: A New Metric & Challenges",
@@ -6699,6 +6750,21 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@inproceedings{karaev2025cotracker3,\n  author = {Karaev, Nikita and Makarov, Iurii and Wang, Jianyuan and Neverova, Natalia and Vedaldi, Andrea and Rupprecht, Christian},\n  title = {{CoTracker3: Simpler and Better Point Tracking by Pseudo-Labelling Real Videos}},\n  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},\n  year = {2025},\n  eprint = {2410.11831},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2410.11831}\n}"
+    },
+    {
+      "key": "wang2026refalign",
+      "name": "",
+      "title": "RefAlign: Representation Alignment for Reference-to-Video Generation",
+      "authors": "Wang, Lei and Song, YuXin and Wu, Ge and Feng, Haocheng and Zhou, Hang and Wang, Jingdong and Wang, Yaxing and Yang, Jian",
+      "year": "2026",
+      "venue": "European Conference on Computer Vision (ECCV)",
+      "eprint": "2603.25743",
+      "url": "https://arxiv.org/abs/2603.25743",
+      "track": "Foundations & Context",
+      "summary": "European Conference on Computer Vision (ECCV)",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@inproceedings{wang2026refalign,\n  author = {Wang, Lei and Song, YuXin and Wu, Ge and Feng, Haocheng and Zhou, Hang and Wang, Jingdong and Wang, Yaxing and Yang, Jian},\n  title = {{RefAlign: Representation Alignment for Reference-to-Video Generation}},\n  booktitle = {European Conference on Computer Vision (ECCV)},\n  year = {2026},\n  eprint = {2603.25743},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.25743}\n}"
     },
     {
       "key": "teed2020raft",

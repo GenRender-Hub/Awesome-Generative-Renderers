@@ -1,9 +1,9 @@
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-343-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-51-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-31-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
+[![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=for-the-badge)](https://genrender-hub.github.io/) [![Cited Works](https://img.shields.io/badge/Cited_Works-347-4E6E91?style=for-the-badge)](https://genrender-hub.github.io/#library) [![Tier-3 Renderers](https://img.shields.io/badge/Tier--3_Renderers-52-785C84?style=for-the-badge)](#tier-3b-streamed--stateful-renderers) [![Benchmarks](https://img.shields.io/badge/Benchmarks-30-AD803B?style=for-the-badge)](#evaluation-benchmarks) [![Contact](https://img.shields.io/badge/Contact-xyli%40se.cuhk.edu.hk-A75246?style=for-the-badge)](mailto:xyli@se.cuhk.edu.hk)
 
-A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **343 verified references** and comparing **69 representative systems** across tiers 1–3 (`26` pre-fixed T3a renderers, `25` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
+A living, community-maintained research library and interactive companion accompanying the survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*** (November 2026). Synthesizing **347 verified references** and comparing **70 representative systems** across tiers 1–3 (`26` pre-fixed T3a renderers, `26` causal/stateful T3b renderers, and `18` reference-conditioned T1–T2 systems).
 
 🌐 **Interactive Survey Hub & Searchable Library:** [https://genrender-hub.github.io/](https://genrender-hub.github.io/)
 
@@ -17,13 +17,13 @@ Frontier video generation is shifting from open-ended content invention toward *
 |---|---|---|---|---|
 | **T0** | Text prompt / rewritten caption | Described | Input-dependent | Generator interprets |
 | **T1** | Subject reference portraits + text | Exemplified | Input-dependent | Generator interprets |
-| **T2** | Multi-modal references & extracted controls | Exemplified / aligned | Input-dependent | Generator interprets |
+| **T2** | Multimodal references & extracted controls | Exemplified / aligned | Input-dependent | Generator interprets |
 | **T3a** | Externally constructed structure (clay, G-buffers, code, sim) | Frame-aligned | **Pre-fixed** before sampling | External clip specification |
 | **T3b** | Externally constructed structure from live engine / agent | Frame-aligned | **Streamed** chunk by chunk | External evolving state |
 
 > **Orthogonality note:** The **T3a vs. T3b** boundary is defined by *specification timing and causality* (whether $S_{1:T}$ is pre-fixed before sampling vs. causally driven by an evolving state), **not** wall-clock inference speed. A distilled pre-fixed clip renderer running faster than real-time remains T3a, whereas a causal stateful renderer running at 1 FPS remains T3b.
 
-## Tier 3b: Streamed & Stateful Renderers (25 systems)
+## Tier 3b: Streamed & Stateful Renderers (26 systems)
 
 | System | Year | Settled Upstream | Renderer Inputs | Injection | RT / Speed |
 |---|---|---|---|---|---|
@@ -33,25 +33,26 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [Closing the Loop](https://arxiv.org/abs/2607.21848) | 2026 | Scene geometry, camera poses | Engine depth, camera poses, KV loop | Causal VACE + attn. bias | Yes |
 | [Magpie](https://arxiv.org/abs/2608.27168) | 2026 | Layout, rules, state, motion | White-box RGB, init. frame + prompt | History x-attn. | Yes (1.55 s) |
 | [Programmable WM](https://arxiv.org/abs/2609.10540) | 2026 | Entities, states, rules, camera | ID / sem. / dir. maps, cam., 1st frame | Spatial ControlNet | No |
-| [LynnReal-Omni](https://arxiv.org/abs/2609.15863) | 2026 | Scene renders, multi-modal refs. | Typed 3D renders, image/audio refs., text | Typed H3 sequence | Flash var. |
-| [CoDeR](https://arxiv.org/abs/2609.26458) | 2026 | Executable world rules & multi-agent | Whitebox Canny + depth, text, reg. obs. | ControlNet + LoRA (H3) | No |
+| [LynnReal-Omni](https://arxiv.org/abs/2609.15863) | 2026 | Scene renders, multimodal refs. | Typed 3D renders, image/audio refs., text | Typed H3 sequence | Flash var. |
+| [CoDeR](https://arxiv.org/abs/2609.26458) | 2026 | Executable world rules & multi-agent | White-box Canny + depth, text, reg. obs. | ControlNet + LoRA (H3) | No |
 | [AgentGarten](https://arxiv.org/abs/2610.12374) | 2026 | Scene program, interactive state | Depth or normals, ref. frame, text | In-context seq. concat. | Yes (>35 FPS) |
 | [EdenLive](https://assets.vast-eden.ai/assets/edenlive/EdenLive-tech-report.pdf) | 2026 | Game state, layout, live events | Proxy as DINOv3 features, 1st frame, text | Feature ch. concat. | Yes (74 FPS) |
-| [Mallea](https://arxiv.org/abs/2610.21283) | 2026 | Object rules, edits, user steering | Whitebox + depth/edges, obj. tex. mem. | NR | No |
+| [Mallea](https://arxiv.org/abs/2610.21283) | 2026 | Object rules, edits, user steering | White-box + depth/edges, obj. tex. mem. | NR | No |
 | [Stateful Harness](https://arxiv.org/abs/2610.26811) | 2026 | Hidden state, combat/quest rules | 3D preview clip, 1st frame, compiled text | Frozen H3 video ref. | No |
 | [Matrix-Game 4.0](https://arxiv.org/abs/2610.27999) | 2026 | Rules, state, layout, motion, cam. | Low-poly RGB, dyn. caption, mem. frames | 148-ch. patch concat. | Yes (83 FPS) |
 | [DeXplicit](https://arxiv.org/abs/2610.30781) | 2026 | Hand actions → metric 3D state | Projected 3D point scaffold, history | Scaffold fusion (2-step) | Yes |
 | [UniWorld](https://arxiv.org/abs/2610.32381) | 2026 | Rolling depth trajectory, edits | Windowed depth latents, ref. image, text | H3 ControlNet-Union | Yes (14+ FPS) |
 | [BoxWorld](https://arxiv.org/abs/2610.36371) | 2026 | Object boxes, attributes, status | Per-frame 2D boxes + status tokens, text | Box-masked x-attn. | Yes (21 FPS) |
-| [Wizard](https://arxiv.org/abs/2610.40339) | 2026 | Geometry, skeletons, combat state | Height/slot/depth proxy, char. refs. | Concat. + ref. + masks | Yes (24 FPS) |
+| [Wizard](https://arxiv.org/abs/2610.40339) | 2026 | Geometry, skeletons, combat state | Height/slot/depth proxy, char. refs. | Concat. + ref. + masks | Yes (20 FPS) |
 | [Fight World Model](https://arxiv.org/abs/2610.40607) | 2026 | Hit resolution, HP, skill windows | Fighter boxes, action stripes, HP, refs. | Gated token concat. | No |
 | [GSExplorer](https://arxiv.org/abs/2611.01543) | 2026 | Persistent SLAM-updated 3DGS | 3DGS multimodal renders + relative rays | Adapter + ray branch | No |
-| [PlayGen2](https://arxiv.org/abs/2611.07867) | 2026 | Occupancy grid + entity 3D states | Projected depth, semantics, 4 RGB frames | Scene/history x-attn. | Yes (160 ms) |
+| [PlayGen2](https://arxiv.org/abs/2611.07867) | 2026 | Occupancy grid + entity 3D states | Projected depth, semantics, 4 RGB frames | Scene/history x-attn. | No (6.2 FPS) |
 | [StreamRender-H3](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) | 2026 | Track map, physics, racing rules | 13-class semantic stream, ref., narration | H3 ref. + DMD | Yes (8 GPUs) |
 | [Streaming CWM](https://github.com/TingtingLiao/streaming-code-world-model) | 2026 | Driving state, layout, camera | CWM depth+semantic proxy, 1st frame | H3 ref. + LoRA | No (5.1 s) |
 | [GameWM](https://arxiv.org/abs/2611.19247) | 2026 | Rules, state, layout, hit timing | DUV, depth, sem., capsule, sheet, 1st | H3 ref. / prefix + LoRA | Yes (13–18 FPS) |
 | [Code World Model 2.0](https://arxiv.org/abs/2611.22925) | 2026 | Scene state, multi-gran. motion, cam. | Coarse/fine proxies, 1st frame, text | H3 ref. + ProForcing | Yes (18 FPS) |
 | [ContextRenderer](https://arxiv.org/abs/2611.25838) | 2026 | Game state, interactions, style shifts | Multi-format proxy, dyn. text, subject refs. | Shared-RoPE seq. (H3/Wan) | No |
+| [MemoRenderer](https://arxiv.org/abs/2611.37359) | 2026 | Scene state, geometry, instance identity | Normal, instance, world/canon. coord. maps, 1st frame, text | Ch. concat. + instance KV bank (geom. retrieval) | Yes (26 FPS) |
 
 ## Tier 3a: Pre-Fixed Clip Generative Renderers (26 systems)
 
@@ -59,7 +60,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 |---|---|---|---|---|---|
 | [Diffusion as Shader](https://arxiv.org/abs/2501.03847) | 2025 | 3D mesh, motion, camera | 3D point-tracking video, first frame | Channel concat. | No |
 | [DiffusionRenderer](https://arxiv.org/abs/2501.18590) | 2025 | Geometry, PBR materials, light | 5 G-buffers, env. map | Concat. + light x-attn. | No |
-| [Cosmos-Transfer1](https://arxiv.org/abs/2503.14492) | 2025 | Segmentation, depth, edges | Multi-modal control videos, text | Modality branches | No |
+| [Cosmos-Transfer1](https://arxiv.org/abs/2503.14492) | 2025 | Segmentation, depth, edges | Multimodal control videos, text | Modality branches | No |
 | [ControlHair](https://arxiv.org/abs/2509.21541) | 2025 | Strand physics, wind, motion | Simulated hair maps, portrait | Conv. + DiT LoRA | No |
 | [X2Video](https://arxiv.org/abs/2510.08530) | 2025 | Geometry, PBR intrinsics, light | 5 intrinsic channels, ref. image, text | Input fusion + hybrid attn. | No |
 | [VerseCrafter](https://arxiv.org/abs/2601.05138) | 2026 | Static cloud + 3DGS paths | Rendered 4D control maps, text | GeoAdapter branch | No |
@@ -81,7 +82,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [SolarRenderer](https://arxiv.org/abs/2610.28630) | 2026 | Layout, geometry, bodies, camera | Any structural video, optional 1st frame | H3 ref. + r384 LoRA | Causal var. |
 | [NeuralSRender](https://arxiv.org/abs/2610.29200) | 2026 | Driving geometry & materials | 5 G-buffers, weather/time text | Projector + 2-stage LoRA | No |
 | [AnyGameRenderer](https://arxiv.org/abs/2610.31466) | 2026 | Entities, layout, game timing | Crude gameplay RGB, style ref., text | H3 ref. + LoRA | No |
-| [Video-Coder](https://arxiv.org/abs/2611.09894) | 2026 | Multi-turn 3D scene & motion | Blender white-model draft video, text | Frozen H3 ref. pathway | No |
+| [Video-Coder](https://arxiv.org/abs/2611.09894) | 2026 | Multi-turn 3D scene & motion | Blender white-box draft video, text | Frozen H3 ref. pathway | No |
 | [CoCode-World](https://arxiv.org/abs/2611.15602) | 2026 | Shared 3D scene, 2-player cams. & IDs | Paired 3D proxy videos, joint ref., text | H3 2-view ref. + LoRA | No |
 
 ## Tiers 1–2: Reference & Compositional Lineage (18 representative systems)
@@ -107,11 +108,10 @@ Frontier video generation is shifting from open-ended content invention toward *
 | [Kling-Omni](https://arxiv.org/abs/2512.16776) | 2025 | Multimodal context (T2) | Text, images, video references | Shifted-window asym. attn. | No |
 | [Custom Forcing](https://arxiv.org/abs/2610.02914) | 2026 | Streaming subject identity (T1) | 5 subject anchor images, prompt | Persistent KV + DVA/ACG | Yes |
 
-## Evaluation Benchmarks (31 benchmarks across 3 pipeline stages)
+## Evaluation Benchmarks (30 benchmarks across 3 pipeline stages)
 
-| Benchmark | Stage | Reference / Oracle | Breakdown | Cases |
+| Benchmark | Stage | Target | Breakdown | Cases |
 |---|---|---|---|---|
-| [Code2Video-Compass](https://arxiv.org/abs/2610.28416) | Stage 1: Specification Construction | Checklist; inputs | 3 tasks | 2,104 |
 | [3DCodeBench](https://arxiv.org/abs/2606.01057) | Stage 1: Specification Construction | GT mesh, renders | 2 tracks | 212 |
 | [Code4Scene](https://arxiv.org/abs/2609.36777) | Stage 1: Specification Construction | Checklist; GT | 2 tasks | 170 |
 | [4DCodeBench](https://arxiv.org/abs/2610.03715) | Stage 1: Specification Construction | Video; 4D GT | 2 sets | 200 |

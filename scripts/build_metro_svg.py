@@ -265,14 +265,14 @@ def build_svg() -> str:
     # ---- Right-hand Terminal boxes (x=93.4..159.2) ----
     # T3a box (y=96.4..125.0)
     out.append(f'<rect x="{sx(93.4)}" y="{sy(125.0)}" width="{sx(65.8)}" height="{28.6*S}" rx="10" fill="#FFFFFF" stroke="{PAL["grplum"]}" stroke-opacity="0.72" stroke-width="1.6"/>')
-    out.append(f'<text x="{sx(94.8)}" y="{sy(122.4)}" font-size="15.2" font-weight="700" fill="#5F4964">T3a Clip Renderers · Pre-Fixed Structure (12 representative)</text>')
+    out.append(f'<text x="{sx(94.8)}" y="{sy(122.4)}" font-size="15.2" font-weight="700" fill="#5F4964">T3a Clip Renderers · Fixed Structure (12 representative)</text>')
     out.append(f'<line x1="{sx(149.2)}" y1="{sy(122.8)}" x2="{sx(152.2)}" y2="{sy(122.8)}" stroke="{PAL["grplum"]}" stroke-width="5.2"/><text x="{sx(152.8)}" y="{sy(122.1)}" font-size="14" font-weight="700" fill="#5F4964">3a</text>')
     out.append(f'<text x="{sx(94.8)}" y="{sy(119.5)}" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Executable code &amp; programmable proxies</text>')
     out.append(f'<text x="{sx(94.8)}" y="{sy(107.0)}" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Engine buffers, 3D scaffolds &amp; simulators</text>')
 
     # T3b box (y=48.5..95.1)
     out.append(f'<rect x="{sx(93.4)}" y="{sy(95.1)}" width="{sx(65.8)}" height="{46.6*S}" rx="10" fill="#FFFFFF" stroke="{PAL["grplum"]}" stroke-opacity="0.72" stroke-width="1.6"/>')
-    out.append(f'<text x="{sx(94.8)}" y="{sy(92.7)}" font-size="15.2" font-weight="700" fill="#5F4964">T3b Stream &amp; Stateful Renderers (19 representative)</text>')
+    out.append(f'<text x="{sx(94.8)}" y="{sy(92.7)}" font-size="15.2" font-weight="700" fill="#5F4964">T3b Stream &amp; Stateful Renderers (20 representative)</text>')
     out.append(f'<line x1="{sx(149.2)}" y1="{sy(93.1)}" x2="{sx(152.2)}" y2="{sy(93.1)}" stroke="{PAL["grplum"]}" stroke-width="5.2"/><line x1="{sx(149.3)}" y1="{sy(93.1)}" x2="{sx(152.1)}" y2="{sy(93.1)}" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3"/><text x="{sx(152.8)}" y="{sy(92.4)}" font-size="14" font-weight="700" fill="#5F4964">3b</text>')
     out.append(f'<text x="{sx(94.8)}" y="{sy(90.0)}" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Interactive game engines &amp; live structure streams</text>')
     out.append(f'<text x="{sx(94.8)}" y="{sy(73.1)}" font-size="13.2" font-weight="700" font-style="italic" fill="#6B5271">Coding agents &amp; executable rule harnesses</text>')
@@ -313,16 +313,16 @@ def build_svg() -> str:
         tx = gx(tval)
         out.append(f'<line x1="{sx(tx)}" y1="{sy(30.3)}" x2="{sx(tx)}" y2="{sy(28.7)}" stroke="#697471" stroke-width="1.3"/>')
         out.append(f'<text x="{sx(tx)}" y="{sy(26.8)}" text-anchor="middle" font-size="14" font-weight="700" fill="{PAL["grslate"]}">{tlbl}</text>')
-    out.append(f'<text x="{sx(126.3)}" y="{sy(26.8)}" text-anchor="middle" font-size="14.2" font-weight="700" fill="#5F4964">Aug – Nov 2026 Terminal (chip colours match pathways in b)</text>')
+    out.append(f'<text x="{sx(126.3)}" y="{sy(26.8)}" text-anchor="middle" font-size="14.2" font-weight="700" fill="#5F4964">Aug – Nov 2026 Terminal (chip colors match pathways in b)</text>')
 
     # ---- Panel (b): Injection pathways & monthly surge chart (y=2.2..25.0) ----
     out.append(f'<rect x="{sx(0.8)}" y="{sy(25.0)}" width="{sx(159.2)}" height="{22.8*S}" rx="11" fill="#FFFFFF" stroke="{PAL["grrule"]}" stroke-width="1.4"/>')
-    out.append(f'<text x="{sx(2.4)}" y="{sy(22.6)}" font-size="16.5" font-weight="700" fill="{PAL["grslate"]}">b. Injection pathways (all 51 Tier-3 systems)</text>')
+    out.append(f'<text x="{sx(2.4)}" y="{sy(22.6)}" font-size="16.5" font-weight="700" fill="{PAL["grslate"]}">b. Injection pathways (all 52 tier-3 systems)</text>')
     out.append(f'<rect x="{sx(2.4)}" y="{sy(21.0)}" width="{sx(34.0)}" height="{3.1*S}" rx="7" fill="#F2ECF4" stroke="#B6A3BC" stroke-width="1.1"/>')
-    out.append(f'<text x="{sx(19.4)}" y="{sy(18.9)}" text-anchor="middle" font-size="13.2" font-weight="700" fill="#5F4964">33 since mid-Aug \'26 · 18 in October alone</text>')
+    out.append(f'<text x="{sx(19.4)}" y="{sy(18.9)}" text-anchor="middle" font-size="13.2" font-weight="700" fill="#5F4964">34 since mid-Aug \'26 · 18 in October alone</text>')
 
     legend_items = [
-        ("mfus", "Input or feature fusion (16)", 2.4, 15.2),
+        ("mfus", "Input or feature fusion (17)", 2.4, 15.2),
         ("mbr",  "Control branch or adapter (13)", 29.8, 15.2),
         ("mh3",  "MiniMax-H3 ref. seq. (13)", 2.4, 12.0),
         ("mctx", "Other in-context seq. (4)", 29.8, 12.0),
@@ -352,7 +352,7 @@ def build_svg() -> str:
         (124.6,"Aug", ["mh3","mctx","mxat"], False),
         (131.6,"Sep", ["mh3","mfus","mbr","mbr","mbr"], False),
         (140.5,"Oct", ["mh3"]*6 + ["mfus"]*5 + ["mbr"]*3 + ["mctx"]*2 + ["mxat","mnr"], True),
-        (149.0,"Nov", ["mh3"]*5 + ["mbr","mxat"], False),
+        (149.0,"Nov", ["mh3"]*5 + ["mfus","mbr","mxat"], False),
     ]
     for bx, mlbl, items, is_oct in bars:
         if not is_oct:
@@ -377,13 +377,13 @@ def build_svg() -> str:
 
     # Surge bracket & 2025 / 2026 year brackets
     out.append(f'<path d="M {sx(122.6)} {sy(22.8)} L {sx(122.6)} {sy(23.7)} L {sx(150.6)} {sy(23.7)} L {sx(150.6)} {sy(22.8)}" fill="none" stroke="#5F4964" stroke-width="1.4"/>')
-    out.append(f'<text x="{sx(122.0)}" y="{sy(23.0)}" text-anchor="end" font-size="13.5" font-weight="700" fill="#5F4964">Late-2026 surge (33) →</text>')
+    out.append(f'<text x="{sx(122.0)}" y="{sy(23.0)}" text-anchor="end" font-size="13.5" font-weight="700" fill="#5F4964">Late-2026 surge (34) →</text>')
 
     out.append(f'<path d="M {sx(59.5)} {sy(6.3)} L {sx(59.5)} {sy(5.6)} L {sx(86.5)} {sy(5.6)} L {sx(86.5)} {sy(6.3)}" fill="none" stroke="#8C9693" stroke-width="1.2"/>')
     out.append(f'<text x="{sx(73.0)}" y="{sy(3.8)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4E5B57">2025 (6)</text>')
 
     out.append(f'<path d="M {sx(90.7)} {sy(6.3)} L {sx(90.7)} {sy(5.6)} L {sx(150.6)} {sy(5.6)} L {sx(150.6)} {sy(6.3)}" fill="none" stroke="#7A6082" stroke-width="1.2"/>')
-    out.append(f'<text x="{sx(120.65)}" y="{sy(3.8)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">2026 (45)</text>')
+    out.append(f'<text x="{sx(120.65)}" y="{sy(3.8)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5F4964">2026 (46)</text>')
 
     out.append("</svg>")
     return "\n".join(out)
