@@ -801,5 +801,123 @@ footer .foot-links a:hover { color: var(--mint); }
   .site-nav a:not(.nav-github)::before { display: none; }
 }
 @media (max-width: 960px) {
+  .site-nav { gap: 10px; }
   .site-nav a:not(.nav-github) { display: none; }
+}
+
+/* ==========================================================================
+   Bilingual Switcher & Idiomatic CJK Typography Polish (EN / 中文)
+   ========================================================================== */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2.5px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.88);
+  flex-shrink: 0;
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 9.5px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.lang-btn:not(.active):hover {
+  color: var(--teal);
+  background: rgba(30, 82, 70, 0.07);
+}
+.lang-btn.active {
+  background: var(--teal);
+  color: #ffffff;
+  box-shadow: 0 2px 7px rgba(30, 82, 70, 0.24);
+}
+@media (max-width: 680px) {
+  .site-nav { gap: 8px; }
+  .lang-btn { padding: 3.5px 7.5px; font-size: 11.5px; }
+}
+
+html[lang="zh-CN"] {
+  --sans: "Inter", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+}
+html[lang="zh-CN"] body {
+  line-height: 1.7;
+}
+html[lang="zh-CN"] .brand {
+  letter-spacing: 0.6px;
+  font-size: 14px;
+}
+html[lang="zh-CN"] .cinema-header h1 {
+  font-size: clamp(30px, 4.2vw, 56px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+html[lang="zh-CN"] .cinema-sub {
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+html[lang="zh-CN"] .cinema-oneliner {
+  font-size: 14.5px;
+  line-height: 1.72;
+  max-width: 680px;
+}
+html[lang="zh-CN"] .sec-head h2.claim {
+  font-size: clamp(34px, 5.0vw, 70px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  max-width: 12.5em;
+  font-weight: 600;
+}
+html[lang="zh-CN"] .claim em,
+html[lang="zh-CN"] .wrap-line em,
+html[lang="zh-CN"] .wd-req i,
+html[lang="zh-CN"] .claim-q {
+  font-style: normal;
+}
+html[lang="zh-CN"] .claim-q {
+  font-size: 18px;
+  line-height: 1.55;
+}
+html[lang="zh-CN"] .wrap-line {
+  font-size: clamp(46px, 8.2vw, 116px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+html[lang="zh-CN"] .slate,
+html[lang="zh-CN"] .reel-label,
+html[lang="zh-CN"] .hud-seg,
+html[lang="zh-CN"] .rewind,
+html[lang="zh-CN"] #perspective .lm-title,
+html[lang="zh-CN"] #perspective .dp-lbl,
+html[lang="zh-CN"] #perspective .factor-lbl,
+html[lang="zh-CN"] #perspective .f-cell small,
+html[lang="zh-CN"] #perspective .ladder-zone-lbl,
+html[lang="zh-CN"] .wd-badge {
+  letter-spacing: 0.06em;
+}
+html[lang="zh-CN"] .cinema-header h1 .w,
+html[lang="zh-CN"] .claim .w,
+html[lang="zh-CN"] .wrap-line .w {
+  padding-top: 0.06em;
+  margin-top: -0.06em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+html[lang="zh-CN"] #perspective .ladder-rail::before {
+  content: "↑  上游外部状态主导";
+  letter-spacing: 0.08em;
+}
+html[lang="zh-CN"] #perspective .ladder-rail::after {
+  content: "生成器自由发挥";
+  letter-spacing: 0.08em;
 }

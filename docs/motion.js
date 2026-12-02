@@ -15,13 +15,33 @@
     const s = Math.floor(f / FPS);
     return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % FPS)}`;
   };
-  // The page itself is the reel: one scrolled pixel = half a frame.
   const scrollFrames = (y) => y * 0.5;
+
+  const cjkSeg = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh-CN", { granularity: "word" }) : null;
+
+  function tokenizeText(str) {
+    if (!/[\u4e00-\u9fff]/.test(str)) {
+      return str.split(/(\s+)/);
+    }
+    const raw = cjkSeg
+      ? Array.from(cjkSeg.segment(str), (x) => x.segment)
+      : str.match(/[\u4e00-\u9fff]{1,2}|[^\u4e00-\u9fff]+/g) || [str];
+    // Attach trailing punctuation to preceding token so punctuation never orphans on wrap
+    const merged = [];
+    for (const tok of raw) {
+      if (merged.length && /^[，。？！、：；”’）》.?!,;:]/.test(tok) && !/^\s+$/.test(merged[merged.length - 1])) {
+        merged[merged.length - 1] += tok;
+      } else {
+        merged.push(tok);
+      }
+    }
+    return merged;
+  }
 
   /* ---------- split headlines into masked words ---------- */
   function splitWords(el) {
     let i = 0;
-    const wrap = (node) => {
+    const wrap = () => {
       const w = document.createElement("span");
       w.className = "w";
       const inner = document.createElement("span");
@@ -32,7 +52,7 @@
     const walk = (parent) => {
       Array.from(parent.childNodes).forEach((node) => {
         if (node.nodeType === 3) {
-          const parts = node.textContent.split(/(\s+)/);
+          const parts = tokenizeText(node.textContent);
           const frag = document.createDocumentFragment();
           parts.forEach((p) => {
             if (!p) return;
@@ -216,7 +236,6 @@
     };
     new MutationObserver(() => requestAnimationFrame(() => setTimeout(update, 30))).observe(paths, { subtree: true, attributes: true, attributeFilter: ["class"] });
     window.addEventListener("resize", update);
-    // the active rung animates open, so measure again once it has settled
     paths.addEventListener("transitionend", update);
     update();
     setTimeout(update, 600);
@@ -255,7 +274,6 @@
         if (!es[0].isIntersecting) return;
         ob.disconnect();
         host.classList.add("m-play");
-        // hand control back to the map's own filters once the reel has played
         setTimeout(() => {
           host.classList.remove("m-armed", "m-play");
           $$(".m-draw", svg).forEach((el) => { el.removeAttribute("pathLength"); el.classList.remove("m-draw"); });
@@ -284,15 +302,33 @@
     mark();
   }
 
+  let hudSegs = [];
+  let hudSections = [];
+
+  function renderHudLabels() {
+    const I18N = window.GR_I18N;
+    const shotWord = I18N ? I18N.t("hud_shot") : "Shot";
+    const chMap = I18N ? I18N.t("hud_chapters") : {};
+    hudSections.forEach((s, idx) => {
+      const a = hudSegs[idx];
+      if (!a) return;
+      const chName = (chMap && chMap[s.id]) || s.dataset.chapter;
+      const sp = a.querySelector("span");
+      const b = a.querySelector("b");
+      if (sp) sp.textContent = `${shotWord} ${s.dataset.shot}`;
+      if (b) b.textContent = chName;
+    });
+  }
+
   /* ---------- scrubber HUD + header progress + slate timecodes ---------- */
   function initHud(hero) {
     const hud = $("#hud");
     const track = $("#hud-track");
     const tcEl = $("#hud-tc");
     const header = $(".site-header");
-    const sections = $$("section[data-shot]");
+    hudSections = $$("section[data-shot]");
     const navLinks = $$(".site-nav a[href^='#']");
-    const segs = sections.map((s) => {
+    hudSegs = hudSections.map((s) => {
       const a = document.createElement("a");
       a.className = "hud-seg";
       a.href = `#${s.id}`;
@@ -300,7 +336,9 @@
       track && track.appendChild(a);
       return a;
     });
-    const slateTc = () => sections.forEach((s) => {
+    renderHudLabels();
+
+    const slateTc = () => hudSections.forEach((s) => {
       const el = s.querySelector(".slate-tc");
       if (el) el.textContent = `TC ${tc(scrollFrames(s.offsetTop))}`;
     });
@@ -321,13 +359,13 @@
       hud && hud.classList.toggle("show", y + 80 > heroBottom);
       const mid = y + vh * 0.42;
       let current = null;
-      sections.forEach((s, i) => {
+      hudSections.forEach((s, i) => {
         const top = s.offsetTop;
         const h = s.offsetHeight;
         const p = clamp((y + vh - top) / (h + vh * 0.5), 0, 1);
-        segs[i].style.setProperty("--p", p.toFixed(3));
+        hudSegs[i].style.setProperty("--p", p.toFixed(3));
         const on = mid >= top && mid < top + h;
-        segs[i].classList.toggle("on", on);
+        hudSegs[i].classList.toggle("on", on);
         if (on) current = s.id;
       });
       navLinks.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === `#${current}`));
@@ -337,6 +375,38 @@
     window.addEventListener("resize", onScroll);
     update();
   }
+
+  /* ---------- Live Bilingual Headline Re-split ---------- */
+  function refreshClaims(animate = false) {
+    const I18N = window.GR_I18N;
+    if (!I18N) return;
+    $$("[data-i18n-claim]").forEach((el) => {
+      const wasIn = el.classList.contains("in");
+      el.innerHTML = I18N.t(el.dataset.i18nClaim);
+      splitWords(el);
+      const cnt = el.querySelector(".count-to");
+      if (cnt && wasIn) {
+        cnt.textContent = cnt.dataset.to || cnt.textContent;
+      } else if (cnt) {
+        cnt.addEventListener("reveal", () => countUp(cnt));
+        el.addEventListener("reveal", () => countUp(cnt), { once: true });
+      }
+      if (wasIn) {
+        if (animate && !REDUCED) {
+          el.classList.remove("in");
+          void el.offsetWidth;
+          requestAnimationFrame(() => el.classList.add("in"));
+        } else {
+          el.classList.add("in");
+        }
+      }
+    });
+  }
+
+  window.GR_MOTION = {
+    refreshClaims,
+    refreshHud: renderHudLabels
+  };
 
   /* ---------- boot ---------- */
   function boot() {

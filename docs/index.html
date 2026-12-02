@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="motion.css" />
 </head>
@@ -30,14 +30,18 @@
     <div class="header-inner">
       <a class="brand" href="#top">
         <img src="assets/logo.png" alt="VideoRender" />
-        <span>GENERATIVE <b>RENDERERS</b></span>
+        <span data-i18n-html="brand">GENERATIVE <b>RENDERERS</b></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#who-decides">Who Decides?</a>
-        <a href="#perspective">Specification Ladder</a>
-        <a href="#metro-roadmap">Evolution Roadmap</a>
-        <a href="#matrix">System Matrix</a>
-        <a href="#library">Library (347)</a>
+        <a href="#who-decides" data-i18n="nav_wd">Who Decides?</a>
+        <a href="#perspective" data-i18n="nav_ladder">Specification Ladder</a>
+        <a href="#metro-roadmap" data-i18n="nav_metro">Evolution Roadmap</a>
+        <a href="#matrix" data-i18n="nav_matrix">System Matrix</a>
+        <a href="#library" data-i18n="nav_lib">Library (347)</a>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Switch language / 切换语言">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
         <a class="nav-github" href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -64,11 +68,11 @@
         <div class="wrap cinema-header-inner">
           <div class="cinema-eyebrow">
             <span class="hud-dot-live"></span>
-            <span>SURVEY · NOVEMBER 2026</span>
+            <span data-i18n="hero_eyebrow">SURVEY · ARXIV:2612.02428</span>
           </div>
-          <h1 id="hero-title">Video Models as Generative Renderers</h1>
-          <p class="cinema-sub">Foundations, Interfaces, Systems, and Beyond</p>
-          <p class="cinema-oneliner">
+          <h1 id="hero-title" data-i18n-claim="hero_title">Video Models as Generative Renderers</h1>
+          <p class="cinema-sub" data-i18n="hero_sub">Foundations, Interfaces, Systems, and Beyond</p>
+          <p class="cinema-oneliner" data-i18n-html="hero_oneliner">
             Upstream <b>engines, directors, and simulators</b> decide what happens next — the <b>video model</b> renders what it looks like.
           </p>
         </div>
@@ -81,17 +85,17 @@
             <div class="dock-chapters" id="hero-chapters" role="tablist" aria-label="Film chapters">
               <button type="button" class="dock-ch active" data-seek="0.0" data-start="0.0" data-end="4.2" role="tab">
                 <span class="dsc-num">01</span>
-                <b>Ramp Physics</b>
+                <b data-i18n="ch1">Ramp Physics</b>
                 <span class="dsc-bar"><i></i></span>
               </button>
               <button type="button" class="dock-ch" data-seek="4.25" data-start="4.2" data-end="8.2" role="tab">
                 <span class="dsc-num">02</span>
-                <b>Courtyard Duel</b>
+                <b data-i18n="ch2">Courtyard Duel</b>
                 <span class="dsc-bar"><i></i></span>
               </button>
               <button type="button" class="dock-ch" data-seek="8.25" data-start="8.2" data-end="12.05" role="tab">
                 <span class="dsc-num">03</span>
-                <b>Embodied Grasp</b>
+                <b data-i18n="ch3">Embodied Grasp</b>
                 <span class="dsc-bar"><i></i></span>
               </button>
             </div>
@@ -104,9 +108,9 @@
               </button>
               <button type="button" class="dock-tool dock-sound-btn" id="hero-sound-btn" title="Toggle Sound" aria-label="Toggle Sound">
                 <svg class="dt-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6v4h2.8L9 13V3L5.3 6H2.5Z"/><path d="M11.5 5.5l3 5M14.5 5.5l-3 5"/></svg>
-                <span>Sound</span>
+                <span data-i18n="sound_off">Sound</span>
               </button>
-              <a class="dock-cta" href="#who-decides">Explore ↓</a>
+              <a class="dock-cta" href="#who-decides" data-i18n="hero_cta">Explore ↓</a>
             </div>
           </div>
         </div>
@@ -120,45 +124,45 @@
 
     <!-- RUNNING CREDITS: every tier-3 renderer in the master table -->
     <div class="reel" aria-label="Tier-3 renderers in the master table">
-      <div class="reel-label"><span>Now rendering</span><b id="reel-count">54</b><span>tier-3 systems</span></div>
+      <div class="reel-label"><span data-i18n="reel_pre">Now rendering</span><b id="reel-count">54</b><span data-i18n="reel_post">tier-3 systems</span></div>
       <div class="reel-window"><div class="reel-track" id="reel-track"></div></div>
     </div>
 
-    <!-- AUTHORS, QUICK RESOURCES & 15 OFFICIAL UNIVERSITY CALLIGRAPHY LOCKUPS -->
+    <!-- AUTHORS, QUICK RESOURCES & 18 OFFICIAL UNIVERSITY CALLIGRAPHY LOCKUPS -->
     <section class="cover-people" aria-label="Authors and institutions">
       <div class="wrap">
         <nav class="hero-actions cover-actions" aria-label="Survey resources">
           <a class="resource-link is-primary" href="https://arxiv.org/abs/2612.02428" target="_blank" rel="noopener">
             <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <span>arXiv:2612.02428</span>
+            <span data-i18n="act_arxiv">arXiv:2612.02428</span>
           </a>
           <a class="resource-link" href="#who-decides">
             <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>Who Decides? (Ch. 3)</span>
+            <span data-i18n="act_wd">Who Decides? (Ch. 3)</span>
           </a>
           <a class="resource-link" href="#metro-roadmap">
             <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.5 8l4.2 7.8M17.5 8l-4.2 7.8"/></svg>
-            <span>Evolution Roadmap</span>
+            <span data-i18n="act_metro">Evolution Roadmap</span>
           </a>
           <a class="resource-link" href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank" rel="noopener">
             <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.3-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.4 6.2-6.5a5.1 5.1 0 0 0-1.4-3.5 4.8 4.8 0 0 0-.1-3.5s-1.2-.4-3.8 1.3a13 13 0 0 0-6.8 0C5.6 1.1 4.4 1.5 4.4 1.5a4.8 4.8 0 0 0-.1 3.5 5.1 5.1 0 0 0-1.4 3.5c0 5.1 3.2 6.2 6.2 6.5a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
-            <span>GitHub</span>
+            <span data-i18n="act_gh">GitHub</span>
           </a>
           <a class="resource-link" href="#matrix">
             <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
-            <span>System Matrix (72)</span>
+            <span data-i18n="act_matrix">System Matrix (72)</span>
           </a>
           <a class="resource-link" href="#library">
             <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span>Library (347)</span>
+            <span data-i18n="act_lib">Library (347)</span>
           </a>
           <a class="resource-link" href="#cite">
             <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11H5a6 6 0 0 1 5-6M5 11h5v7H4v-5a2 2 0 0 1 1-2Zm15 0h-5a6 6 0 0 1 5-6m-5 6h5v7h-6v-5a2 2 0 0 1 1-2Z"/></svg>
-            <span>Cite</span>
+            <span data-i18n="act_cite">Cite</span>
           </a>
           <a class="resource-link" href="mailto:xyli@se.cuhk.edu.hk">
             <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
-            <span>Contact</span>
+            <span data-i18n="act_contact">Contact</span>
           </a>
         </nav>
 
@@ -207,7 +211,7 @@
           <li><a href="https://research.cuhk.edu.hk/en/persons/wai-lam/" target="_blank" rel="noopener">Wai Lam</a><sup>1</sup><span class="r-sen">◆</span></li>
         </ul>
 
-        <div class="aff-index">
+        <div class="aff-index" data-i18n-html="aff_html">
           <span><sup>1</sup>CUHK</span><span><sup>2</sup>HKUST(GZ)</span><span><sup>3</sup>SJTU</span>
           <span><sup>4</sup>CASIA</span><span><sup>5</sup>FDU</span><span><sup>6</sup>NUS</span>
           <span><sup>7</sup>USTC</span><span><sup>8</sup>CityUHK</span><span><sup>9</sup>PolyU</span>
@@ -216,10 +220,10 @@
         </div>
 
         <div class="role-legend">
-          <span><span class="r-star">★</span> <b>Core Contributors</b></span>
-          <span><span class="r-lead">✦</span> <b>Project Lead</b></span>
-          <span><span class="r-sen">◆</span> <b>Senior Authors</b></span>
-          <span><b>Contact:</b> <a href="mailto:xyli@se.cuhk.edu.hk" style="color:var(--teal);text-decoration:underline;">xyli@se.cuhk.edu.hk</a></span>
+          <span><span class="r-star">★</span> <b data-i18n="role_core">Core Contributors</b></span>
+          <span><span class="r-lead">✦</span> <b data-i18n="role_lead">Project Lead</b></span>
+          <span><span class="r-sen">◆</span> <b data-i18n="role_senior">Senior Authors</b></span>
+          <span><b data-i18n="role_contact">Contact:</b> <a href="mailto:xyli@se.cuhk.edu.hk" style="color:var(--teal);text-decoration:underline;">xyli@se.cuhk.edu.hk</a></span>
         </div>
 
         <div class="lockup-wall" aria-label="Participating institutions">
@@ -244,10 +248,10 @@
         </div>
 
         <div class="stats-row">
-          <div><strong id="stat-cited">347</strong><span>Cited Works</span></div>
-          <div><strong id="stat-systems">72</strong><span>Compared Systems</span></div>
-          <div><strong id="stat-t3">54</strong><span>Tier-3 Renderers</span></div>
-          <div><strong id="stat-bench">30</strong><span>Benchmarks</span></div>
+          <div><strong id="stat-cited">347</strong><span data-i18n="stat_cited_lbl">Cited Works</span></div>
+          <div><strong id="stat-systems">72</strong><span data-i18n="stat_sys_lbl">Compared Systems</span></div>
+          <div><strong id="stat-t3">54</strong><span data-i18n="stat_t3_lbl">Tier-3 Renderers</span></div>
+          <div><strong id="stat-bench">30</strong><span data-i18n="stat_bench_lbl">Benchmarks</span></div>
         </div>
       </div>
     </section>
@@ -257,11 +261,11 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 01</b><span>Ch. 3 · Driving domains</span><span class="slate-tc"></span></div>
-            <h2 class="claim">One shot, <em>three decision loops.</em></h2>
-            <p class="claim-q">Who decides what happens next when video models become renderers?</p>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b data-i18n="s01_shot">Shot 01</b><span data-i18n="s01_sub">Ch. 3 · Driving domains</span><span class="slate-tc"></span></div>
+            <h2 class="claim" data-i18n-claim="s01_claim">One shot, <em>three decision loops.</em></h2>
+            <p class="claim-q" data-i18n="s01_q">Who decides what happens next when video models become renderers?</p>
           </div>
-          <p>One ramp shot—a red ball rolling down to knock aside a blue ball blocking the exit—splits into <b>three closed decision loops</b> depending on who owns the final say. Click a domain below to watch the paired <b>3D Proxy → Rendered Video</b> and trace how authority flows around the renderer.</p>
+          <p data-i18n-html="s01_desc">One ramp shot—a red ball rolling down to knock aside a blue ball blocking the exit—splits into <b>three closed decision loops</b> depending on who owns the final say. Click a domain below to watch the paired <b>3D Proxy → Rendered Video</b> and trace how authority flows around the renderer.</p>
         </div>
 
         <div class="wd-grid">
@@ -269,49 +273,49 @@
           <div class="wd-cards" id="wd-cards">
             <button type="button" class="wd-card active" data-wd="director" style="--wdc:#ad803b;">
               <div class="wd-card-top">
-                <span class="wd-badge">01 · Creative Production</span>
-                <span class="wd-tiers"><b>T1</b> · <b>T2</b> · <b>T3a</b></span>
+                <span class="wd-badge" data-i18n="wd1_badge">01 · Creative Production</span>
+                <span class="wd-tiers" data-i18n-html="wd1_tiers"><b>T1</b> · <b>T2</b> · <b>T3a</b></span>
               </div>
-              <h3>The Director Decides</h3>
-              <p class="wd-req"><i>“Shift the impact 0.5 s later—change one thing while keeping ramp, camera, and lighting locked.”</i></p>
+              <h3 data-i18n="wd1_title">The Director Decides</h3>
+              <p class="wd-req" data-i18n-html="wd1_req"><i>“Shift the impact 0.5 s later—change one thing while keeping ramp, camera, and lighting locked.”</i></p>
               <div class="wd-meta">
-                <span><b>Bottleneck:</b> Cost of revising a shot</span>
+                <span data-i18n-html="wd1_meta"><b>Bottleneck:</b> Cost of revising a shot</span>
               </div>
               <div class="wd-chips">
-                <span>World Narrative: 18.6→5.1 attempts</span>
-                <span>VOL-Agent: 3.75→4.15 w/ clay</span>
+                <span data-i18n="wd1_c1">World Narrative: 18.6→5.1 attempts</span>
+                <span data-i18n="wd1_c2">VOL-Agent: 3.75→4.15 w/ clay</span>
               </div>
             </button>
 
             <button type="button" class="wd-card" data-wd="engine" style="--wdc:#785c84;">
               <div class="wd-card-top">
-                <span class="wd-badge">02 · Interactive Worlds</span>
-                <span class="wd-tiers"><b>T3b</b> Streamed</span>
+                <span class="wd-badge" data-i18n="wd2_badge">02 · Interactive Worlds</span>
+                <span class="wd-tiers" data-i18n-html="wd2_tiers"><b>T3b</b> Streamed</span>
               </div>
-              <h3>The Engine Decides</h3>
-              <p class="wd-req"><i>“Player removes the blue ball before collision—authoritative world state must override visual memory.”</i></p>
+              <h3 data-i18n="wd2_title">The Engine Decides</h3>
+              <p class="wd-req" data-i18n-html="wd2_req"><i>“Player removes the blue ball before collision—authoritative world state must override visual memory.”</i></p>
               <div class="wd-meta">
-                <span><b>Bottleneck:</b> Memory of entities &amp; rules</span>
+                <span data-i18n-html="wd2_meta"><b>Bottleneck:</b> Memory of entities &amp; rules</span>
               </div>
               <div class="wd-chips">
-                <span>CombatStateBench: 98% vs 8%</span>
-                <span>BoxWorld: 97.3% vs 16.2%</span>
+                <span data-i18n="wd2_c1">CombatStateBench: 98% vs 8%</span>
+                <span data-i18n="wd2_c2">BoxWorld: 97.3% vs 16.2%</span>
               </div>
             </button>
 
             <button type="button" class="wd-card" data-wd="robot" style="--wdc:#1e5246;">
               <div class="wd-card-top">
-                <span class="wd-badge">03 · Physical &amp; Embodied</span>
-                <span class="wd-tiers"><b>T3a</b> Data + Real Loop</span>
+                <span class="wd-badge" data-i18n="wd3_badge">03 · Physical &amp; Embodied</span>
+                <span class="wd-tiers" data-i18n-html="wd3_tiers"><b>T3a</b> Data + Real Loop</span>
               </div>
-              <h3>The Simulator &amp; Scene Decide</h3>
-              <p class="wd-req"><i>“Robot arm reaches down to pick up the blue ball—simulator renders data, real tabletop confirms the grasp.”</i></p>
+              <h3 data-i18n="wd3_title">The Simulator &amp; Scene Decide</h3>
+              <p class="wd-req" data-i18n-html="wd3_req"><i>“Robot arm reaches down to pick up the blue ball—simulator renders data, real tabletop confirms the grasp.”</i></p>
               <div class="wd-meta">
-                <span><b>Bottleneck:</b> Physical consistency &amp; grounding</span>
+                <span data-i18n-html="wd3_meta"><b>Bottleneck:</b> Physical consistency &amp; grounding</span>
               </div>
               <div class="wd-chips">
-                <span>RoboRender: 71% vs 10% real</span>
-                <span>Cosmos-T2.5: 24/30 vs 1/30</span>
+                <span data-i18n="wd3_c1">RoboRender: 71% vs 10% real</span>
+                <span data-i18n="wd3_c2">Cosmos-T2.5: 24/30 vs 1/30</span>
               </div>
             </button>
           </div>
@@ -324,9 +328,9 @@
                 <strong id="wd-stage-title">Targeted Revision: Delayed Impact (+0.6 s) on Locked Camera</strong>
               </div>
               <div class="wd-mode-toggle" id="wd-mode-toggle">
-                <button type="button" class="wd-mbtn active" data-vmode="wipe">Wipe</button>
-                <button type="button" class="wd-mbtn" data-vmode="pair">Side-by-Side</button>
-                <button type="button" class="wd-mbtn" data-vmode="compare">Compare vs Base</button>
+                <button type="button" class="wd-mbtn active" data-vmode="wipe" data-i18n="vmode_wipe">Wipe</button>
+                <button type="button" class="wd-mbtn" data-vmode="pair" data-i18n="vmode_pair">Side-by-Side</button>
+                <button type="button" class="wd-mbtn" data-vmode="compare" data-i18n="vmode_compare">Compare vs Base</button>
               </div>
             </div>
 
@@ -335,7 +339,7 @@
                 <span class="wd-vpill is-left" id="wd-left-pill">3D Proxy · S(t)</span>
                 <video id="wd-vid-left" src="assets/ramp/proxy_director.mp4" autoplay loop muted playsinline></video>
               </div>
-              <div class="wd-wipe-handle" aria-hidden="true"><span>Proxy</span><i></i><span>Render</span></div>
+              <div class="wd-wipe-handle" aria-hidden="true"><span data-i18n="wipe_left">Proxy</span><i></i><span data-i18n="wipe_right">Render</span></div>
               <div class="wd-v-arrow" aria-hidden="true">
                 <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h22M19 8l8 8-8 8"/></svg>
               </div>
@@ -348,7 +352,7 @@
             <!-- ANIMATED CLOSED DECISION LOOP (FAITHFUL TO FIG. 7 ch03_loops.tex) -->
             <div class="wd-loop-box">
               <div class="wd-loop-bar">
-                <span><b>Animated Decision Loop</b> (Fig. 7) — Double border = <b>Final Say</b></span>
+                <span data-i18n-html="loop_bar_lbl"><b>Animated Decision Loop</b> (Fig. 7) — Double border = <b>Final Say</b></span>
                 <span class="wd-loop-status" id="wd-loop-status">Loop closes via director review</span>
               </div>
               <div id="wd-loop-svg-host"></div>
@@ -363,10 +367,10 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 02</b><span>Ch. 2 · The specification ladder</span><span class="slate-tc"></span></div>
-            <h2 class="claim">Climb the ladder, <em>move the scene upstream.</em></h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b data-i18n="s02_shot">Shot 02</b><span data-i18n="s02_sub">Ch. 2 · The specification ladder</span><span class="slate-tc"></span></div>
+            <h2 class="claim" data-i18n-claim="s02_claim">Climb the ladder, <em>move the scene upstream.</em></h2>
           </div>
-          <p>Select any rung along the ladder to watch the same <b>Courtyard Duel (0:04)</b> tighten from text-only invention to causal engine state—alongside its 2×4 factor contract and the exact failure mode traded into.</p>
+          <p data-i18n-html="s02_desc">Select any rung along the ladder to watch the same <b>Courtyard Duel (0:04)</b> tighten from text-only invention to causal engine state—alongside its 2×4 factor contract and the exact failure mode traded into.</p>
         </div>
 
         <div class="ladder-stage-grid">
@@ -381,53 +385,53 @@
             </div>
 
             <div class="paths" id="ladder-paths">
-              <div class="ladder-zone-lbl">Tiers 0–2 · described or referenced</div>
+              <div class="ladder-zone-lbl" data-i18n="lzone_02">Tiers 0–2 · described or referenced</div>
 
               <button type="button" class="path t0" data-tier="T0">
                 <span class="rung-code">T0</span>
                 <span class="rung-body">
-                  <strong>Text Specification</strong>
-                  <small>Prompts &amp; rewriters describe the scene; faces, layout, and timing stay open.</small>
+                  <strong data-i18n="t0_title">Text Specification</strong>
+                  <small data-i18n="t0_desc">Prompts &amp; rewriters describe the scene; faces, layout, and timing stay open.</small>
                 </span>
-                <span class="rung-meta"><b>Described</b><i>Prompt</i></span>
+                <span class="rung-meta" data-i18n-html="t0_meta"><b>Described</b><i>Prompt</i></span>
               </button>
 
               <button type="button" class="path t1" data-tier="T1">
                 <span class="rung-code">T1</span>
                 <span class="rung-body">
-                  <strong>Appearance Anchoring</strong>
-                  <small>Subject portraits lock cast identity while the video prior invents motion &amp; layout.</small>
+                  <strong data-i18n="t1_title">Appearance Anchoring</strong>
+                  <small data-i18n="t1_desc">Subject portraits lock cast identity while the video prior invents motion &amp; layout.</small>
                 </span>
-                <span class="rung-meta"><b>Exemplified</b><i>R2V</i></span>
+                <span class="rung-meta" data-i18n-html="t1_meta"><b>Exemplified</b><i>R2V</i></span>
               </button>
 
               <button type="button" class="path t2" data-tier="T2">
                 <span class="rung-code">T2</span>
                 <span class="rung-body">
-                  <strong>Compositional Spec</strong>
-                  <small>Portraits, driving clips, audio, or extracted pose/depth routed across factors.</small>
+                  <strong data-i18n="t2_title">Compositional Spec</strong>
+                  <small data-i18n="t2_desc">Portraits, driving clips, audio, or extracted pose/depth routed across factors.</small>
                 </span>
-                <span class="rung-meta"><b>Composed</b><i>18 T1–2</i></span>
+                <span class="rung-meta" data-i18n-html="t2_meta"><b>Composed</b><i>18 T1–2</i></span>
               </button>
 
-              <div class="ladder-zone-lbl is-core">Tier 3 · constructed structure</div>
+              <div class="ladder-zone-lbl is-core" data-i18n="lzone_3">Tier 3 · constructed structure</div>
 
               <button type="button" class="path t3a active" data-tier="T3a">
                 <span class="rung-code">T3a</span>
                 <span class="rung-body">
-                  <strong>Pre-Fixed External Structure</strong>
-                  <small>Editable clay, G-buffers, scene code, or simulator passes finalized before sampling.</small>
+                  <strong data-i18n="t3a_title">Pre-Fixed External Structure</strong>
+                  <small data-i18n="t3a_desc">Editable clay, G-buffers, scene code, or simulator passes finalized before sampling.</small>
                 </span>
-                <span class="rung-meta"><b>Pre-Fixed</b><i>27 T3a</i></span>
+                <span class="rung-meta" data-i18n-html="t3a_meta"><b>Pre-Fixed</b><i>27 T3a</i></span>
               </button>
 
               <button type="button" class="path t3b" data-tier="T3b">
                 <span class="rung-code">T3b</span>
                 <span class="rung-body">
-                  <strong>Causal Evolving-State Stream</strong>
-                  <small>Live chunks stream from an interactive engine while visual memory yields to state.</small>
+                  <strong data-i18n="t3b_title">Causal Evolving-State Stream</strong>
+                  <small data-i18n="t3b_desc">Live chunks stream from an interactive engine while visual memory yields to state.</small>
                 </span>
-                <span class="rung-meta"><b>Streamed</b><i>27 T3b</i></span>
+                <span class="rung-meta" data-i18n-html="t3b_meta"><b>Streamed</b><i>27 T3b</i></span>
               </button>
             </div>
           </div>
@@ -456,12 +460,12 @@
 
             <div class="ladder-matrix-wrap">
               <div class="ladder-matrix-head">
-                <span class="lm-title">2×4 Factor Precision Contract</span>
+                <span class="lm-title" data-i18n="lm_title">2×4 Factor Precision Contract</span>
                 <span class="lm-legend">
-                  <i class="lg-open">Open</i>
-                  <i class="lg-desc">Described</i>
-                  <i class="lg-exem">Exemplified</i>
-                  <i class="lg-algn">Aligned</i>
+                  <i class="lg-open" data-i18n="lg_open">Open</i>
+                  <i class="lg-desc" data-i18n="lg_desc">Described</i>
+                  <i class="lg-exem" data-i18n="lg_exem">Exemplified</i>
+                  <i class="lg-algn" data-i18n="lg_algn">Aligned</i>
                 </span>
               </div>
               <div class="factor-row" id="row-appearance"></div>
@@ -470,15 +474,15 @@
 
             <div class="duel-panel-grid">
               <div class="dp-card">
-                <span class="dp-lbl">Settled Upstream</span>
+                <span class="dp-lbl" data-i18n="dp_up_lbl">Settled Upstream</span>
                 <p id="duel-up"></p>
               </div>
               <div class="dp-card">
-                <span class="dp-lbl">Renderer Synthesizes</span>
+                <span class="dp-lbl" data-i18n="dp_syn_lbl">Renderer Synthesizes</span>
                 <p id="duel-syn"></p>
               </div>
               <div class="dp-card is-warn">
-                <span class="dp-lbl">Failure Traded Into</span>
+                <span class="dp-lbl" data-i18n="dp_fail_lbl">Failure Traded Into</span>
                 <p id="duel-fail"></p>
               </div>
             </div>
@@ -494,24 +498,24 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 03</b><span>Figure 2 · Evolution roadmap</span><span class="slate-tc"></span></div>
-            <h2 class="claim">Four lineages, <em>one terminal.</em></h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b data-i18n="s03_shot">Shot 03</b><span data-i18n="s03_sub">Figure 2 · Evolution roadmap</span><span class="slate-tc"></span></div>
+            <h2 class="claim" data-i18n-claim="s03_claim">Four lineages, <em>one terminal.</em></h2>
           </div>
-          <p>Interactive web edition of the survey's 4-line metro evolution map (2016–Nov 2026): 57 chronological stations with institution emblems converging into 38 late-2026 terminal systems, plus the monthly injection-pathway surge chart.</p>
+          <p data-i18n="s03_desc">Interactive web edition of the survey's 4-line metro evolution map (2016–Nov 2026): 57 chronological stations with institution emblems converging into 38 late-2026 terminal systems, plus the monthly injection-pathway surge chart.</p>
         </div>
 
         <div class="metro-shell">
           <div class="metro-toolbar">
             <div class="line-pills" id="metro-line-pills">
-              <button type="button" class="line-pill active" data-mline="all" style="--lc:#1e5246;"><i></i>All 4 Lineages</button>
-              <button type="button" class="line-pill" data-mline="llm" style="--lc:#315B51;"><i></i>LLM Scene Authoring</button>
-              <button type="button" class="line-pill" data-mline="r2v" style="--lc:#AD803B;"><i></i>Subject &amp; Multi-Ref R2V</button>
-              <button type="button" class="line-pill" data-mline="geo" style="--lc:#806986;"><i></i>Graphics &amp; Streamed Branch</button>
-              <button type="button" class="line-pill" data-mline="wm" style="--lc:#526F91;"><i></i>Action WMs &amp; Distillation</button>
+              <button type="button" class="line-pill active" data-mline="all" style="--lc:#1e5246;" data-i18n-html="mp_all"><i></i>All 4 Lineages</button>
+              <button type="button" class="line-pill" data-mline="llm" style="--lc:#315B51;" data-i18n-html="mp_llm"><i></i>LLM Scene Authoring</button>
+              <button type="button" class="line-pill" data-mline="r2v" style="--lc:#AD803B;" data-i18n-html="mp_r2v"><i></i>Subject &amp; Multi-Ref R2V</button>
+              <button type="button" class="line-pill" data-mline="geo" style="--lc:#806986;" data-i18n-html="mp_geo"><i></i>Graphics &amp; Streamed Branch</button>
+              <button type="button" class="line-pill" data-mline="wm" style="--lc:#526F91;" data-i18n-html="mp_wm"><i></i>Action WMs &amp; Distillation</button>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <button type="button" class="stage-btn" id="metro-zoom-btn">🔍 Zoom 145%</button>
-              <span style="font-size:11.5px;color:var(--muted);">Click any station/chip to open paper · click Panel (b) legend to highlight pathway</span>
+              <span style="font-size:11.5px;color:var(--muted);" data-i18n="metro_hint">Click any station/chip to open paper · click Panel (b) legend to highlight pathway</span>
             </div>
           </div>
 
@@ -527,28 +531,34 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 04</b><span>Appendix B · Master table</span><span class="slate-tc"></span></div>
-            <h2 class="claim"><span class="count-to" data-to="72">72</span> systems, <em>one schema.</em></h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b data-i18n="s04_shot">Shot 04</b><span data-i18n="s04_sub">Appendix B · Master table</span><span class="slate-tc"></span></div>
+            <h2 class="claim" data-i18n-claim="s04_claim"><span class="count-to" data-to="72">72</span> systems, <em>one schema.</em></h2>
           </div>
-          <p>Synchronized directly from the Appendix Master Table (27 T3b + 27 T3a + 18 T1–2), cleanly formatted with speed badges and zero LaTeX leaks.</p>
+          <p data-i18n="s04_desc">Synchronized directly from the Appendix Master Table (27 T3b + 27 T3a + 18 T1–2), cleanly formatted with speed badges and zero LaTeX leaks.</p>
         </div>
 
         <div class="toolbar">
           <div class="pills" id="matrix-pills">
-            <button type="button" class="pill active" data-mt="all">All (72)</button>
-            <button type="button" class="pill" data-mt="T3b">T3b Streamed (27)</button>
-            <button type="button" class="pill" data-mt="T3a">T3a Pre-fixed (27)</button>
-            <button type="button" class="pill" data-mt="T1-2">T1–T2 Ref (18)</button>
-            <button type="button" class="pill" data-mt="rt">⚡ Real-Time Only</button>
+            <button type="button" class="pill active" data-mt="all" data-i18n="mpill_all">All (72)</button>
+            <button type="button" class="pill" data-mt="T3b" data-i18n="mpill_t3b">T3b Streamed (27)</button>
+            <button type="button" class="pill" data-mt="T3a" data-i18n="mpill_t3a">T3a Pre-fixed (27)</button>
+            <button type="button" class="pill" data-mt="T1-2" data-i18n="mpill_t12">T1–T2 Ref (18)</button>
+            <button type="button" class="pill" data-mt="rt" data-i18n="mpill_rt">⚡ Real-Time Only</button>
           </div>
-          <input id="matrix-search" class="search-in" type="search" placeholder="Filter system, engine, injection, dataset..." />
+          <input id="matrix-search" class="search-in" type="search" data-i18n-placeholder="matrix_ph" placeholder="Filter system, engine, injection, dataset..." />
         </div>
 
         <div class="table-scroll" tabindex="0">
           <table class="matrix-table">
             <thead>
               <tr>
-                <th>System</th><th>Settled Upstream</th><th>Renderer Inputs</th><th>State Owner</th><th>Injection</th><th>Training Data</th><th>RT / Speed</th>
+                <th data-i18n="th_sys">System</th>
+                <th data-i18n="th_up">Settled Upstream</th>
+                <th data-i18n="th_in">Renderer Inputs</th>
+                <th data-i18n="th_own">State Owner</th>
+                <th data-i18n="th_inj">Injection</th>
+                <th data-i18n="th_data">Training Data</th>
+                <th data-i18n="th_rt">RT / Speed</th>
               </tr>
             </thead>
             <tbody id="matrix-tbody"></tbody>
@@ -562,37 +572,37 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 05</b><span>Verified bibliography</span><span class="slate-tc"></span></div>
-            <h2 class="claim"><span class="count-to" data-to="347">347</span> works, <em>one search box.</em></h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b data-i18n="s05_shot">Shot 05</b><span data-i18n="s05_sub">Verified bibliography</span><span class="slate-tc"></span></div>
+            <h2 class="claim" data-i18n-claim="s05_claim"><span class="count-to" data-to="347">347</span> works, <em>one search box.</em></h2>
           </div>
-          <p>Every cited work in the survey, filterable by research track, year, and real-time capability, with one-click BibTeX copy.</p>
+          <p data-i18n="s05_desc">Every cited work in the survey, filterable by research track, year, and real-time capability, with one-click BibTeX copy.</p>
         </div>
 
         <div class="lib-grid">
           <aside class="lib-side">
-            <span class="flbl">Research Track</span>
+            <span class="flbl" data-i18n="lib_track_lbl">Research Track</span>
             <div id="track-filters"></div>
 
-            <label class="flbl" for="year-filter">Publication Year</label>
+            <label class="flbl" for="year-filter" data-i18n="lib_year_lbl">Publication Year</label>
             <select id="year-filter"><option value="all">All years</option></select>
 
-            <label class="chk"><input type="checkbox" id="rt-only" /><span>Real-time systems only</span></label>
-            <button type="button" class="reset-lnk" id="reset-filters">Reset all filters</button>
-            <a class="bib-dl" href="references.bib" download>↓ Download references.bib (347)</a>
+            <label class="chk"><input type="checkbox" id="rt-only" /><span data-i18n="lib_rt_lbl">Real-time systems only</span></label>
+            <button type="button" class="reset-lnk" id="reset-filters" data-i18n="lib_reset">Reset all filters</button>
+            <a class="bib-dl" href="references.bib" download data-i18n="lib_dl">↓ Download references.bib (347)</a>
           </aside>
 
           <div>
             <div class="lib-search-row">
-              <input id="lib-search" class="search-in" type="search" placeholder="Search title, author, arXiv ID, backbone, benchmark..." />
+              <input id="lib-search" class="search-in" type="search" data-i18n-placeholder="lib_ph" placeholder="Search title, author, arXiv ID, backbone, benchmark..." />
               <select id="lib-sort" class="search-in" style="min-width:140px;flex:none;">
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="title">Title A–Z</option>
+                <option value="newest" data-i18n="sort_newest">Newest first</option>
+                <option value="oldest" data-i18n="sort_oldest">Oldest first</option>
+                <option value="title" data-i18n="sort_title">Title A–Z</option>
               </select>
             </div>
             <div class="lib-meta">
               <span id="results-count">Loading...</span>
-              <span>Click Copy BibTeX on any entry</span>
+              <span data-i18n="lib_copy_hint">Click Copy BibTeX on any entry</span>
             </div>
             <div id="paper-list"></div>
             <div style="text-align:center;margin-top:20px;">
@@ -608,16 +618,16 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Shot 06</b><span>Citation &amp; community</span><span class="slate-tc"></span></div>
-            <h2 class="claim">Cite, correct, <em>contribute.</em></h2>
+            <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b data-i18n="s06_shot">Shot 06</b><span data-i18n="s06_sub">Citation &amp; community</span><span class="slate-tc"></span></div>
+            <h2 class="claim" data-i18n-claim="s06_claim">Cite, correct, <em>contribute.</em></h2>
           </div>
-          <p>Help keep this living catalog current as new Tier-3 renderers, streaming runtimes, and adherence benchmarks appear.</p>
+          <p data-i18n="s06_desc">Help keep this living catalog current as new Tier-3 renderers, streaming runtimes, and adherence benchmarks appear.</p>
         </div>
         <div class="cite-grid">
           <div class="bib-card">
             <div class="bib-head">
-              <span>BibTeX · Survey Citation</span>
-              <button type="button" class="bib-copy" id="copy-survey-bib">Copy BibTeX</button>
+              <span data-i18n="bib_card_head">BibTeX · Survey Citation</span>
+              <button type="button" class="bib-copy" id="copy-survey-bib" data-i18n="copy_bib">Copy BibTeX</button>
             </div>
             <pre id="survey-bibtex">@article{li2026generativerenderers,
   title   = {Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond},
@@ -639,11 +649,11 @@
 }</pre>
           </div>
           <div class="contrib-box">
-            <h3>Submit a Paper or Correction</h3>
-            <p>Open a Pull Request on <b>GenRender-Hub/Awesome-Generative-Renderers</b> with a verified arXiv link, tier placement, and BibTeX entry.</p>
+            <h3 data-i18n="contrib_title">Submit a Paper or Correction</h3>
+            <p data-i18n-html="contrib_desc">Open a Pull Request on <b>GenRender-Hub/Awesome-Generative-Renderers</b> with a verified arXiv link, tier placement, and BibTeX entry.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="resource-link is-primary" href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new" target="_blank" rel="noopener">Open Issue / PR ↗</a>
-              <a class="resource-link" href="mailto:xyli@se.cuhk.edu.hk">Email Lead</a>
+              <a class="resource-link is-primary" href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new" target="_blank" rel="noopener" data-i18n="contrib_btn1">Open Issue / PR ↗</a>
+              <a class="resource-link" href="mailto:xyli@se.cuhk.edu.hk" data-i18n="contrib_btn2">Email Lead</a>
             </div>
           </div>
         </div>
@@ -653,14 +663,14 @@
 
   <footer>
     <div class="wrap wrap-credits">
-      <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b>Cut</b><span>End of reel</span></div>
-      <p class="wrap-line">That&rsquo;s a <em>wrap.</em></p>
-      <a class="rewind" href="#top"><span aria-hidden="true">⟲</span> Rewind to the first frame</a>
+      <div class="slate"><span class="slate-clap" aria-hidden="true"></span><b data-i18n="foot_cut">Cut</b><span data-i18n="foot_end">End of reel</span></div>
+      <p class="wrap-line" data-i18n-claim="foot_wrap">That&rsquo;s a <em>wrap.</em></p>
+      <a class="rewind" href="#top" data-i18n-html="foot_rewind"><span aria-hidden="true">⟲</span> Rewind to the first frame</a>
     </div>
     <div class="wrap foot-inner">
-      <span>GenRender-Hub · Video Models as Generative Renderers (November 2026)</span>
+      <span data-i18n="foot_copy">GenRender-Hub · Video Models as Generative Renderers (2026)</span>
       <div class="foot-links">
-        <a href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank" rel="noopener" data-i18n="foot_gh">GitHub Repo</a>
         <a href="references.bib" download>references.bib</a>
         <a href="mailto:xyli@se.cuhk.edu.hk">xyli@se.cuhk.edu.hk</a>
       </div>
@@ -673,6 +683,7 @@
     <a class="hud-top" href="#top" aria-label="Back to top">↑</a>
   </nav>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
   <script src="motion.js"></script>
 </body>
