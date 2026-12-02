@@ -796,11 +796,12 @@ footer .foot-links a:hover { color: var(--mint); }
   .lib-search-row { flex-wrap: wrap; }
   .lib-search-row > .search-in { min-width: 0; flex: 1 1 100% !important; }
 }
-@media (max-width: 1180px) {
-  .site-nav { gap: 16px; }
+@media (max-width: 1300px) {
+  .header-inner { padding: 0 24px; }
+  .site-nav { gap: 13px; font-size: 12.5px; }
   .site-nav a:not(.nav-github)::before { display: none; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1160px) {
   .site-nav { gap: 10px; }
   .site-nav a:not(.nav-github) { display: none; }
 }
@@ -854,6 +855,13 @@ html[lang="zh-CN"] body {
 html[lang="zh-CN"] .brand {
   letter-spacing: 0.6px;
   font-size: 14px;
+}
+html[lang="zh-CN"] .cover-actions {
+  gap: 6px;
+}
+html[lang="zh-CN"] .cover-actions .resource-link {
+  padding: 8px 11.5px;
+  font-size: 12.2px;
 }
 html[lang="zh-CN"] .cinema-header h1 {
   font-size: clamp(30px, 4.2vw, 56px);

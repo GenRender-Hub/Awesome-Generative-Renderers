@@ -50,13 +50,13 @@ img { max-width: 100%; height: auto; }
 }
 .header-inner {
   height: 72px;
-  max-width: 1320px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 42px;
+  padding: 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 .brand {
   display: inline-flex;
@@ -66,18 +66,22 @@ img { max-width: 100%; height: auto; }
   letter-spacing: 1.2px;
   color: var(--ink);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .brand b { color: var(--teal); font-weight: 800; }
 .brand img { height: 32px; width: auto; display: block; }
-.site-nav { display: flex; align-items: center; gap: 24px; font-size: 13px; color: var(--ink-soft); }
+.site-nav { display: flex; align-items: center; gap: 18px; font-size: 13px; color: var(--ink-soft); flex-wrap: nowrap; white-space: nowrap; }
+.site-nav a { white-space: nowrap; flex-shrink: 0; }
 .site-nav a:hover { color: var(--teal); }
 .nav-github {
   border: 1px solid var(--line);
   background: var(--white);
-  padding: 6px 13px;
+  padding: 6px 12px;
   border-radius: 6px;
   font-weight: 600;
   color: var(--teal);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .nav-github:hover { border-color: var(--teal); }
 
@@ -364,8 +368,8 @@ img { max-width: 100%; height: auto; }
 .r-star { color: var(--teal); font-size: 10.5px; margin-left: 2px; }
 .r-lead { color: var(--gold); font-size: 10.5px; margin-left: 1px; }
 .r-sen { color: var(--plum); font-size: 10px; margin-left: 2px; }
-.aff-index { font-size: 11.5px; color: var(--ink-soft); margin: 0 auto 7px; max-width: 1000px; line-height: 1.75; }
-.aff-index span { white-space: nowrap; margin: 0 5px; font-weight: 500; }
+.aff-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: 11.5px; color: var(--ink-soft); margin: 0 auto 7px; max-width: 1000px; line-height: 1.75; }
+.aff-index span { white-space: nowrap; font-weight: 500; }
 .aff-index sup { color: var(--muted); margin-right: 1.5px; }
 .role-legend { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin: 4px 0 18px; }
 .role-legend b { color: var(--ink-soft); }
