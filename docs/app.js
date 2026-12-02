@@ -427,8 +427,9 @@
           .map((s) => {
             const z = isZh ? I18N.ZH_SYSTEMS[s.key] : null;
             const nameHtml = s.url ? `<a class="sys-link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : `<span class="sys-link">${esc(s.name)}</span>`;
+            const commChip = s.community ? `<span class="t-badge comm">${isZh ? "社区新增" : "post-v1"}</span>` : "";
             return `<tr>
-              <td>${nameHtml}<span class="t-badge ${esc(s.tier)}">${esc(s.tier)}</span></td>
+              <td>${nameHtml}<span class="t-badge ${esc(s.tier)}">${esc(s.tier)}</span>${commChip}</td>
               <td>${esc(z ? z[0] : s.upstream)}</td><td>${esc(z ? z[1] : s.inputs)}</td><td>${esc(z ? z[2] : s.state_owner)}</td>
               <td>${esc(z ? z[3] : s.injection)}</td><td>${esc(z ? z[4] : s.training_data)}</td><td>${formatRtBadge(s)}</td>
             </tr>`;
@@ -441,11 +442,23 @@
   function renderTrackFilters() {
     if (!CATALOG) return;
     const box = document.getElementById("track-filters");
-    const counts = { all: CATALOG.papers.length };
-    for (const p of CATALOG.papers) counts[p.track] = (counts[p.track] || 0) + 1;
+    const baseCounts = { all: 0 };
+    const commCounts = { all: 0 };
+    for (const p of CATALOG.papers) {
+      if (p.community) {
+        commCounts.all += 1;
+        commCounts[p.track] = (commCounts[p.track] || 0) + 1;
+      } else {
+        baseCounts.all += 1;
+        baseCounts[p.track] = (baseCounts[p.track] || 0) + 1;
+      }
+    }
     const order = I18N.lang === "zh" ? I18N.TRACK_ORDER_ZH : TRACK_ORDER_EN;
     box.innerHTML = order.map(([id, lbl]) => {
-      return `<button type="button" class="track-btn ${activeTrack === id ? "active" : ""}" data-track="${esc(id)}"><b>${esc(lbl)}</b><span>${counts[id] || 0}</span></button>`;
+      const b = baseCounts[id] || 0;
+      const c = commCounts[id] || 0;
+      const cntTxt = c > 0 ? `${b}+${c}` : `${b}`;
+      return `<button type="button" class="track-btn ${activeTrack === id ? "active" : ""}" data-track="${esc(id)}"><b>${esc(lbl)}</b><span>${cntTxt}</span></button>`;
     }).join("");
     box.querySelectorAll(".track-btn").forEach((b) => {
       b.addEventListener("click", () => {
@@ -495,10 +508,12 @@
               ? `<a class="p-lnk" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(I18N.t("paper_link"))}</a>`
               : "";
             const trackLbl = isZh ? (I18N.TRACK_BADGE_ZH[p.track] || p.track) : p.track;
+            const commChip = p.community ? `<span class="t-badge comm">${isZh ? "社区新增" : "post-v1"}</span>` : "";
+            const projHtml = p.project_url ? ` · <a class="p-lnk" href="${esc(p.project_url)}" target="_blank" rel="noopener">Project ↗</a>` : "";
             const sumTxt = isZh ? I18N.paperSummaryZh(p) : p.summary;
             return `<article class="paper-item">
               <div class="paper-top">
-                <span class="t-badge ${esc(p.track)}">${esc(trackLbl)}</span>
+                <span class="t-badge ${esc(p.track)}">${esc(trackLbl)}</span>${commChip}
                 ${p.name ? `<b style="color:var(--ink);">${esc(p.name)}</b>` : ""}
                 ${p.year ? `<span>${esc(p.year)}</span>` : ""}
                 ${rtChip}
@@ -506,7 +521,7 @@
               <h3>${titleHtml}</h3>
               ${p.authors ? `<p class="p-auth">${esc(p.authors)}</p>` : ""}
               ${sumTxt ? `<p class="p-sum">${esc(sumTxt)}</p>` : ""}
-              <div class="p-foot"><div>${linkHtml}</div>${p.bibtex ? `<button type="button" class="copy-btn" data-idx="${idx}">${esc(I18N.t("copy_bib"))}</button>` : ""}</div>
+              <div class="p-foot"><div>${linkHtml}${projHtml}</div>${p.bibtex ? `<button type="button" class="copy-btn" data-idx="${idx}">${esc(I18N.t("copy_bib"))}</button>` : ""}</div>
             </article>`;
           })
           .join("")

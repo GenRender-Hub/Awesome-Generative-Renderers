@@ -2,7 +2,7 @@
   "meta": {
     "title": "Video Models as Generative Renderers",
     "subtitle": "Foundations, Interfaces, Systems, and Beyond",
-    "updated": "2026-12-01",
+    "updated": "2026-12-03",
     "contact": "xyli@se.cuhk.edu.hk",
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
@@ -246,6 +246,30 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{zhao2026drivectrl,\n  author = {Zhao, Haonan and Wang, Yiting and Chen, Jingkun and Donzella, Valentina and Bashford-Rogers, Thomas and Debattista, Kurt},\n  title = {{DriveCtrl: Conditioned Sim-to-Real Driving Video Generation}},\n  howpublished = {arXiv preprint arXiv:2605.15116},\n  year = {2026},\n  eprint = {2605.15116},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.15116}\n}"
+    },
+    {
+      "kind": "system",
+      "community": true,
+      "name": "TRON",
+      "tier": "T3a",
+      "key": "perel2026tron",
+      "title": "TRON: Tracing Rays to Orchestrate a Neural Renderer for 3D Gaussian Reconstructions",
+      "authors": "Perel, Or and Abu Alhaija, Hassan and Wang, Zian and Munkberg, Jacob and Atzmon, Matan and Fidler, Sanja and Shugrina, Masha",
+      "year": "2026",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.11314",
+      "eprint": "2606.11314",
+      "project_url": "https://research.nvidia.com/labs/sil/projects/tron/",
+      "backbone": "Cosmos-Predict2 0.6B",
+      "upstream": "Relightable 3DGS (3DGRT), HDR env. light, camera",
+      "inputs": "Deferred PBR shading + MIS ray-traced irradiance",
+      "state_owner": "3DGRT scene + Slang ray tracer",
+      "injection": "VAE ch. concat. (1-step deterministic DiT)",
+      "injection_family": "Input / Feature Fusion",
+      "training_data": "Synthetic PBR + real 3DGRT adapt. + 5-frame stacks",
+      "realtime": false,
+      "realtime_note": "5–7 FPS (1-step)",
+      "bibtex": "@article{perel2026tron,\n  author = {Perel, Or and Abu Alhaija, Hassan and Wang, Zian and Munkberg, Jacob and Atzmon, Matan and Fidler, Sanja and Shugrina, Masha},\n  title = {{TRON: Tracing Rays to Orchestrate a Neural Renderer for 3D Gaussian Reconstructions}},\n  journal = {arXiv preprint arXiv:2606.11314},\n  year = {2026},\n  eprint = {2606.11314},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.11314}\n}"
     },
     {
       "kind": "system",
@@ -7391,6 +7415,23 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{zhong2025concatid,\n  author = {Zhong, Yong and Yang, Zhuoyi and Teng, Jiayan and Gu, Xiaotao and Li, Chongxuan},\n  title = {{Concat-ID: Towards Universal Identity-Preserving Video Synthesis}},\n  howpublished = {arXiv preprint arXiv:2503.14151},\n  year = {2025},\n  eprint = {2503.14151},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2503.14151}\n}"
+    },
+    {
+      "community": true,
+      "key": "perel2026tron",
+      "name": "TRON",
+      "title": "TRON: Tracing Rays to Orchestrate a Neural Renderer for 3D Gaussian Reconstructions",
+      "authors": "Perel, Or and Abu Alhaija, Hassan and Wang, Zian and Munkberg, Jacob and Atzmon, Matan and Fidler, Sanja and Shugrina, Masha",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2606.11314",
+      "url": "https://arxiv.org/abs/2606.11314",
+      "project_url": "https://research.nvidia.com/labs/sil/projects/tron/",
+      "track": "T3a",
+      "summary": "Relightable 3DGS (3DGRT), HDR env. light, camera · Deferred PBR shading + MIS ray-traced irradiance · VAE ch. concat. (1-step deterministic DiT)",
+      "realtime": false,
+      "realtime_note": "5–7 FPS (1-step)",
+      "bibtex": "@article{perel2026tron,\n  author = {Perel, Or and Abu Alhaija, Hassan and Wang, Zian and Munkberg, Jacob and Atzmon, Matan and Fidler, Sanja and Shugrina, Masha},\n  title = {{TRON: Tracing Rays to Orchestrate a Neural Renderer for 3D Gaussian Reconstructions}},\n  journal = {arXiv preprint arXiv:2606.11314},\n  year = {2026},\n  eprint = {2606.11314},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.11314}\n}"
     }
   ]
 }

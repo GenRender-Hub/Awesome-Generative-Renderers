@@ -1190,6 +1190,7 @@ img { max-width: 100%; height: auto; }
 .t-badge.T3a { background: var(--plum-soft); color: var(--plum); }
 .t-badge.T1-2 { background: var(--gold-soft); color: var(--gold); }
 .t-badge.Benchmark { background: var(--coral-soft); color: var(--coral); }
+.t-badge.comm { background: var(--teal-soft); color: var(--teal); margin-left: 4px; }
 .rt-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .rt-badge.fast { background: var(--teal-soft); color: var(--teal); }
 .rt-badge.var { background: var(--plum-soft); color: var(--plum); }
