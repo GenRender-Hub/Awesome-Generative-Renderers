@@ -3,7 +3,7 @@
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-347-4E6E91?style=flat-square)](docs/references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls)
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![arXiv](https://img.shields.io/badge/arXiv-2612.02428-b31b1b.svg?style=flat-square)](https://arxiv.org/abs/2612.02428) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-347-4E6E91?style=flat-square)](docs/references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls)
 
 </div>
 
@@ -15,6 +15,7 @@ Frontier video generation is shifting from open-ended content invention toward *
 
 This repository curates the living paper list accompanying our survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond***—tracking **54 Tier-3 structure-conditioned renderers**, **18 representative reference-conditioned systems**, **30 evaluation benchmarks**, and **347 verified references**.
 
+* **arXiv Paper (82 pages):** [arXiv:2612.02428](https://arxiv.org/abs/2612.02428) · [PDF](https://arxiv.org/pdf/2612.02428)
 * **Interactive Survey Hub & Searchable Library:** [genrender-hub.github.io](https://genrender-hub.github.io/)
 * **One-Stop BibTeX Collection:** [`docs/references.bib`](docs/references.bib) (347 verified entries — every `BibTeX` badge below jumps directly to its entry)
 * **Machine-Readable Tables:** [`data/systems.csv`](data/systems.csv) · [`data/benchmarks.csv`](data/benchmarks.csv) · [`docs/data/catalog.json`](docs/data/catalog.json)
@@ -289,7 +290,11 @@ If you find this repository or survey useful, please consider citing:
              and Zhang, Tinghe and Xie, Wulin and Wu, Shu and Huang, Yan and Ma, Yanbiao
              and Zhang, Shaofeng and Gu, Yuchao and Lin, Kevin Qinghong and Deng, Zhijie
              and Ding, Fangqiang and Zhang, Linfeng and Lam, Wai},
-  journal = {arXiv preprint},
-  year    = {2026}
+  journal       = {arXiv preprint arXiv:2612.02428},
+  year          = {2026},
+  eprint        = {2612.02428},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.02428}
 }
 ```
