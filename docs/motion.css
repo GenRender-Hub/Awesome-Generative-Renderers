@@ -940,6 +940,8 @@ html[lang="zh-CN"] #perspective .ladder-rail::after {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 1s ease 0.95s, transform 1s var(--ease-out) 0.95s;
+  /* the header lets clicks fall through to the video; these links must catch them */
+  pointer-events: auto;
 }
 .cinema-header.in .cinema-links { opacity: 1; transform: none; }
 .cinema-links a {
