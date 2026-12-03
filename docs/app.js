@@ -757,14 +757,20 @@
       b.classList.toggle("active", b.dataset.lang === I18N.lang);
     });
 
+    // A key missing from the dictionary (e.g. a cached older i18n.js) keeps the page's own text
+    // instead of printing the key itself.
+    const tr = (key) => { const v = I18N.t(key); return v === key ? null : v; };
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      el.textContent = I18N.t(el.dataset.i18n);
+      const v = tr(el.dataset.i18n);
+      if (v !== null) el.textContent = v;
     });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-      el.innerHTML = I18N.t(el.dataset.i18nHtml);
+      const v = tr(el.dataset.i18nHtml);
+      if (v !== null) el.innerHTML = v;
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      el.placeholder = I18N.t(el.dataset.i18nPlaceholder);
+      const v = tr(el.dataset.i18nPlaceholder);
+      if (v !== null) el.placeholder = v;
     });
 
     if (window.GR_MOTION && window.GR_MOTION.refreshClaims) {
