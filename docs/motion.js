@@ -287,6 +287,26 @@
     svg.closest("a").title = total + " GitHub stars · " + day(t0) + " → " + day(now);
   }
 
+  /* ---------- quick BibTeX copy in the resource row ---------- */
+  function initQuickBib() {
+    const btn = $("#copy-bib-quick");
+    const src = $("#survey-bibtex");
+    if (!btn || !src) return;
+    btn.addEventListener("click", async () => {
+      const label = btn.querySelector("[data-i18n]");
+      const zh = document.documentElement.lang === "zh" || document.documentElement.lang === "zh-CN" || document.body.classList.contains("lang-zh");
+      try { await navigator.clipboard.writeText(src.textContent.trim()); } catch (e) {
+        const r = document.createRange(); r.selectNodeContents(src);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand("copy"); sel.removeAllRanges();
+      }
+      if (!label) return;
+      const before = label.textContent;
+      label.textContent = zh ? "已复制 ✓" : "Copied ✓";
+      btn.classList.add("is-done");
+      setTimeout(() => { label.textContent = before; btn.classList.remove("is-done"); }, 1600);
+    });
+  }
+
   /* ---------- metro: play the timeline once ---------- */
   function initMetro() {
     const host = $("#metro-svg-host");
@@ -478,6 +498,7 @@
     });
     initReel();
     initStars();
+    initQuickBib();
     initWipe();
     initTilt("#ladder-paths .path", 6);
     initTilt("#wd-cards .wd-card", 4);

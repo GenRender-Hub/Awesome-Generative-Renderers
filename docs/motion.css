@@ -979,3 +979,9 @@ html[lang="zh-CN"] #perspective .ladder-rail::after {
 .stat-stars:hover span { color: var(--gold); }
 @media (max-width: 680px) { .stars-spark { width: 110px; } }
 @media (prefers-reduced-motion: reduce) { .stars-spark .stars-line { animation: none; stroke-dashoffset: 0; } }
+
+/* Resource row: paper utilities everywhere, section shortcuts only where the header nav is hidden */
+.cover-actions button.resource-link { cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: inherit; }
+.resource-link.is-done { border-color: var(--teal); color: var(--teal); }
+.resource-link.only-narrow { display: none; }
+@media (max-width: 960px) { .resource-link.only-narrow { display: inline-flex; } }

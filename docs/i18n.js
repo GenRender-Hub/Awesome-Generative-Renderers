@@ -40,6 +40,10 @@
       act_lib: "Library (347)",
       act_cite: "Cite",
       act_contact: "Contact",
+      act_pdf: "Paper PDF",
+      act_bib: "Copy BibTeX",
+      act_bib_done: "Copied ✓",
+      act_refs: "All 347 references (.bib)",
 
       aff_html:
         "<span><sup>1</sup>CUHK</span><span><sup>2</sup>HKUST(GZ)</span><span><sup>3</sup>SJTU</span>" +
@@ -251,6 +255,10 @@
       act_lib: "全量文献库 (347)",
       act_cite: "引用本文",
       act_contact: "联系作者",
+      act_pdf: "论文 PDF",
+      act_bib: "复制 BibTeX",
+      act_bib_done: "已复制 ✓",
+      act_refs: "全部 347 篇文献 (.bib)",
 
       aff_html:
         "<span><sup>1</sup>香港中文大学</span><span><sup>2</sup>香港科技大学(广州)</span><span><sup>3</sup>上海交通大学</span>" +
