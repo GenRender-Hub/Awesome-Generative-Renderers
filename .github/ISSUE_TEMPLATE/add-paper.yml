@@ -11,6 +11,7 @@ body:
         - Tier 3b (Streamed / Stateful Renderer)
         - Tier 3a (Pre-Fixed Clip Renderer)
         - Tier 1-2 (Reference / Compositional System)
+        - Streaming Distillation, Codecs & Serving Infrastructure
         - Evaluation Benchmark (Stage 1 / 2 / 3)
         - Factual Correction / Metric Update
     validations:
