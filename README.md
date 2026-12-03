@@ -299,3 +299,9 @@ If you find this repository or survey useful, please consider citing:
   url           = {https://arxiv.org/abs/2612.02428}
 }
 ```
+
+## Star History
+
+<a href="https://star-history.com/#GenRender-Hub/Awesome-Generative-Renderers&Date">
+  <img src="https://api.star-history.com/svg?repos=GenRender-Hub/Awesome-Generative-Renderers&type=Date" alt="Star History Chart" width="600" />
+</a>

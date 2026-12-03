@@ -965,3 +965,17 @@ html[lang="zh-CN"] #perspective .ladder-rail::after {
   .cinema-links a { padding: 5px 10px; font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .cinema-links { opacity: 1; transform: none; transition: none; } }
+
+/* GitHub stars: header count and a stat with its curve */
+.gh-star { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.gh-star i { font-style: normal; color: var(--gold); }
+.gh-star:has(.gh-star-n:empty) { display: none; }
+.stat-stars { display: flex; flex-direction: column; align-items: center; color: inherit; }
+.stat-stars strong { color: var(--gold) !important; }
+.stat-stars strong::before { content: "★ "; font-size: 0.55em; vertical-align: 0.35em; }
+.stars-spark { order: 3; width: 132px; height: 30px; margin: 8px 0 0; overflow: visible; }
+.stars-spark .stars-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: starsDraw 1.8s var(--ease-out) 0.3s forwards; }
+@keyframes starsDraw { to { stroke-dashoffset: 0; } }
+.stat-stars:hover span { color: var(--gold); }
+@media (max-width: 680px) { .stars-spark { width: 110px; } }
+@media (prefers-reduced-motion: reduce) { .stars-spark .stars-line { animation: none; stroke-dashoffset: 0; } }

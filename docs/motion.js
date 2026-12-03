@@ -244,6 +244,49 @@
     setTimeout(update, 600);
   }
 
+  /* ---------- GitHub stars: live total plus a curve from the exported star times ---------- */
+  async function initStars() {
+    const num = $("#stat-stars");
+    const svg = $(".stars-spark");
+    const navN = $$(".gh-star-n");
+    let times = [];
+    try {
+      const data = await (await fetch("data/stars.json")).json();
+      times = (data.starred_at || []).map((t) => Date.parse(t)).filter(Number.isFinite).sort((a, b) => a - b);
+    } catch (e) { /* keep empty */ }
+    let total = times.length;
+    try {
+      const r = await fetch("https://api.github.com/repos/GenRender-Hub/Awesome-Generative-Renderers", { headers: { Accept: "application/vnd.github+json" } });
+      if (r.ok) {
+        const j = await r.json();
+        if (Number.isFinite(j.stargazers_count)) total = Math.max(total, j.stargazers_count);
+      }
+    } catch (e) { /* rate-limited or offline: fall back to the exported count */ }
+    if (!total) return;
+    navN.forEach((el) => { el.textContent = total; });
+    if (num) { num.dataset.to = total; num.textContent = total; }
+    if (!svg || !times.length) return;
+    const now = Date.now();
+    const pts = times.map((t, i) => [t, i + 1]);
+    pts.push([now, total]);
+    const t0 = pts[0][0];
+    const t1 = Math.max(now, t0 + 1);
+    const W = 132, H = 36, pad = 2;
+    const X = (t) => pad + ((t - t0) / (t1 - t0)) * (W - 2 * pad);
+    const Y = (n) => H - pad - (n / total) * (H - 2 * pad);
+    let d = "M" + X(t0).toFixed(1) + " " + Y(0).toFixed(1);
+    pts.forEach(([t, n]) => { d += " H" + X(t).toFixed(1) + " V" + Y(n).toFixed(1); });
+    d += " H" + X(t1).toFixed(1);
+    const area = d + " V" + (H - pad) + " H" + X(t0).toFixed(1) + " Z";
+    svg.innerHTML =
+      '<defs><linearGradient id="starsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ad803b" stop-opacity="0.35"/><stop offset="1" stop-color="#ad803b" stop-opacity="0"/></linearGradient></defs>' +
+      '<path d="' + area + '" fill="url(#starsFill)"/>' +
+      '<path class="stars-line" d="' + d + '" fill="none" stroke="#ad803b" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
+      '<circle cx="' + X(t1).toFixed(1) + '" cy="' + Y(total).toFixed(1) + '" r="2.6" fill="#ad803b"/>';
+    const day = (t) => new Date(t).toISOString().slice(0, 10);
+    svg.closest("a").title = total + " GitHub stars · " + day(t0) + " → " + day(now);
+  }
+
   /* ---------- metro: play the timeline once ---------- */
   function initMetro() {
     const host = $("#metro-svg-host");
@@ -434,6 +477,7 @@
       if (REDUCED) return;
     });
     initReel();
+    initStars();
     initWipe();
     initTilt("#ladder-paths .path", 6);
     initTilt("#wd-cards .wd-card", 4);

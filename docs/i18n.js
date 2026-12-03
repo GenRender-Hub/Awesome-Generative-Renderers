@@ -57,6 +57,7 @@
       stat_sys_lbl: "Compared Systems",
       stat_t3_lbl: "Tier-3 Renderers",
       stat_bench_lbl: "Benchmarks",
+      stat_stars_lbl: "GitHub Stars",
 
       /* Shot 01: Who Decides */
       s01_shot: "Shot 01",
@@ -267,6 +268,7 @@
       stat_sys_lbl: "横向对比系统",
       stat_t3_lbl: "Tier-3 渲染器",
       stat_bench_lbl: "评测基准",
+      stat_stars_lbl: "GitHub 星标",
 
       /* Shot 01: Who Decides */
       s01_shot: "镜头 01",
