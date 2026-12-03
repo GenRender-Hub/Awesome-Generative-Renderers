@@ -3,7 +3,7 @@
 # Awesome Generative Renderers
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![arXiv](https://img.shields.io/badge/arXiv-2612.02428-b31b1b.svg?style=flat-square)](https://arxiv.org/abs/2612.02428) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-347-4E6E91?style=flat-square)](docs/references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls)
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![arXiv](https://img.shields.io/badge/arXiv-2612.02428-b31b1b.svg?style=flat-square)](https://arxiv.org/abs/2612.02428) [![HF Daily Papers](https://img.shields.io/badge/Daily_Papers-2612.02428-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/papers/2612.02428) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-347-4E6E91?style=flat-square)](docs/references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls)
 
 </div>
 

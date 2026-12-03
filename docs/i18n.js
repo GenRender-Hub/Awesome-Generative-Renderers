@@ -35,6 +35,7 @@
       act_wd: "Who Decides? (Ch. 3)",
       act_metro: "Evolution Roadmap",
       act_gh: "GitHub",
+      act_hf: "HF Daily Papers",
       act_matrix: "System Matrix (72)",
       act_lib: "Library (347)",
       act_cite: "Cite",
@@ -197,6 +198,7 @@
       contrib_desc: "Open a Pull Request on <b>GenRender-Hub/Awesome-Generative-Renderers</b> with a verified arXiv link, tier placement, and BibTeX entry.",
       contrib_btn1: "Open Issue / PR ↗",
       contrib_btn2: "Email Lead",
+      contrib_btn3: "🤗 Upvote on Daily Papers",
 
       foot_cut: "Cut",
       foot_end: "End of reel",
@@ -243,6 +245,7 @@
       act_wd: "三大决策闭环 (第 3 章)",
       act_metro: "四脉演进路线图",
       act_gh: "GitHub 开源库",
+      act_hf: "HF 每日论文",
       act_matrix: "系统对比矩阵 (72)",
       act_lib: "全量文献库 (347)",
       act_cite: "引用本文",
@@ -405,6 +408,7 @@
       contrib_desc: "欢迎在 <b>GenRender-Hub/Awesome-Generative-Renderers</b> 提交 Issue 或 Pull Request，附上核验过的 arXiv 链接、所属规格层级与 BibTeX 条目。",
       contrib_btn1: "提交 Issue / PR ↗",
       contrib_btn2: "邮件联系负责人",
+      contrib_btn3: "🤗 到 Daily Papers 点赞",
 
       foot_cut: "杀青",
       foot_end: "全片放映结束",

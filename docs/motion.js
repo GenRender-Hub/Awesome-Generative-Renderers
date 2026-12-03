@@ -132,7 +132,10 @@
     const sys = (cat.systems || []).filter((s) => s.tier === "T3a" || s.tier === "T3b");
     sys.sort((a, b) => String(b.date || b.year).localeCompare(String(a.date || a.year)));
     const cnt = $("#reel-count");
-    if (cnt) cnt.textContent = sys.length;
+    if (cnt) {
+      const extra = sys.filter((s) => s.community).length;
+      cnt.textContent = extra ? `${sys.length - extra}+${extra}` : sys.length;
+    }
     const item = (s) => {
       const a = document.createElement(s.url ? "a" : "span");
       a.className = "reel-item";

@@ -929,3 +929,39 @@ html[lang="zh-CN"] #perspective .ladder-rail::after {
   content: "生成器自由发挥";
   letter-spacing: 0.08em;
 }
+
+/* Paper links in the opening shot, and the Hugging Face entries */
+.cinema-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s ease 0.95s, transform 1s var(--ease-out) 0.95s;
+}
+.cinema-header.in .cinema-links { opacity: 1; transform: none; }
+.cinema-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(10, 16, 14, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.cinema-links a b { font-weight: 600; color: #fff; }
+.cinema-links a:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); transform: translateY(-1px); }
+.resource-link.res-hf { border-color: #f5c84a; background: #fff8df; }
+.resource-link.res-hf:hover { background: #ffefb3; }
+.hf-ico { display: inline-grid; place-items: center; width: auto; font-size: 15px; line-height: 1; }
+@media (max-width: 680px) {
+  .cinema-links { gap: 6px; margin-top: 12px; }
+  .cinema-links a { padding: 5px 10px; font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .cinema-links { opacity: 1; transform: none; transition: none; } }
