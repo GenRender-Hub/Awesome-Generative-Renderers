@@ -2,7 +2,7 @@
   "meta": {
     "title": "Video Models as Generative Renderers",
     "subtitle": "Foundations, Interfaces, Systems, and Beyond",
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "contact": "xyli@se.cuhk.edu.hk",
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
@@ -1236,6 +1236,30 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@misc{wang2026contextrenderer,\n  author = {Wang, Runze and Zha, Fei and He, Bing and Xu, Ke and Wu, Zhongyuan and Xie, Yuxuan and Wu, Wenzheng and Liu, Zhongyuan and Cai, Youcheng and Liu, Ligang},\n  title = {{ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds}},\n  howpublished = {arXiv preprint arXiv:2611.25838},\n  year = {2026},\n  eprint = {2611.25838},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.25838}\n}"
+    },
+    {
+      "kind": "system",
+      "community": true,
+      "name": "Lyris",
+      "tier": "T3b",
+      "key": "wang2026lyris",
+      "title": "Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory",
+      "authors": "Wang, Chen and Huang, Jiahui and de Lutio, Riccardo and Trevithick, Alex and Chu, Bryan and Ren, Jiawei and Leal-Taixé, Laura and Huang, Shengyu and Liu, Lingjie and Turki, Haithem",
+      "year": "2026",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.31239",
+      "eprint": "2611.31239",
+      "project_url": "https://research.nvidia.com/labs/sil/projects/lyris/",
+      "backbone": "MiniMax-H3 Ref2VA (33B) / Cosmos3-Nano (8B)",
+      "upstream": "VLM-planned 3D object boxes + persistent 3D point-cloud memory, camera",
+      "inputs": "Rendered 3D layout + point-cloud memory videos, prefix + 3 refs., rays, text",
+      "state_owner": "VLM layout planner + Pi3X point-cloud memory",
+      "injection": "H3 ref. seq. + Plücker ray embed. + LoRA (8-step DMD2)",
+      "injection_family": "In-Context / Ref Seq",
+      "training_data": "9,926 DL3DV-10K + 747 ScanNet++ v2 clips",
+      "realtime": false,
+      "realtime_note": "No (8-step DMD2)",
+      "bibtex": "@article{wang2026lyris,\n  author = {Wang, Chen and Huang, Jiahui and de Lutio, Riccardo and Trevithick, Alex and Chu, Bryan and Ren, Jiawei and Leal-Taix{\\'e}, Laura and Huang, Shengyu and Liu, Lingjie and Turki, Haithem},\n  title = {{Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory}},\n  journal = {arXiv preprint arXiv:2611.31239},\n  year = {2026},\n  eprint = {2611.31239},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.31239}\n}"
     },
     {
       "kind": "system",
@@ -7432,6 +7456,23 @@
       "realtime": false,
       "realtime_note": "5–7 FPS (1-step)",
       "bibtex": "@article{perel2026tron,\n  author = {Perel, Or and Abu Alhaija, Hassan and Wang, Zian and Munkberg, Jacob and Atzmon, Matan and Fidler, Sanja and Shugrina, Masha},\n  title = {{TRON: Tracing Rays to Orchestrate a Neural Renderer for 3D Gaussian Reconstructions}},\n  journal = {arXiv preprint arXiv:2606.11314},\n  year = {2026},\n  eprint = {2606.11314},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.11314}\n}"
+    },
+    {
+      "community": true,
+      "key": "wang2026lyris",
+      "name": "Lyris",
+      "title": "Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory",
+      "authors": "Wang, Chen and Huang, Jiahui and de Lutio, Riccardo and Trevithick, Alex and Chu, Bryan and Ren, Jiawei and Leal-Taixé, Laura and Huang, Shengyu and Liu, Lingjie and Turki, Haithem",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2611.31239",
+      "url": "https://arxiv.org/abs/2611.31239",
+      "project_url": "https://research.nvidia.com/labs/sil/projects/lyris/",
+      "track": "T3b",
+      "summary": "VLM-planned 3D object boxes + persistent 3D point-cloud memory, camera · Rendered 3D layout + point-cloud memory videos, prefix + 3 refs., rays, text · H3 ref. seq. + Plücker ray embed. + LoRA (8-step DMD2)",
+      "realtime": false,
+      "realtime_note": "No (8-step DMD2)",
+      "bibtex": "@article{wang2026lyris,\n  author = {Wang, Chen and Huang, Jiahui and de Lutio, Riccardo and Trevithick, Alex and Chu, Bryan and Ren, Jiawei and Leal-Taix{\\'e}, Laura and Huang, Shengyu and Liu, Lingjie and Turki, Haithem},\n  title = {{Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory}},\n  journal = {arXiv preprint arXiv:2611.31239},\n  year = {2026},\n  eprint = {2611.31239},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.31239}\n}"
     }
   ]
 }
