@@ -1,13 +1,29 @@
 <div align="center">
 
+<img src="assets/logo.png" alt="VideoRender" width="460">
+
 # Awesome Generative Renderers
+
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![arXiv](https://img.shields.io/badge/arXiv-2612.02428-b31b1b.svg?style=flat-square)](https://arxiv.org/abs/2612.02428) [![HF Daily Papers](https://img.shields.io/badge/Daily_Papers-2612.02428-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/papers/2612.02428) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-347-4E6E91?style=flat-square)](references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls)
+**[📄 Paper](https://arxiv.org/abs/2612.02428)** &nbsp;|&nbsp; **[🌐 Survey Hub](https://genrender-hub.github.io/)** &nbsp;|&nbsp; **[🤗 Paper Page](https://huggingface.co/papers/2612.02428)** &nbsp;|&nbsp; **[📚 BibTeX](references.bib)** &nbsp;|&nbsp; **[📊 Data](data/)** &nbsp;|&nbsp; **[✍️ Add a Paper](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml)**
+
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![arXiv](https://img.shields.io/badge/arXiv-2612.02428-b31b1b.svg?style=flat-square)](https://arxiv.org/abs/2612.02428) [![HF Daily Papers](https://img.shields.io/badge/Daily_Papers-2612.02428-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/papers/2612.02428) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-347-4E6E91?style=flat-square)](references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls) [![GitHub stars](https://img.shields.io/github/stars/GenRender-Hub/Awesome-Generative-Renderers?style=flat-square&logo=github&color=E3B341)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/stargazers) [![Last commit](https://img.shields.io/github/last-commit/GenRender-Hub/Awesome-Generative-Renderers?style=flat-square&color=548074)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/commits/main)
+
+<img src="assets/institutions.png" alt="Author institutions: CUHK, HKUST(GZ), SJTU, CASIA, FDU, NUS, USTC, CityUHK, PolyU, PKU, HKU, TJU, UCAS, THU, NJU, HKUST, SYSU, RUC" width="780">
 
 </div>
 
-![External specification in generative video rendering](assets/teaser.png)
+<p align="center">
+  <img src="assets/teaser.png" alt="External specification in generative video rendering" width="100%">
+</p>
+<p align="center"><sub><b>External specification in generative video rendering.</b> Text describes content (tier 0), references anchor appearance (tier 1), and composed conditions specify separate content factors (tier 2). An external system supplies a complete structural proxy before rendering (tier 3a) or streams proxy chunks as its state changes (tier 3b).</sub></p>
+
+## 🔥 News
+
+- **[2026.12.04]** Linked the official code of 56 entries, and added **FastCWM** and **Lyris** as post-v1 community additions.
+- **[2026.12.03]** Added **TRON** as a post-v1 community addition. The survey now has a [🤗 Hugging Face paper page](https://huggingface.co/papers/2612.02428).
+- **[2026.12.02]** 🎉 The survey is out on [arXiv](https://arxiv.org/abs/2612.02428): 82 pages, 72 compared systems, and 347 references, with an interactive [Survey Hub](https://genrender-hub.github.io/) for browsing and filtering them.
 
 ## Overview
 
@@ -15,37 +31,57 @@ Frontier video generation is shifting from open-ended content invention toward *
 
 This repository curates the living paper list accompanying our survey ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond***—tracking **54 Tier-3 structure-conditioned renderers**, **18 representative reference-conditioned systems**, **30 evaluation benchmarks**, and **347 verified references** in the `v1` survey snapshot, plus verified community additions.
 
+<div align="center">
+
+| 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
+|:---:|:---:|:---:|:---:|
+| **54** + 3 post-v1 | **18** | **30** | **347** + 3 post-v1 |
+
+</div>
+
+**How this list is organized.** The survey orders external inputs along a *specification ladder*; each tier below links to the part of this list that covers it.
+
+| Tier | What is specified outside the video model | In this list |
+|:---:|---|---|
+| **T0** | A text prompt only | (baseline, not listed) |
+| **T1** | Subject references that anchor identity and appearance | [§3.2](#32-subject--multimodal-reference-lineage) |
+| **T2** | Composed conditions: images, clips, audio, and timed text | [§3](#3-reference--multimodal-conditioning-tiers-12--products) |
+| **T3a** | Externally constructed structure, supplied as a complete clip before generation | [§2](#2-pre-fixed-clip-generative-renderers-tier-3a) |
+| **T3b** | Externally constructed structure, streamed from an evolving world state | [§1](#1-streamed--stateful-generative-renderers-tier-3b) |
+
+Cross-cutting parts cover streaming infrastructure ([§4](#4-streaming-distillation-codecs--serving-infrastructure)), benchmarks ([§5](#5-evaluation-benchmarks)), and contrasting paradigms ([§6](#6-contrasting-paradigms)).
+
 * **arXiv Paper (82 pages):** [arXiv:2612.02428](https://arxiv.org/abs/2612.02428) · [PDF](https://arxiv.org/pdf/2612.02428)
 * **Interactive Survey Hub & Searchable Library:** [genrender-hub.github.io](https://genrender-hub.github.io/)
 * **One-Stop BibTeX Collection:** [`references.bib`](references.bib) (347 `v1` entries + community additions — every `BibTeX` badge below jumps directly to its entry)
 * **Machine-Readable Tables:** [`data/systems.csv`](data/systems.csv) · [`data/benchmarks.csv`](data/benchmarks.csv) · [`data/catalog.json`](data/catalog.json)
-* **Maintainers & Contributions:** Maintained by [Xinye Li](https://asdfo123.github.io/) ([xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)) and the survey team. Missing a paper or spotted a metric update? [Open an issue](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml) or submit a Pull Request.
 
 ## Table of Contents
 
-- [1. Streamed & Stateful Generative Renderers (Tier 3b)](#1-streamed--stateful-generative-renderers-tier-3b)
+- 🎮 [1. Streamed & Stateful Generative Renderers (Tier 3b)](#1-streamed--stateful-generative-renderers-tier-3b)
   - [1.1 Interactive Game Engines & Live Structure Streams](#11-interactive-game-engines--live-structure-streams)
   - [1.2 Coding Agents & Executable Rule Harnesses](#12-coding-agents--executable-rule-harnesses)
   - [1.3 Explicit 3D State & Learned-State Renderers](#13-explicit-3d-state--learned-state-renderers)
-- [2. Pre-Fixed Clip Generative Renderers (Tier 3a)](#2-pre-fixed-clip-generative-renderers-tier-3a)
+- 🎬 [2. Pre-Fixed Clip Generative Renderers (Tier 3a)](#2-pre-fixed-clip-generative-renderers-tier-3a)
   - [2.1 Executable Code & Programmable Proxies](#21-executable-code--programmable-proxies)
   - [2.2 G-Buffers, Intrinsic Rendering & 4D Scaffolds](#22-g-buffers-intrinsic-rendering--4d-scaffolds)
   - [2.3 Simulators, Physics & Coarse-to-Real Proxies](#23-simulators-physics--coarse-to-real-proxies)
-- [3. Reference & Multimodal Conditioning (Tiers 1–2 & Products)](#3-reference--multimodal-conditioning-tiers-12--products)
+- 🖼️ [3. Reference & Multimodal Conditioning (Tiers 1–2 & Products)](#3-reference--multimodal-conditioning-tiers-12--products)
   - [3.1 Commercial Multi-Reference & Clay-Proxy Platforms](#31-commercial-multi-reference--clay-proxy-platforms)
   - [3.2 Subject & Multimodal Reference Lineage](#32-subject--multimodal-reference-lineage)
-- [4. Streaming Distillation, Codecs & Serving Infrastructure](#4-streaming-distillation-codecs--serving-infrastructure)
+- ⚡ [4. Streaming Distillation, Codecs & Serving Infrastructure](#4-streaming-distillation-codecs--serving-infrastructure)
   - [4.1 Causal Training & Few-Step Distillation](#41-causal-training--few-step-distillation)
   - [4.2 Streaming Codecs, Pixel-Space Heads & Serving](#42-streaming-codecs-pixel-space-heads--serving)
-- [5. Evaluation Benchmarks](#5-evaluation-benchmarks)
+- 📏 [5. Evaluation Benchmarks](#5-evaluation-benchmarks)
   - [5.1 Stage 1: Specification Construction](#51-stage-1-specification-construction)
   - [5.2 Stage 2: Specification Rendering](#52-stage-2-specification-rendering)
   - [5.3 Stage 3: Final Video & Interactive World Models](#53-stage-3-final-video--interactive-world-models)
-- [6. Contrasting Paradigms](#6-contrasting-paradigms)
+- 🔀 [6. Contrasting Paradigms](#6-contrasting-paradigms)
   - [6.1 Implicit End-to-End Video World Models](#61-implicit-end-to-end-video-world-models)
   - [6.2 Code-Native Video & Procedural 3D Worlds](#62-code-native-video--procedural-3d-worlds)
-- [7. Related Surveys & Roadmaps](#7-related-surveys--roadmaps)
-- [8. Citation](#8-citation)
+- 📚 [7. Related Surveys & Roadmaps](#7-related-surveys--roadmaps)
+- 📝 [8. Citation](#8-citation)
+- 🤝 [Contributing](#contributing)
 
 ---
 
@@ -302,8 +338,18 @@ If you find this repository or survey useful, please consider citing:
 }
 ```
 
+## Contributing
+
+Missing a paper, a code link, or an updated number? [Open an issue](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml) or submit a pull request. Additions after the `v1` survey snapshot are marked as community additions on the [Survey Hub](https://genrender-hub.github.io/). The list is maintained by [Xinye Li](https://asdfo123.github.io/) ([xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)) and the survey team.
+
+<a href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=GenRender-Hub/Awesome-Generative-Renderers" alt="Contributors" />
+</a>
+
 ## Star History
 
 <a href="https://star-history.com/#GenRender-Hub/Awesome-Generative-Renderers&Date">
   <img src="https://api.star-history.com/svg?repos=GenRender-Hub/Awesome-Generative-Renderers&type=Date" alt="Star History Chart" width="600" />
 </a>
+
+<p align="right"><a href="#awesome-generative-renderers">⬆ Back to top</a></p>
