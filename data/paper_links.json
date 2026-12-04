@@ -1,9 +1,16 @@
 {
   "beisswenger2025framediffuser": {
-    "website": "https://framediffuser.jdihlmann.com/"
+    "website": "https://framediffuser.jdihlmann.com/",
+    "code": "https://github.com/cgtuebingen/FrameDiffuser"
   },
   "bohan2025taehv": {
     "code": "https://github.com/madebyollin/taehv"
+  },
+  "bugliarello2026wyd": {
+    "code": "https://github.com/google-deepmind/wyd-benchmark"
+  },
+  "chan2026statefulharness": {
+    "code": "https://github.com/Zhangyr2022/StateWorldModel"
   },
   "chang2026mave": {
     "website": "https://yfchang-cv.github.io/MAVE/",
@@ -14,25 +21,33 @@
     "code": "https://github.com/showlab/Code2Video"
   },
   "chen2026cwm": {
-    "website": "https://buaacyw.github.io/cwm/"
+    "website": "https://buaacyw.github.io/cwm/",
+    "code": "https://github.com/buaacyw/code-world-model"
   },
   "chen2026dwd": {
     "website": "https://hanshengchen.com/dwd"
   },
+  "chen2026hynomas": {
+    "code": "https://github.com/Tencent-Hunyuan/Hy-Nomas"
+  },
   "chen2026vibeprevis": {
-    "website": "https://vibeprevisbench.github.io/"
+    "website": "https://vibeprevisbench.github.io/",
+    "code": "https://github.com/vibeprevisbench/vibeprevisbench"
   },
   "chi2026agentgarten": {
-    "website": "https://mirros-lab.github.io/agent-garten"
+    "website": "https://mirros-lab.github.io/agent-garten",
+    "code": "https://github.com/MirroS-Lab/AgentGarten"
   },
   "chou2026fastframes": {
-    "website": "https://apple-aiml-research.github.io/ml-fastframes/"
+    "website": "https://apple-aiml-research.github.io/ml-fastframes/",
+    "code": "https://github.com/apple-aiml-research/ml-fastframes"
   },
   "cohenbar2026realmaster": {
     "website": "https://danacohen95.github.io/RealMaster/"
   },
   "cvm2026codevideomodel": {
-    "website": "https://code-video-model.github.io/"
+    "website": "https://code-video-model.github.io/",
+    "code": "https://github.com/code-video-model/CodeVideoModel"
   },
   "deng2025magref": {
     "website": "https://magref-video.github.io/",
@@ -46,7 +61,8 @@
     "code": "https://github.com/kxding/PlayWorld"
   },
   "duan2025worldscore": {
-    "website": "https://haoyi-duan.github.io/WorldScore/"
+    "website": "https://haoyi-duan.github.io/WorldScore/",
+    "code": "https://github.com/haoyi-duan/WorldScore"
   },
   "fan2026harness": {
     "website": "https://agentic-videogen.github.io/",
@@ -59,31 +75,45 @@
     "website": "https://enderfga.cn/SolarRenderer",
     "code": "https://github.com/Enderfga/SolarRenderer"
   },
+  "fei2025skyreelsa2": {
+    "code": "https://github.com/SkyworkAI/SkyReels-A2"
+  },
+  "feng2026streamdiffusionv2": {
+    "code": "https://github.com/chenfengxu714/StreamDiffusionV2"
+  },
   "gao2026lingbot2": {
     "website": "https://technology.robbyant.com/lingbot-world-v2",
     "code": "https://github.com/robbyant/lingbot-world-v2"
   },
   "gao2026threedcodebench": {
-    "website": "https://www.3dcodebench.com/"
+    "website": "https://www.3dcodebench.com/",
+    "code": "https://github.com/gaoypeng/3dcodebench"
   },
   "gomeznogales2026c2r": {
-    "website": "https://gonzalognogales.github.io/coarse2real/"
+    "website": "https://gonzalognogales.github.io/coarse2real/",
+    "code": "https://github.com/GonzaloGNogales/coarse2real"
   },
   "gu2025das": {
     "website": "https://igl-hkust.github.io/das/",
     "code": "https://github.com/IGL-HKUST/DiffusionAsShader"
   },
   "gu2026anyflow": {
-    "website": "https://nvlabs.github.io/AnyFlow/"
+    "website": "https://nvlabs.github.io/AnyFlow/",
+    "code": "https://github.com/NVlabs/AnyFlow"
   },
   "guo2026lightcrafter": {
     "website": "https://www.zixinguo.me/lightcrafter"
   },
+  "he2026gamewm": {
+    "code": "https://github.com/hebing-sjtu/GameWM"
+  },
   "hou2026worlddraft": {
-    "website": "https://haroldchen19.github.io/WorldDraft-site/"
+    "website": "https://haroldchen19.github.io/WorldDraft-site/",
+    "code": "https://github.com/KevinHuge/WorldDraft"
   },
   "hu2025hunyuancustom": {
-    "website": "https://hunyuancustom.github.io"
+    "website": "https://hunyuancustom.github.io",
+    "code": "https://github.com/Tencent-Hunyuan/HunyuanCustom"
   },
   "hu2026wmeval": {
     "code": "https://github.com/hao-ai-lab/WMEval"
@@ -93,7 +123,8 @@
     "code": "https://github.com/Vchitect/VBench"
   },
   "huang2025selfforcing": {
-    "website": "http://self-forcing.github.io/"
+    "website": "http://self-forcing.github.io/",
+    "code": "https://github.com/guandeh17/Self-Forcing"
   },
   "huang2025x2video": {
     "website": "https://luckyhzt.github.io/x2video"
@@ -101,18 +132,24 @@
   "huang2026agenticvisual": {
     "code": "https://github.com/YinmingHuang/Awesome-agentic-visual-generation-model"
   },
+  "huang2026edenlive": {
+    "code": "https://github.com/VAST-AI-Research/EdenLive"
+  },
   "huang2026gwr": {
-    "website": "https://alaya-studio.github.io/renderer/"
+    "website": "https://alaya-studio.github.io/renderer/",
+    "code": "https://github.com/AlayaLab/AlayaRenderer"
   },
   "huang2026prowbench": {
-    "website": "https://alaya-lab.github.io/PROWBench"
+    "website": "https://alaya-lab.github.io/PROWBench",
+    "code": "https://github.com/AlayaLab/PROWBench"
   },
   "huang2026pwm": {
     "website": "https://alaya-lab.github.io/pwm",
     "code": "https://github.com/AlayaLab/pwm"
   },
   "huang2026solarwm": {
-    "website": "https://junchao-cs.github.io/SolarWM-Web/"
+    "website": "https://junchao-cs.github.io/SolarWM-Web/",
+    "code": "https://github.com/Junchao-cs/SolarWM"
   },
   "huang2026worldweave": {
     "website": "https://laiyindagm.github.io/WorldWeave/",
@@ -125,7 +162,8 @@
     "website": "https://omnihuman-lab.github.io/v1_5/"
   },
   "jiang2025vace": {
-    "website": "https://ali-vilab.github.io/VACE-Page/"
+    "website": "https://ali-vilab.github.io/VACE-Page/",
+    "code": "https://github.com/ali-vilab/VACE"
   },
   "kodaira2023streamdiffusion": {
     "code": "https://github.com/cumulo-autumn/StreamDiffusion"
@@ -135,13 +173,23 @@
     "code": "https://github.com/worldbench/awesome-3d-4d-world-models"
   },
   "lee2026dexplicit": {
-    "website": "https://dexplicit.github.io"
+    "website": "https://dexplicit.github.io",
+    "code": "https://github.com/Abecid/DeXplicit"
+  },
+  "li2026bindweave": {
+    "code": "https://github.com/bytedance/BindWeave"
   },
   "li2026cocodeworld": {
     "website": "https://iapple233.github.io/CCW/"
   },
   "li2026fightwm": {
     "website": "https://fight-world-model.github.io"
+  },
+  "li2026omnivbench": {
+    "code": "https://github.com/wxliii/OmniVBench"
+  },
+  "li2026videococo": {
+    "code": "https://github.com/micky-li-hd/VideoCoCo"
   },
   "liang2025diffusionrenderer": {
     "website": "http://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/"
@@ -156,20 +204,26 @@
     "website": "https://seaweed-apt.com/2"
   },
   "lin2025controlhair": {
-    "website": "https://linwk20.github.io/controlhair-web"
+    "website": "https://linwk20.github.io/controlhair-web",
+    "code": "https://github.com/MTLab/ControlHair"
   },
   "lin2025vcode": {
     "website": "https://csu-jpg.github.io/VCode",
     "code": "https://github.com/CSU-JPG/VCode"
   },
   "lin2026alayaflash": {
-    "website": "https://alaya-renderer-flash.alayalab.ai"
+    "website": "https://alaya-renderer-flash.alayalab.ai",
+    "code": "https://github.com/AlayaLab/AlayaRenderer-Flash"
   },
   "lin2026memorenderer": {
     "website": "https://dantargaryen.github.io/memorenderer-project-page/"
   },
+  "liu2025phantom": {
+    "code": "https://github.com/Phantom-video/Phantom"
+  },
   "liu2026anygamerenderer": {
-    "website": "https://alaya-lab.github.io/AnyGameRenderer"
+    "website": "https://alaya-lab.github.io/AnyGameRenderer",
+    "code": "https://github.com/AlayaLab/AnyGameRenderer"
   },
   "liu2026interactivewmsurvey": {
     "code": "https://github.com/liujiuming123/Awesome-Interactive-World-Model"
@@ -178,7 +232,8 @@
     "website": "https://lxycopper.github.io/Mallea"
   },
   "liu2026realwonder": {
-    "website": "https://liuwei283.github.io/RealWonder/"
+    "website": "https://liuwei283.github.io/RealWonder/",
+    "code": "https://github.com/liuwei283/RealWonder"
   },
   "low2025talkingmachines": {
     "website": "https://aaxwaz.github.io/TalkingMachines/"
@@ -199,8 +254,14 @@
   "ma2026closingloop": {
     "website": "https://wenchao-m.github.io/ClosetheLoop.github.io/"
   },
+  "mao2026lynnreal": {
+    "code": "https://github.com/LynnReal-AI/LynnReal-Omni"
+  },
   "miao2026worldtrack": {
     "code": "https://github.com/AMAP-ML/StateAgent"
+  },
+  "minimax2026h3": {
+    "code": "https://github.com/MiniMax-AI/MiniMax-H3"
   },
   "nvidia2025cosmostransfer1": {
     "code": "https://github.com/nvidia-cosmos/cosmos-transfer1"
@@ -215,15 +276,20 @@
   "perel2026tron": {
     "website": "https://research.nvidia.com/labs/sil/projects/tron/"
   },
+  "physis2026physisserve": {
+    "code": "https://github.com/Physis-AI/PhysisServe"
+  },
   "qian2026matrixgame35": {
-    "website": "https://matrix-game-v3-5.github.io/"
+    "website": "https://matrix-game-v3-5.github.io/",
+    "code": "https://github.com/Riemann-Dynamics/Matrix-Game-3.5"
   },
   "shen2026fourdcodebench": {
     "website": "https://4dcodebench.com/",
     "code": "https://github.com/4DCodeBench/4DCodeBench"
   },
   "shen2026wamsurvey": {
-    "website": "https://world-action-models.github.io/"
+    "website": "https://world-action-models.github.io/",
+    "code": "https://github.com/world-action-models/awesome-world-action-models"
   },
   "shin2026m2r": {
     "website": "https://research.nvidia.com/labs/sil/projects/m2r/"
@@ -235,26 +301,36 @@
     "website": "https://chenshuo20.github.io/PixVid/"
   },
   "streamevalteam2026streameval": {
-    "website": "https://streameval.ai"
+    "website": "https://streameval.ai",
+    "code": "https://github.com/StreamEval/StreamEval"
   },
   "sun2025worldplay": {
     "website": "https://3d-models.hunyuan.tencent.com/world/",
     "code": "https://github.com/Tencent-Hunyuan/HY-WorldPlay"
   },
   "tang2026bvb": {
-    "website": "https://yoloytang.me/BVB/"
+    "website": "https://yoloytang.me/BVB/",
+    "code": "https://github.com/yoloytang/BVB"
+  },
+  "tang2026codecap": {
+    "code": "https://github.com/kevin236-max/CodeCap-Bench"
+  },
+  "tang2026proxygenbench": {
+    "code": "https://github.com/2kxx/ProxyGenBench"
   },
   "tian2026eideticcwm": {
     "website": "https://gabrielinger.github.io/Eidetic-Code-World-Model/"
   },
   "wang2026cinerecon": {
-    "website": "https://cinerecon.github.io/"
+    "website": "https://cinerecon.github.io/",
+    "code": "https://github.com/Unc1eW4ng/CineRecon"
   },
   "wang2026contextrenderer": {
     "website": "https://rainzor.github.io/contextrenderer/"
   },
   "wang2026cwm2": {
-    "website": "https://www.inclusion-ai.org/CodeWorldModel/"
+    "website": "https://www.inclusion-ai.org/CodeWorldModel/",
+    "code": "https://github.com/inclusionAI/CodeWorldModel"
   },
   "wang2026lyris": {
     "website": "https://research.nvidia.com/labs/sil/projects/lyris/"
@@ -277,10 +353,12 @@
     "website": "https://boxworld-web.github.io"
   },
   "wu2026videoworldsurvey": {
-    "website": "https://vid-gen.github.io/video-world-model-survey"
+    "website": "https://vid-gen.github.io/video-world-model-survey",
+    "code": "https://github.com/vid-gen/awesome-video-world-model"
   },
   "wu2026wizard": {
-    "website": "https://wyzardwu.github.io/wizard/"
+    "website": "https://wyzardwu.github.io/wizard/",
+    "code": "https://github.com/YeyingLab/Wizard"
   },
   "xu2026proxy2world": {
     "website": "https://dumdumgura.github.io/proxy2world/"
@@ -289,14 +367,22 @@
     "code": "https://github.com/NVlabs/LongLive"
   },
   "ye2026code4scene": {
-    "website": "https://simworld.org/code4scene"
+    "website": "https://simworld.org/code4scene",
+    "code": "https://github.com/SimWorld-AI/Code4Scene"
   },
   "yin2025causvid": {
-    "website": "https://causvid.github.io/"
+    "website": "https://causvid.github.io/",
+    "code": "https://github.com/tianweiy/CausVid"
+  },
+  "yin2026evoke": {
+    "code": "https://github.com/AlayaLab/Evoke"
   },
   "ying2026wbench": {
     "website": "https://meituan-longcat.github.io/WBench/",
     "code": "https://github.com/meituan-longcat/WBench"
+  },
+  "yu2026meshaxiom": {
+    "code": "https://github.com/AlayaLab/MeshAxiom"
   },
   "yuan2024consisid": {
     "code": "https://github.com/PKU-YuanGroup/ConsisID"
@@ -310,6 +396,9 @@
   },
   "zhang2025turbodiffusion": {
     "code": "https://github.com/thu-ml/TurboDiffusion"
+  },
+  "zhang2026gencine": {
+    "code": "https://github.com/vanillaer/GenCine"
   },
   "zhang2026matrixgame4": {
     "code": "https://github.com/SkyworkAI/Matrix-Game",
@@ -326,10 +415,21 @@
     "code": "https://github.com/Vchitect/VBench"
   },
   "zheng2026versecrafter": {
-    "website": "https://sixiaozheng.github.io/VerseCrafter_page/"
+    "website": "https://sixiaozheng.github.io/VerseCrafter_page/",
+    "code": "https://github.com/TencentARC/VerseCrafter"
+  },
+  "zhong2025concatid": {
+    "code": "https://github.com/ML-GSAI/Concat-ID"
+  },
+  "zhou2026jvt": {
+    "code": "https://github.com/ZhouTimeMachine/JVT"
+  },
+  "zhou2026paibench": {
+    "code": "https://github.com/SHI-Labs/physical-ai-bench"
   },
   "zhou2026proxyup": {
-    "website": "https://zanue.github.io/proxyup"
+    "website": "https://zanue.github.io/proxyup",
+    "code": "https://github.com/Zanue/ProxyUp"
   },
   "zhu2025paper2video": {
     "website": "https://showlab.github.io/Paper2Video/",
