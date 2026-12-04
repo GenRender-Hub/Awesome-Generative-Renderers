@@ -1,0 +1,42 @@
+name: ✏️ Correction or Update
+description: Fix a link, add released code or a project page, update a number, or move an entry to another section.
+title: "[Update] "
+labels: ["correction"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: The short name as it appears in the list.
+      placeholder: "e.g., Code World Model 2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What should change?
+      multiple: true
+      options:
+        - Add or fix the official code link
+        - Add or fix the project page link
+        - Fix the paper link or BibTeX
+        - Update a number (speed, data, results)
+        - Move to another section or tier
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed Change
+      description: What is wrong now and what it should be.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Where the correct information comes from (paper section, official repository, project page).
+      placeholder: "https://..."
+    validations:
+      required: true

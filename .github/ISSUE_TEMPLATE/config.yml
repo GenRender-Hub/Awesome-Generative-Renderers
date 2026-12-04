@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🌐 Survey Hub
+    url: https://genrender-hub.github.io/
+    about: Browse and filter every system, benchmark, and reference in the survey.
+  - name: 📄 Survey on arXiv
+    url: https://arxiv.org/abs/2612.02428
+    about: Video Models as Generative Renderers — Foundations, Interfaces, Systems, and Beyond.

@@ -1,44 +1,100 @@
-name: Submit Paper or Correction
-description: Propose a new generative renderer, streaming system, adherence benchmark, or factual correction.
-title: "[Submission] "
+name: 📄 Submit a Paper
+description: Suggest a generative renderer, reference-conditioned system, streaming infrastructure work, benchmark, or survey for the list.
+title: "[Paper] "
 labels: ["paper-submission"]
 body:
-  - type: dropdown
-    id: kind
+  - type: markdown
     attributes:
-      label: Submission Type
+      value: |
+        Thanks for helping keep the list current! Accepted additions after the `v1` survey snapshot appear in the README and are marked as community additions on the [Survey Hub](https://genrender-hub.github.io/).
+        To fix a link, add missing code, or update a number for an existing entry, please use the **✏️ Correction or Update** form instead.
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Where the paper belongs in the README. Pick "Not sure" if you are unsure; the maintainers will place it.
       options:
-        - Tier 3b (Streamed / Stateful Renderer)
-        - Tier 3a (Pre-Fixed Clip Renderer)
-        - Tier 1-2 (Reference / Compositional System)
-        - Streaming Distillation, Codecs & Serving Infrastructure
-        - Evaluation Benchmark (Stage 1 / 2 / 3)
-        - Factual Correction / Metric Update
+        - "1.1 Tier 3b · Interactive Game Engines & Live Structure Streams"
+        - "1.2 Tier 3b · Coding Agents & Executable Rule Harnesses"
+        - "1.3 Tier 3b · Explicit 3D State & Learned-State Renderers"
+        - "2.1 Tier 3a · Executable Code & Programmable Proxies"
+        - "2.2 Tier 3a · G-Buffers, Intrinsic Rendering & 4D Scaffolds"
+        - "2.3 Tier 3a · Simulators, Physics & Coarse-to-Real Proxies"
+        - "3.1 Tiers 1–2 · Commercial Multi-Reference & Clay-Proxy Platforms"
+        - "3.2 Tiers 1–2 · Subject & Multimodal Reference Lineage"
+        - "4.1 Infrastructure · Causal Training & Few-Step Distillation"
+        - "4.2 Infrastructure · Streaming Codecs, Pixel-Space Heads & Serving"
+        - "5.1 Benchmark · Stage 1: Specification Construction"
+        - "5.2 Benchmark · Stage 2: Specification Rendering"
+        - "5.3 Benchmark · Stage 3: Final Video & Interactive World Models"
+        - "6.1 Contrasting · Implicit End-to-End Video World Models"
+        - "6.2 Contrasting · Code-Native Video & Procedural 3D Worlds"
+        - "7 Related Surveys & Roadmaps"
+        - "Not sure"
     validations:
       required: true
   - type: input
     id: name
     attributes:
-      label: System or Benchmark Name
-      placeholder: "e.g., MemoRenderer"
+      label: Short Name
+      description: The name shown in bold in the list.
+      placeholder: "e.g., FastCWM"
     validations:
       required: true
   - type: input
-    id: link
+    id: title
     attributes:
-      label: Verified arXiv or Project URL
-      placeholder: "https://arxiv.org/abs/2611.xxxxx"
+      label: Full Title and Year
+      placeholder: "e.g., FastCWM: Streaming Code World Models That Learn from Their Own Renders (2026)"
     validations:
       required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper Link
+      description: arXiv abstract page, venue page, or official technical report.
+      placeholder: "https://arxiv.org/abs/2612.01144"
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Project Page (optional)
+      placeholder: "https://..."
+  - type: input
+    id: code
+    attributes:
+      label: Official Code (optional)
+      description: Only the authors' repository, and only once it contains code.
+      placeholder: "https://github.com/OWNER/REPO"
   - type: textarea
     id: details
     attributes:
-      label: Key Details (Upstream Spec, Inputs, Injection Pathway, Speed/Metrics)
-      placeholder: "Briefly describe what is settled upstream, renderer inputs, injection pathway, and reported throughput/latency (if applicable)."
-    validations:
-      required: true
+      label: Key Details (optional, helps place the paper)
+      description: For renderers, these fields fill the comparison table on the Survey Hub. Leave unknown lines empty.
+      value: |
+        Settled upstream (what an external system fixes):
+        Renderer inputs:
+        State owner (engine, code, simulator, ...):
+        Injection pathway:
+        Backbone:
+        Training data:
+        Real-time / speed:
   - type: textarea
     id: bibtex
     attributes:
-      label: BibTeX Entry
+      label: BibTeX
+      description: Paste the entry from arXiv or the venue; please do not hand-write metadata.
       render: bibtex
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the README and the paper is not listed yet.
+          required: true
+        - label: The links point to the paper itself and to the authors' own project page and code.
+          required: true
+        - label: I am an author of this paper (optional).

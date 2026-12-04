@@ -9,7 +9,7 @@
 
 ### *Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*
 
-**[📄 Paper](https://arxiv.org/abs/2612.02428)** &nbsp;|&nbsp; **[🌐 Survey Hub](https://genrender-hub.github.io/)** &nbsp;|&nbsp; **[🤗 Paper Page](https://huggingface.co/papers/2612.02428)** &nbsp;|&nbsp; **[📚 BibTeX](references.bib)** &nbsp;|&nbsp; **[📊 Data](data/)** &nbsp;|&nbsp; **[✍️ Add a Paper](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml)**
+**[📄 Paper](https://arxiv.org/abs/2612.02428)** &nbsp;|&nbsp; **[🌐 Survey Hub](https://genrender-hub.github.io/)** &nbsp;|&nbsp; **[🤗 Paper Page](https://huggingface.co/papers/2612.02428)** &nbsp;|&nbsp; **[📚 BibTeX](references.bib)** &nbsp;|&nbsp; **[📊 Data](data/)** &nbsp;|&nbsp; **[✍️ Submit a Paper](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml)**
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers) [![arXiv](https://img.shields.io/badge/arXiv-2612.02428-b31b1b.svg?style=flat-square)](https://arxiv.org/abs/2612.02428) [![HF Daily Papers](https://img.shields.io/badge/Daily_Papers-2612.02428-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/papers/2612.02428) [![Survey Hub](https://img.shields.io/badge/Survey_Hub-genrender--hub.github.io-1E5246?style=flat-square)](https://genrender-hub.github.io/) [![Papers](https://img.shields.io/badge/Papers-347-4E6E91?style=flat-square)](references.bib) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/pulls) [![GitHub stars](https://img.shields.io/github/stars/GenRender-Hub/Awesome-Generative-Renderers?style=flat-square&logo=github&color=E3B341)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/stargazers) [![Last commit](https://img.shields.io/github/last-commit/GenRender-Hub/Awesome-Generative-Renderers?style=flat-square&color=548074)](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/commits/main)
 
@@ -343,7 +343,17 @@ If you find this repository or survey useful, please consider citing:
 
 ## Contributing
 
-Missing a paper, a code link, or an updated number? [Open an issue](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml) or submit a pull request. Additions after the `v1` survey snapshot are marked as community additions on the [Survey Hub](https://genrender-hub.github.io/). The list is maintained by [Xinye Li](https://asdfo123.github.io/) ([xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)) and the survey team.
+Missing a paper, a code link, or an updated number? Contributions are welcome in three ways:
+
+- **[📄 Submit a paper](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=add-paper.yml)**: a short form with the section, links, key details, and BibTeX; the maintainers add the entry.
+- **[✏️ Report a correction](https://github.com/GenRender-Hub/Awesome-Generative-Renderers/issues/new?template=correction.yml)**: fix a link, add released code, update a number, or move an entry.
+- **Open a pull request** directly: the [PR template](.github/PULL_REQUEST_TEMPLATE.md) lists the files to touch. Each entry follows this format, with badges in the order arXiv or Paper → Website → Code → BibTeX:
+
+```markdown
+* **ShortName** (2026), *"Full Paper Title"*. [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://project.page) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/OWNER/REPO) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L100-L108)
+```
+
+Additions after the `v1` survey snapshot are marked as community additions on the [Survey Hub](https://genrender-hub.github.io/). The list is maintained by [Xinye Li](https://asdfo123.github.io/) ([xyli@se.cuhk.edu.hk](mailto:xyli@se.cuhk.edu.hk)) and the survey team.
 
 <a href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=GenRender-Hub/Awesome-Generative-Renderers" alt="Contributors" />
