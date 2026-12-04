@@ -1170,6 +1170,30 @@
     },
     {
       "kind": "system",
+      "community": true,
+      "name": "FastCWM",
+      "tier": "T3b",
+      "key": "wu2026fastcwm",
+      "title": "FastCWM: Streaming Code World Models That Learn from Their Own Renders",
+      "authors": "Wu, Hao and Zhang, Fan and Li, Yuqi and Zhao, Yizhou and Tian, Yingli and Pang, Linsey and Mehrotra, Prakhar and Wen, Qingsong and Yang, Ming-Hsuan",
+      "year": "2026",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.01144",
+      "eprint": "2612.01144",
+      "project_url": "",
+      "backbone": "MiniMax-H3 Ref2VA (33B) + Qwen3-Coder-30B-A3B code policy",
+      "upstream": "3D proxy state patches, user edits",
+      "inputs": "Freq.-split depth/semantic/clay proxy, anchor, text",
+      "state_owner": "Code policy (Qwen3-Coder) / World-DSL",
+      "injection": "H3 ref. + freq. split + 4-step DMD",
+      "injection_family": "In-Context / Ref Seq",
+      "training_data": "CARLA, ManiSkill3, BridgeData V2, TartanAir, Code2Worlds-2 clips",
+      "realtime": false,
+      "realtime_note": "No (0.38× real time)",
+      "bibtex": "@article{wu2026fastcwm,\n  author = {Wu, Hao and Zhang, Fan and Li, Yuqi and Zhao, Yizhou and Tian, Yingli and Pang, Linsey and Mehrotra, Prakhar and Wen, Qingsong and Yang, Ming-Hsuan},\n  title = {{FastCWM: Streaming Code World Models That Learn from Their Own Renders}},\n  journal = {arXiv preprint arXiv:2612.01144},\n  year = {2026},\n  eprint = {2612.01144},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.01144}\n}"
+    },
+    {
+      "kind": "system",
       "name": "GameWM",
       "tier": "T3b",
       "key": "he2026gamewm",
@@ -7473,6 +7497,23 @@
       "realtime": false,
       "realtime_note": "No (8-step DMD2)",
       "bibtex": "@article{wang2026lyris,\n  author = {Wang, Chen and Huang, Jiahui and de Lutio, Riccardo and Trevithick, Alex and Chu, Bryan and Ren, Jiawei and Leal-Taix{\\'e}, Laura and Huang, Shengyu and Liu, Lingjie and Turki, Haithem},\n  title = {{Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory}},\n  journal = {arXiv preprint arXiv:2611.31239},\n  year = {2026},\n  eprint = {2611.31239},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.31239}\n}"
+    },
+    {
+      "community": true,
+      "key": "wu2026fastcwm",
+      "name": "FastCWM",
+      "title": "FastCWM: Streaming Code World Models That Learn from Their Own Renders",
+      "authors": "Wu, Hao and Zhang, Fan and Li, Yuqi and Zhao, Yizhou and Tian, Yingli and Pang, Linsey and Mehrotra, Prakhar and Wen, Qingsong and Yang, Ming-Hsuan",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2612.01144",
+      "url": "https://arxiv.org/abs/2612.01144",
+      "project_url": "",
+      "track": "T3b",
+      "summary": "3D proxy state patches, user edits · Freq.-split depth/semantic/clay proxy, anchor, text · H3 ref. + freq. split + 4-step DMD",
+      "realtime": false,
+      "realtime_note": "No (0.38× real time)",
+      "bibtex": "@article{wu2026fastcwm,\n  author = {Wu, Hao and Zhang, Fan and Li, Yuqi and Zhao, Yizhou and Tian, Yingli and Pang, Linsey and Mehrotra, Prakhar and Wen, Qingsong and Yang, Ming-Hsuan},\n  title = {{FastCWM: Streaming Code World Models That Learn from Their Own Renders}},\n  journal = {arXiv preprint arXiv:2612.01144},\n  year = {2026},\n  eprint = {2612.01144},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.01144}\n}"
     }
   ]
 }
