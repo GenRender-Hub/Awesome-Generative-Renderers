@@ -123,7 +123,7 @@
     "code": "https://github.com/Vchitect/VBench"
   },
   "huang2025selfforcing": {
-    "website": "http://self-forcing.github.io/",
+    "website": "https://self-forcing.github.io/",
     "code": "https://github.com/guandeh17/Self-Forcing"
   },
   "huang2025x2video": {
@@ -192,7 +192,8 @@
     "code": "https://github.com/micky-li-hd/VideoCoCo"
   },
   "liang2025diffusionrenderer": {
-    "website": "http://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/"
+    "website": "https://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/",
+    "code": "https://github.com/nv-tlabs/diffusion-renderer"
   },
   "liang2025movieweaver": {
     "website": "https://jeff-liangf.github.io/projects/movieweaver/"
