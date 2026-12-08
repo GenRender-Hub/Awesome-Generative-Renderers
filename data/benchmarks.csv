@@ -29,3 +29,4 @@ WorldMark,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2604.21686,St
 PlayWorld,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2608.13552,Stream,Yes/no rubric,–,171
 StateBench,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2609.03673,Clip,Annotated state,3 types,200
 Visual Shell Game,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2608.30692,Stream,Simulated ball,–,64
+PrevisWorld,Stages 1–3: Construction → Rendering → Final Video,2026,https://arxiv.org/abs/2612.02018,Both + Clip,"Rubrics; proxy; source",3 levels × 3 inputs,205

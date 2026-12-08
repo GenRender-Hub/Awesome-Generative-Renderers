@@ -24,6 +24,7 @@
 
 ## 🔥 News
 
+- **[2026.12.08]** Added **PrevisWorld** as a post-v1 community addition, in a new [§5.4](#54-across-stages-from-specification-construction-to-final-video) for benchmarks that score all three pipeline stages on the same tasks.
 - **[2026.12.04]** Linked the official code of 56 entries, and added **FastCWM** and **Lyris** as post-v1 community additions.
 - **[2026.12.03]** Added **TRON** as a post-v1 community addition. The survey now has a [🤗 Hugging Face paper page](https://huggingface.co/papers/2612.02428).
 - **[2026.12.02]** 🎉 The survey is out on [arXiv](https://arxiv.org/abs/2612.02428): 82 pages, 72 compared systems, and 347 references, with an interactive [Survey Hub](https://genrender-hub.github.io/) for browsing and filtering them.
@@ -38,7 +39,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 3 post-v1 | **18** | **30** | **347** + 3 post-v1 |
+| **54** + 3 post-v1 | **18** | **30** + 1 post-v1 | **347** + 4 post-v1 |
 
 </div>
 
@@ -79,6 +80,7 @@ Cross-cutting parts cover streaming infrastructure ([§4](#4-streaming-distillat
   - [5.1 Stage 1: Specification Construction](#51-stage-1-specification-construction)
   - [5.2 Stage 2: Specification Rendering](#52-stage-2-specification-rendering)
   - [5.3 Stage 3: Final Video & Interactive World Models](#53-stage-3-final-video--interactive-world-models)
+  - [5.4 Across Stages: From Specification Construction to Final Video](#54-across-stages-from-specification-construction-to-final-video)
 - 🔀 [6. Contrasting Paradigms](#6-contrasting-paradigms)
   - [6.1 Implicit End-to-End Video World Models](#61-implicit-end-to-end-video-world-models)
   - [6.2 Code-Native Video & Procedural 3D Worlds](#62-code-native-video--procedural-3d-worlds)
@@ -274,6 +276,12 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 * **PlayWorld** (2026), *"PlayWorld: Benchmarking World Models with Agent Players over Long-Horizon Objectives"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.13552-b31b1b.svg)](https://arxiv.org/abs/2608.13552) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://kxding.github.io/project/PlayWorld/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/kxding/PlayWorld) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2994-L3002)
 * **StateBench** (2026), *"Do Video Generators Track the World Across Segments? A Benchmark and Method for World-State Reasoning in Video Continuation"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.03673-b31b1b.svg)](https://arxiv.org/abs/2609.03673) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/AMAP-ML/StateAgent) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3004-L3012)
 * **Visual Shell Game** (2026), *"Can Video World Models Track Unobserved World States?"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.30692-b31b1b.svg)](https://arxiv.org/abs/2608.30692) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://joonghyuk.com/stateful-vwm-web/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3014-L3022)
+
+### 5.4 Across Stages: From Specification Construction to Final Video
+
+Benchmarks that score the specification, its rendering, and the final video on the same tasks, so a failure in the final video can be traced to the stage that caused it.
+
+* **PrevisWorld** (2026), *"PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.02018-b31b1b.svg)](https://arxiv.org/abs/2612.02018) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://previsworld.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/PrevisWorld/PrevisWorld) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3461-L3469)
 
 ---
 

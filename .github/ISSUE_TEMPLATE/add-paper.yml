@@ -27,6 +27,7 @@ body:
         - "5.1 Benchmark · Stage 1: Specification Construction"
         - "5.2 Benchmark · Stage 2: Specification Rendering"
         - "5.3 Benchmark · Stage 3: Final Video & Interactive World Models"
+        - "5.4 Benchmark · Across Stages: From Specification Construction to Final Video"
         - "6.1 Contrasting · Implicit End-to-End Video World Models"
         - "6.2 Contrasting · Code-Native Video & Procedural 3D Worlds"
         - "7 Related Surveys & Roadmaps"

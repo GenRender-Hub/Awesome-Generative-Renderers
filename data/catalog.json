@@ -2,7 +2,7 @@
   "meta": {
     "title": "Video Models as Generative Renderers",
     "subtitle": "Foundations, Interfaces, Systems, and Beyond",
-    "updated": "2026-12-04",
+    "updated": "2026-12-08",
     "contact": "xyli@se.cuhk.edu.hk",
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
@@ -2256,6 +2256,24 @@
       "breakdown": "–",
       "cases": "64",
       "bibtex": "@misc{shin2026unobservedstate,\n  author = {Shin, Joonghyuk and Hong, Yicong and Park, Jaesik and Huang, Xun},\n  title = {{Can Video World Models Track Unobserved World States?}},\n  howpublished = {arXiv preprint arXiv:2608.30692},\n  year = {2026},\n  eprint = {2608.30692},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2608.30692}\n}"
+    },
+    {
+      "kind": "benchmark",
+      "community": true,
+      "name": "PrevisWorld",
+      "tier": "Benchmark",
+      "stage": "Stages 1–3: Construction → Rendering → Final Video",
+      "key": "jiang2026previsworld",
+      "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+      "authors": "Jiang, Chenxing and Yang, Zihao and Li, Zhaohai and Fang, Xinyu and Liu, Shifeng and Jiang, Songtao and Liu, Shuming and Zhou, Xin and Zhao, Zongchuang and Nie, Zichao and Song, Sibo and Zhao, Sirui and Zhang, Bang and Zeng, Yawen and Zhang, Shaofeng and Liu, Dayiheng and Huang, Fei and Cheng, Yu and Zheng, Bo and Zhu, Xiaoyong and Peng, Houwen and Yang, Zhibo",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.02018",
+      "eprint": "2612.02018",
+      "output_type": "Both + Clip",
+      "reference": "Rubrics; proxy; source",
+      "breakdown": "3 levels × 3 inputs",
+      "cases": "205",
+      "bibtex": "@article{jiang2026previsworld,\n  author = {Jiang, Chenxing and Yang, Zihao and Li, Zhaohai and Fang, Xinyu and Liu, Shifeng and Jiang, Songtao and Liu, Shuming and Zhou, Xin and Zhao, Zongchuang and Nie, Zichao and Song, Sibo and Zhao, Sirui and Zhang, Bang and Zeng, Yawen and Zhang, Shaofeng and Liu, Dayiheng and Huang, Fei and Cheng, Yu and Zheng, Bo and Zhu, Xiaoyong and Peng, Houwen and Yang, Zhibo},\n  title = {{PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization}},\n  journal = {arXiv preprint arXiv:2612.02018},\n  year = {2026},\n  eprint = {2612.02018},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.02018}\n}"
     }
   ],
   "papers": [
@@ -7514,6 +7532,23 @@
       "realtime": false,
       "realtime_note": "No (0.38× real time)",
       "bibtex": "@article{wu2026fastcwm,\n  author = {Wu, Hao and Zhang, Fan and Li, Yuqi and Zhao, Yizhou and Tian, Yingli and Pang, Linsey and Mehrotra, Prakhar and Wen, Qingsong and Yang, Ming-Hsuan},\n  title = {{FastCWM: Streaming Code World Models That Learn from Their Own Renders}},\n  journal = {arXiv preprint arXiv:2612.01144},\n  year = {2026},\n  eprint = {2612.01144},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.01144}\n}"
+    },
+    {
+      "community": true,
+      "key": "jiang2026previsworld",
+      "name": "PrevisWorld",
+      "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+      "authors": "Jiang, Chenxing and Yang, Zihao and Li, Zhaohai and Fang, Xinyu and Liu, Shifeng and Jiang, Songtao and Liu, Shuming and Zhou, Xin and Zhao, Zongchuang and Nie, Zichao and Song, Sibo and Zhao, Sirui and Zhang, Bang and Zeng, Yawen and Zhang, Shaofeng and Liu, Dayiheng and Huang, Fei and Cheng, Yu and Zheng, Bo and Zhu, Xiaoyong and Peng, Houwen and Yang, Zhibo",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2612.02018",
+      "url": "https://arxiv.org/abs/2612.02018",
+      "project_url": "https://previsworld.github.io/",
+      "track": "Benchmark",
+      "summary": "Stages 1–3: Construction → Rendering → Final Video · Rubrics; proxy; source · 3 levels × 3 inputs",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@article{jiang2026previsworld,\n  author = {Jiang, Chenxing and Yang, Zihao and Li, Zhaohai and Fang, Xinyu and Liu, Shifeng and Jiang, Songtao and Liu, Shuming and Zhou, Xin and Zhao, Zongchuang and Nie, Zichao and Song, Sibo and Zhao, Sirui and Zhang, Bang and Zeng, Yawen and Zhang, Shaofeng and Liu, Dayiheng and Huang, Fei and Cheng, Yu and Zheng, Bo and Zhu, Xiaoyong and Peng, Houwen and Yang, Zhibo},\n  title = {{PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization}},\n  journal = {arXiv preprint arXiv:2612.02018},\n  year = {2026},\n  eprint = {2612.02018},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.02018}\n}"
     }
   ]
 }
