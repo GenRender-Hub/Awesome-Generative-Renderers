@@ -93,6 +93,10 @@
     "website": "https://gonzalognogales.github.io/coarse2real/",
     "code": "https://github.com/GonzaloGNogales/coarse2real"
   },
+  "gong2026proxyverse": {
+    "website": "https://garfield-kh.github.io/ProxyVerse-15K/",
+    "code": "https://github.com/Garfield-kh/ProxyVerse-15K"
+  },
   "gu2025das": {
     "website": "https://igl-hkust.github.io/das/",
     "code": "https://github.com/IGL-HKUST/DiffusionAsShader"
@@ -133,6 +137,7 @@
     "code": "https://github.com/YinmingHuang/Awesome-agentic-visual-generation-model"
   },
   "huang2026edenlive": {
+    "website": "https://vast-eden.ai/?p=edenlive",
     "code": "https://github.com/VAST-AI-Research/EdenLive"
   },
   "huang2026gwr": {
@@ -158,6 +163,10 @@
   "jain2026rigidbench": {
     "code": "https://github.com/swarnim-j/RigidBench"
   },
+  "ji2026codev": {
+    "website": "https://codev-project.github.io/",
+    "code": "https://github.com/robingg1/CodeV"
+  },
   "jiang2025omnihuman15": {
     "website": "https://omnihuman-lab.github.io/v1_5/"
   },
@@ -176,6 +185,15 @@
     "website": "https://worldbench.github.io/survey",
     "code": "https://github.com/worldbench/awesome-3d-4d-world-models"
   },
+  "kwak2026driveblox": {
+    "website": "https://minseop-kwak.github.io/DriveBlox/"
+  },
+  "kwan2026claybench": {
+    "website": "https://mrakas.github.io/claybench"
+  },
+  "le2026memcwm": {
+    "website": "https://leduy99.github.io/MemCWM/"
+  },
   "lee2026dexplicit": {
     "website": "https://dexplicit.github.io",
     "code": "https://github.com/Abecid/DeXplicit"
@@ -191,6 +209,10 @@
   },
   "li2026omnivbench": {
     "code": "https://github.com/wxliii/OmniVBench"
+  },
+  "li2026physvideo": {
+    "website": "https://lixin.ai/PhysVideo/",
+    "code": "https://github.com/LiXin97/PhysVideo"
   },
   "li2026videococo": {
     "code": "https://github.com/micky-li-hd/VideoCoCo"
@@ -252,6 +274,14 @@
   },
   "lu2026streamrender": {
     "website": "https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/"
+  },
+  "luo2026mundo": {
+    "website": "https://mundo-world-model.github.io/",
+    "code": "https://github.com/Luo-Yihang/Mundo"
+  },
+  "luo2026worldrender": {
+    "website": "https://luocfprime.github.io/WorldRender/",
+    "code": "https://github.com/TencentARC/WorldRender"
   },
   "ma2025controllablesurvey": {
     "code": "https://github.com/mayuelala/Awesome-Controllable-Video-Generation"
@@ -384,6 +414,10 @@
   },
   "ying2026wbench": {
     "website": "https://meituan-longcat.github.io/WBench/",
+    "code": "https://github.com/meituan-longcat/WBench"
+  },
+  "ying2026wbenchlong": {
+    "website": "https://meituan-longcat.github.io/WBench/long/",
     "code": "https://github.com/meituan-longcat/WBench"
   },
   "yu2026meshaxiom": {
