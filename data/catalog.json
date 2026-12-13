@@ -2,7 +2,7 @@
   "meta": {
     "title": "Video Models as Generative Renderers",
     "subtitle": "Foundations, Interfaces, Systems, and Beyond",
-    "updated": "2026-12-09",
+    "updated": "2026-12-13",
     "contact": "xyli@se.cuhk.edu.hk",
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
@@ -757,6 +757,30 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@article{luo2026mundo,\n  author = {Luo, Yihang and Xu, Zunnan and Zhou, Shangchen and Lan, Yushi and Liao, Kang and Gong, Zerui and Wu, Xiao-Ming and Tao, Qingyi and Wu, Zhonghua and Jin, Bixuan and Wang, Fei and Hou, Zhi and Wang, Xiaogang and Pan, Xingang and Loy, Chen Change},\n  title = {{Mundo: Towards Customizable World Models}},\n  journal = {arXiv preprint arXiv:2611.37932},\n  year = {2026},\n  eprint = {2611.37932},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.37932}\n}"
+    },
+    {
+      "kind": "system",
+      "community": true,
+      "name": "Atlas-3D",
+      "tier": "T3a",
+      "key": "atlas2026atlas",
+      "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+      "authors": "{Atlas Team} and Park, Keunhong and Johnson, Justin and Mildenhall, Ben and Bhamidipati, Panini and Bunk, Jason and Chen, Minhao and Chen, Zeyi and Cheng, Jen-Hao and Desai, Karan and El Banani, Mohamed and Garg, Raghav and Gupta, Nikunj and Lin, Winnie and Liu, Baqiao and Miller, Bailey and Qian, Eryn and Schwarz, Katja and Somepalli, Gowthami and Wendler, Chris and Wu, Chao-Yuan and Ye, Chongjie and Zhang, Hao and Zhuang, Bingbing and Chao, Daniel and Hira, Mukesh and Hua, Yi and Kim, Eunjae and Koerner-Safrata, Neilson and Lorentzon, Oscar and Sagar, Anushka and Sarwar, Joned and Sivaraj, Madhumitha and Sivaraman, Vibhaa and Sundquist, Andreas and Teed, Zach and Tian, David and van der Westhuizen, Jos and Zhang, Yunhua and Zhou, Yufeng and Casado, Martin and Duisterhof, Bardienus and Lewis, Sheldon and Mcneilly, Alexander and Pantera, David and Fei-Fei, Li",
+      "year": "2026",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.12474",
+      "eprint": "2612.12474",
+      "project_url": "https://worldlabs.ai/blog/atlas-paper",
+      "backbone": "Atlas 14B AR diffusion (FLUX.2 VAE, Qwen3-4B text), 8-step distilled",
+      "upstream": "Scene geometry, layout, camera",
+      "inputs": "Posed depth maps, text, optional posed RGB",
+      "state_owner": "Posed depth of a 3D scene or blockout",
+      "injection": "Depth view tokens in block-causal AR sequence",
+      "injection_family": "In-Context / Ref Seq",
+      "training_data": "~800k real + synthetic posed depth sequences (post-training)",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@article{atlas2026atlas,\n  author = {{Atlas Team} and Park, Keunhong and Johnson, Justin and Mildenhall, Ben and Bhamidipati, Panini and Bunk, Jason and Chen, Minhao and Chen, Zeyi and Cheng, Jen-Hao and Desai, Karan and El Banani, Mohamed and Garg, Raghav and Gupta, Nikunj and Lin, Winnie and Liu, Baqiao and Miller, Bailey and Qian, Eryn and Schwarz, Katja and Somepalli, Gowthami and Wendler, Chris and Wu, Chao-Yuan and Ye, Chongjie and Zhang, Hao and Zhuang, Bingbing and Chao, Daniel and Hira, Mukesh and Hua, Yi and Kim, Eunjae and Koerner-Safrata, Neilson and Lorentzon, Oscar and Sagar, Anushka and Sarwar, Joned and Sivaraj, Madhumitha and Sivaraman, Vibhaa and Sundquist, Andreas and Teed, Zach and Tian, David and van der Westhuizen, Jos and Zhang, Yunhua and Zhou, Yufeng and Casado, Martin and Duisterhof, Bardienus and Lewis, Sheldon and Mcneilly, Alexander and Pantera, David and Fei-Fei, Li},\n  title = {{Atlas: Autoregressive View Synthesis from Reconstruction to Generation}},\n  journal = {arXiv preprint arXiv:2612.12474},\n  year = {2026},\n  eprint = {2612.12474},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.12474}\n}"
     },
     {
       "kind": "system",
@@ -7860,6 +7884,23 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@article{kwan2026claybench,\n  author = {Kwan, Hohin and Kong, Xianghao and Yang, Songlin and Yang, Xuyi and Zhang, Zeyu and Zhang, Lvmin and Rao, Anyi},\n  title = {{ClayBench: Evaluating Text-to-Clay-to-Video Generation}},\n  journal = {arXiv preprint arXiv:2611.40848},\n  year = {2026},\n  eprint = {2611.40848},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.40848}\n}"
+    },
+    {
+      "community": true,
+      "key": "atlas2026atlas",
+      "name": "Atlas-3D",
+      "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+      "authors": "{Atlas Team} and Park, Keunhong and Johnson, Justin and Mildenhall, Ben and Bhamidipati, Panini and Bunk, Jason and Chen, Minhao and Chen, Zeyi and Cheng, Jen-Hao and Desai, Karan and El Banani, Mohamed and Garg, Raghav and Gupta, Nikunj and Lin, Winnie and Liu, Baqiao and Miller, Bailey and Qian, Eryn and Schwarz, Katja and Somepalli, Gowthami and Wendler, Chris and Wu, Chao-Yuan and Ye, Chongjie and Zhang, Hao and Zhuang, Bingbing and Chao, Daniel and Hira, Mukesh and Hua, Yi and Kim, Eunjae and Koerner-Safrata, Neilson and Lorentzon, Oscar and Sagar, Anushka and Sarwar, Joned and Sivaraj, Madhumitha and Sivaraman, Vibhaa and Sundquist, Andreas and Teed, Zach and Tian, David and van der Westhuizen, Jos and Zhang, Yunhua and Zhou, Yufeng and Casado, Martin and Duisterhof, Bardienus and Lewis, Sheldon and Mcneilly, Alexander and Pantera, David and Fei-Fei, Li",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2612.12474",
+      "url": "https://arxiv.org/abs/2612.12474",
+      "project_url": "https://worldlabs.ai/blog/atlas-paper",
+      "track": "T3a",
+      "summary": "Scene geometry, layout, camera · Posed depth maps, text, optional posed RGB · Depth view tokens in block-causal AR sequence",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@article{atlas2026atlas,\n  author = {{Atlas Team} and Park, Keunhong and Johnson, Justin and Mildenhall, Ben and Bhamidipati, Panini and Bunk, Jason and Chen, Minhao and Chen, Zeyi and Cheng, Jen-Hao and Desai, Karan and El Banani, Mohamed and Garg, Raghav and Gupta, Nikunj and Lin, Winnie and Liu, Baqiao and Miller, Bailey and Qian, Eryn and Schwarz, Katja and Somepalli, Gowthami and Wendler, Chris and Wu, Chao-Yuan and Ye, Chongjie and Zhang, Hao and Zhuang, Bingbing and Chao, Daniel and Hira, Mukesh and Hua, Yi and Kim, Eunjae and Koerner-Safrata, Neilson and Lorentzon, Oscar and Sagar, Anushka and Sarwar, Joned and Sivaraj, Madhumitha and Sivaraman, Vibhaa and Sundquist, Andreas and Teed, Zach and Tian, David and van der Westhuizen, Jos and Zhang, Yunhua and Zhou, Yufeng and Casado, Martin and Duisterhof, Bardienus and Lewis, Sheldon and Mcneilly, Alexander and Pantera, David and Fei-Fei, Li},\n  title = {{Atlas: Autoregressive View Synthesis from Reconstruction to Generation}},\n  journal = {arXiv preprint arXiv:2612.12474},\n  year = {2026},\n  eprint = {2612.12474},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.12474}\n}"
     }
   ]
 }

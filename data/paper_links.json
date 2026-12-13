@@ -1,4 +1,7 @@
 {
+  "atlas2026atlas": {
+    "website": "https://worldlabs.ai/blog/atlas-paper"
+  },
   "beisswenger2025framediffuser": {
     "website": "https://framediffuser.jdihlmann.com/",
     "code": "https://github.com/cgtuebingen/FrameDiffuser"

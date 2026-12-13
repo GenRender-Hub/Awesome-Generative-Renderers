@@ -24,6 +24,7 @@
 
 ## 🔥 News
 
+- **[2026.12.13]** Added **Atlas-3D** (World Labs) as a post-v1 community addition: it renders consistent views from posed depth maps of a 3D scene or blockout.
 - **[2026.12.09]** Added **CodeV**, **DriveBlox**, **Mundo**, **PhysVideo** and **MemCWM** as post-v1 community additions, with the benchmarks **WorldRender**, **WBench-Long** and **ClayBench**. EdenLive and ProxyVerse-15K now link to their arXiv versions.
 - **[2026.12.08]** Added **PrevisWorld** as a post-v1 community addition, in a new [§5.4](#54-across-stages-from-specification-construction-to-final-video) for benchmarks that score all three pipeline stages on the same tasks.
 - **[2026.12.04]** Linked the official code of 56 entries, and added **FastCWM** and **Lyris** as post-v1 community additions.
@@ -40,7 +41,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 8 post-v1 | **18** | **30** + 4 post-v1 | **347** + 12 post-v1 |
+| **54** + 9 post-v1 | **18** | **30** + 4 post-v1 | **347** + 13 post-v1 |
 
 </div>
 
@@ -155,6 +156,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 ### 2.2 G-Buffers, Intrinsic Rendering & 4D Scaffolds
 
+* **Atlas-3D** (2026), *"Atlas: Autoregressive View Synthesis from Reconstruction to Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.12474-b31b1b.svg)](https://arxiv.org/abs/2612.12474) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://worldlabs.ai/blog/atlas-paper) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3553-L3561)
 * **DiffusionRenderer** (2025), *"DiffusionRenderer: Neural Inverse and Forward Rendering with Video Diffusion Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2501.18590-b31b1b.svg)](https://arxiv.org/abs/2501.18590) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/nv-tlabs/diffusion-renderer) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L641-L649)
 * **Diffusion as Shader** (2025), *"Diffusion as Shader: 3D-aware Video Diffusion for Versatile Video Generation Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2501.03847-b31b1b.svg)](https://arxiv.org/abs/2501.03847) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://igl-hkust.github.io/das/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/IGL-HKUST/DiffusionAsShader) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L631-L639)
 * **DAR** (2026), *"Video Models as Native 4D Renderers: World-Grounded Conditioning from Animated Mesh"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.00094-b31b1b.svg)](https://arxiv.org/abs/2608.00094) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L10-L18)
