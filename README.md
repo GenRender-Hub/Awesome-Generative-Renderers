@@ -24,6 +24,7 @@
 
 ## 🔥 News
 
+- **[2026.12.14]** Added **Vidu S3-Game**, **Onto**, **Program2Video**, **Object Anchor** and **WorldBind** as post-v1 community additions.
 - **[2026.12.13]** Added **Atlas-3D** (World Labs) as a post-v1 community addition: it renders consistent views from posed depth maps of a 3D scene or blockout.
 - **[2026.12.09]** Added **CodeV**, **DriveBlox**, **Mundo**, **PhysVideo** and **MemCWM** as post-v1 community additions, with the benchmarks **WorldRender**, **WBench-Long** and **ClayBench**. EdenLive and ProxyVerse-15K now link to their arXiv versions.
 - **[2026.12.08]** Added **PrevisWorld** as a post-v1 community addition, in a new [§5.4](#54-across-stages-from-specification-construction-to-final-video) for benchmarks that score all three pipeline stages on the same tasks.
@@ -41,7 +42,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 9 post-v1 | **18** | **30** + 4 post-v1 | **347** + 13 post-v1 |
+| **54** + 14 post-v1 | **18** | **30** + 4 post-v1 | **347** + 18 post-v1 |
 
 </div>
 
@@ -114,6 +115,7 @@ Systems where externally constructed structure streams chunk by chunk or updates
 
 ### 1.2 Coding Agents & Executable Rule Harnesses
 
+* **Vidu S3-Game** (2026), *"Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.05429-b31b1b.svg)](https://arxiv.org/abs/2612.05429) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://vidu.com/vidu-stream) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/shengshu-ai/Vidu-S3) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3563-L3571)
 * **MemCWM** (2026), *"MemCWM: Memory for Revisits in Code World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.06486-b31b1b.svg)](https://arxiv.org/abs/2612.06486) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://leduy99.github.io/MemCWM/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3513-L3521)
 * **FastCWM** (2026), *"FastCWM: Streaming Code World Models That Learn from Their Own Renders"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.01144-b31b1b.svg)](https://arxiv.org/abs/2612.01144) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3453-L3461)
 * **Wizard** (2026), *"Wizard: Manipulate Any World in Real Time via Agentic Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.40339-b31b1b.svg)](https://arxiv.org/abs/2610.40339) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://wyzardwu.github.io/wizard/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/YeyingLab/Wizard) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L947-L955)
@@ -128,6 +130,7 @@ Systems where externally constructed structure streams chunk by chunk or updates
 
 ### 1.3 Explicit 3D State & Learned-State Renderers
 
+* **Onto** (2026), *"Being Before Seeing: Persistent Video Worlds on Geometric Scaffolds"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.07009-b31b1b.svg)](https://arxiv.org/abs/2612.07009) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://yihua7.github.io/OnTo-website/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3573-L3581)
 * **Lyris** (2026), *"Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.31239-b31b1b.svg)](https://arxiv.org/abs/2611.31239) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://research.nvidia.com/labs/sil/projects/lyris/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3443-L3451)
 * **GSExplorer** (2026), *"GSExplorer: Interactive World Generation with a Persistent 3D Gaussian World State"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.01543-b31b1b.svg)](https://arxiv.org/abs/2611.01543) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L996-L1004)
 * **UniWorld** (2026), *"UniWorld: A Unified World Model for Real-Time Visual World Simulation"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.32381-b31b1b.svg)](https://arxiv.org/abs/2610.32381) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://zephipage.github.io/UniWorld) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2360-L2368)
@@ -143,6 +146,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 ### 2.1 Executable Code & Programmable Proxies
 
+* **Program2Video** (2026), *"Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.13678-b31b1b.svg)](https://arxiv.org/abs/2612.13678) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://program2video.github.io/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3583-L3591)
 * **CodeV** (2026), *"CodeV: Taming Video Generation via Agentic Coding"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.07890-b31b1b.svg)](https://arxiv.org/abs/2612.07890) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://codev-project.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/robingg1/CodeV) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3473-L3481)
 * **DriveBlox** (2026), *"DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.04169-b31b1b.svg)](https://arxiv.org/abs/2612.04169) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://minseop-kwak.github.io/DriveBlox/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3483-L3491)
 * **Code World Model** (2026), *"Code World Model: Coding Agent as World Brain"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.25927-b31b1b.svg)](https://arxiv.org/abs/2608.25927) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://buaacyw.github.io/cwm/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/buaacyw/code-world-model) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L20-L28)
@@ -156,6 +160,8 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 ### 2.2 G-Buffers, Intrinsic Rendering & 4D Scaffolds
 
+* **Object Anchor** (2026), *"Object Anchor: Scaling Instance-Centric Generative Video Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.14777-b31b1b.svg)](https://arxiv.org/abs/2612.14777) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://genuxtech.com/research/object-anchor/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3593-L3601)
+* **WorldBind** (2026), *"WorldBind: Explicit Correspondence Makes 4D Composition Easy"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.11686-b31b1b.svg)](https://arxiv.org/abs/2612.11686) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://worldbind.github.io/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3603-L3611)
 * **Atlas-3D** (2026), *"Atlas: Autoregressive View Synthesis from Reconstruction to Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.12474-b31b1b.svg)](https://arxiv.org/abs/2612.12474) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://worldlabs.ai/blog/atlas-paper) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3553-L3561)
 * **DiffusionRenderer** (2025), *"DiffusionRenderer: Neural Inverse and Forward Rendering with Video Diffusion Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2501.18590-b31b1b.svg)](https://arxiv.org/abs/2501.18590) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/nv-tlabs/diffusion-renderer) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L641-L649)
 * **Diffusion as Shader** (2025), *"Diffusion as Shader: 3D-aware Video Diffusion for Versatile Video Generation Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2501.03847-b31b1b.svg)](https://arxiv.org/abs/2501.03847) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://igl-hkust.github.io/das/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/IGL-HKUST/DiffusionAsShader) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L631-L639)

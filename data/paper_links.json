@@ -67,6 +67,9 @@
     "website": "https://haoyi-duan.github.io/WorldScore/",
     "code": "https://github.com/haoyi-duan/WorldScore"
   },
+  "dutt2026program2video": {
+    "website": "https://program2video.github.io/"
+  },
   "fan2026harness": {
     "website": "https://agentic-videogen.github.io/",
     "code": "https://github.com/agentic-videogen/awesome-agentic-videogen"
@@ -146,6 +149,9 @@
   "huang2026gwr": {
     "website": "https://alaya-studio.github.io/renderer/",
     "code": "https://github.com/AlayaLab/AlayaRenderer"
+  },
+  "huang2026onto": {
+    "website": "https://yihua7.github.io/OnTo-website/"
   },
   "huang2026prowbench": {
     "website": "https://alaya-lab.github.io/PROWBench",
@@ -291,6 +297,9 @@
   },
   "ma2026closingloop": {
     "website": "https://wenchao-m.github.io/ClosetheLoop.github.io/"
+  },
+  "ma2026objectanchor": {
+    "website": "https://genuxtech.com/research/object-anchor/"
   },
   "mao2026lynnreal": {
     "code": "https://github.com/LynnReal-AI/LynnReal-Omni"
@@ -451,6 +460,13 @@
   },
   "zhang2026uniworld": {
     "website": "https://zephipage.github.io/UniWorld"
+  },
+  "zhang2026vidus3": {
+    "website": "https://vidu.com/vidu-stream",
+    "code": "https://github.com/shengshu-ai/Vidu-S3"
+  },
+  "zhang2026worldbind": {
+    "website": "https://worldbind.github.io/"
   },
   "zheng2025vbench2": {
     "website": "https://vchitect.github.io/VBench-2.0-project/",
