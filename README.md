@@ -42,7 +42,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 14 post-v1 | **18** | **30** + 4 post-v1 | **347** + 18 post-v1 |
+| **54** + 14 post-v1 | **18** | **30** + 4 post-v1 | **347** + 19 post-v1 |
 
 </div>
 

@@ -12,6 +12,10 @@
   "bugliarello2026wyd": {
     "code": "https://github.com/google-deepmind/wyd-benchmark"
   },
+  "burgert2025gowiththeflow": {
+    "website": "https://eyeline-labs.github.io/Go-with-the-Flow/",
+    "code": "https://github.com/Eyeline-Labs/Go-with-the-Flow"
+  },
   "chan2026statefulharness": {
     "code": "https://github.com/Zhangyr2022/StateWorldModel"
   },

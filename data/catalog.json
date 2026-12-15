@@ -2,7 +2,7 @@
   "meta": {
     "title": "Video Models as Generative Renderers",
     "subtitle": "Foundations, Interfaces, Systems, and Beyond",
-    "updated": "2026-12-14",
+    "updated": "2026-12-15",
     "contact": "xyli@se.cuhk.edu.hk",
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
@@ -8106,6 +8106,23 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@article{zhang2026worldbind,\n  author = {Zhang, Jiahan and Liu, Shaoteng and Wang, Tianyu and Ge, Chongjian and Kim, Soo Ye and Li, Yijun and Zhou, Yuqian and Zhang, Zhifei and Li, Haodong and Lin, Zhe and Bhattad, Anand},\n  title = {{WorldBind: Explicit Correspondence Makes 4D Composition Easy}},\n  journal = {arXiv preprint arXiv:2612.11686},\n  year = {2026},\n  eprint = {2612.11686},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.11686}\n}"
+    },
+    {
+      "community": true,
+      "key": "burgert2025gowiththeflow",
+      "name": "Go-with-the-Flow",
+      "title": "Go-with-the-Flow: Motion-Controllable Video Diffusion Models Using Real-Time Warped Noise",
+      "authors": "Burgert, Ryan and Xu, Yuancheng and Xian, Wenqi and Pilarski, Oliver and Clausen, Pascal and He, Mingming and Ma, Li and Deng, Yitong and Li, Lingxiao and Mousavi, Mohsen and Ryoo, Michael and Debevec, Paul and Yu, Ning",
+      "year": "2025",
+      "venue": "CVPR 2025",
+      "eprint": "2501.08331",
+      "url": "https://arxiv.org/abs/2501.08331",
+      "project_url": "https://eyeline-labs.github.io/Go-with-the-Flow/",
+      "track": "Foundations & Context",
+      "summary": "Optical flow from user-defined paths or a driving video warps the initial noise to guide object and camera motion. The reported real-time speed applies to noise warping.",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@inproceedings{burgert2025gowiththeflow,\n  author = {Burgert, Ryan and Xu, Yuancheng and Xian, Wenqi and Pilarski, Oliver and Clausen, Pascal and He, Mingming and Ma, Li and Deng, Yitong and Li, Lingxiao and Mousavi, Mohsen and Ryoo, Michael and Debevec, Paul and Yu, Ning},\n  title = {{Go-with-the-Flow: Motion-Controllable Video Diffusion Models Using Real-Time Warped Noise}},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year = {2025},\n  pages = {13--23},\n  eprint = {2501.08331},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2501.08331}\n}"
     }
   ]
 }
