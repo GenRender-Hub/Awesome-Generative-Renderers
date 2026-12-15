@@ -856,6 +856,30 @@
     },
     {
       "kind": "system",
+      "community": true,
+      "name": "AI3D Render",
+      "tier": "T3a",
+      "key": "chang2025ai3drender",
+      "title": "AI3D Co-Create with AI3D Render",
+      "authors": "Chang, Yosun and Gold, Michael and Chang, Caramel @corgi.cam",
+      "year": "2025",
+      "date": "2025-08",
+      "url": "https://doi.org/10.1145/3721260.3733979",
+      "eprint": "",
+      "project_url": "",
+      "backbone": "CogVideoX",
+      "upstream": "3D layout, object animation and camera path",
+      "inputs": "First frame and noise warped by optical flow from a rough 3D animation",
+      "state_owner": "User-authored 3D scene and camera",
+      "injection": "Go-with-the-Flow noise initialization",
+      "injection_family": "Other / Undisclosed",
+      "training_data": "No additional training reported",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@inproceedings{chang2025ai3drender,\n  author = {Chang, Yosun and Gold, Michael and Chang, Caramel @corgi.cam},\n  title = {{AI3D Co-Create with AI3D Render}},\n  booktitle = {Proceedings of the Special Interest Group on Computer Graphics and Interactive Techniques Conference Appy Hour},\n  year = {2025},\n  pages = {1--3},\n  doi = {10.1145/3721260.3733979},\n  url = {https://doi.org/10.1145/3721260.3733979}\n}"
+    },
+    {
+      "kind": "system",
       "name": "FrameDiffuser",
       "tier": "T3b",
       "key": "beisswenger2025framediffuser",
@@ -8123,6 +8147,23 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@inproceedings{burgert2025gowiththeflow,\n  author = {Burgert, Ryan and Xu, Yuancheng and Xian, Wenqi and Pilarski, Oliver and Clausen, Pascal and He, Mingming and Ma, Li and Deng, Yitong and Li, Lingxiao and Mousavi, Mohsen and Ryoo, Michael and Debevec, Paul and Yu, Ning},\n  title = {{Go-with-the-Flow: Motion-Controllable Video Diffusion Models Using Real-Time Warped Noise}},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year = {2025},\n  pages = {13--23},\n  eprint = {2501.08331},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2501.08331}\n}"
+    },
+    {
+      "community": true,
+      "key": "chang2025ai3drender",
+      "name": "AI3D Render",
+      "title": "AI3D Co-Create with AI3D Render",
+      "authors": "Chang, Yosun and Gold, Michael and Chang, Caramel @corgi.cam",
+      "year": "2025",
+      "venue": "ACM SIGGRAPH 2025 Appy Hour",
+      "eprint": "",
+      "url": "https://doi.org/10.1145/3721260.3733979",
+      "project_url": "",
+      "track": "T3a",
+      "summary": "3D layout, object animation and camera path · First frame and noise warped by optical flow from a rough 3D animation · Go-with-the-Flow noise initialization",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@inproceedings{chang2025ai3drender,\n  author = {Chang, Yosun and Gold, Michael and Chang, Caramel @corgi.cam},\n  title = {{AI3D Co-Create with AI3D Render}},\n  booktitle = {Proceedings of the Special Interest Group on Computer Graphics and Interactive Techniques Conference Appy Hour},\n  year = {2025},\n  pages = {1--3},\n  doi = {10.1145/3721260.3733979},\n  url = {https://doi.org/10.1145/3721260.3733979}\n}"
     }
   ]
 }

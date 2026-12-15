@@ -24,6 +24,7 @@
 
 ## 🔥 News
 
+- **[2026.12.15]** Added **AI3D Render** to [§2.3](#23-simulators-physics--coarse-to-real-proxies). It uses [Go-with-the-Flow](https://arxiv.org/abs/2501.08331) to guide video generation with motion from a rough 3D animation.
 - **[2026.12.14]** Added **Vidu S3-Game**, **Onto**, **Program2Video**, **Object Anchor** and **WorldBind** as post-v1 community additions.
 - **[2026.12.13]** Added **Atlas-3D** (World Labs) as a post-v1 community addition: it renders consistent views from posed depth maps of a 3D scene or blockout.
 - **[2026.12.09]** Added **CodeV**, **DriveBlox**, **Mundo**, **PhysVideo** and **MemCWM** as post-v1 community additions, with the benchmarks **WorldRender**, **WBench-Long** and **ClayBench**. EdenLive and ProxyVerse-15K now link to their arXiv versions.
@@ -42,7 +43,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 14 post-v1 | **18** | **30** + 4 post-v1 | **347** + 19 post-v1 |
+| **54** + 15 post-v1 | **18** | **30** + 4 post-v1 | **347** + 20 post-v1 |
 
 </div>
 
@@ -179,6 +180,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 * **PhysVideo** (2026), *"Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.03471-b31b1b.svg)](https://arxiv.org/abs/2612.03471) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://lixin.ai/PhysVideo/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/LiXin97/PhysVideo) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3493-L3501)
 * **Mundo** (2026), *"Mundo: Towards Customizable World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.37932-b31b1b.svg)](https://arxiv.org/abs/2611.37932) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://mundo-world-model.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/Luo-Yihang/Mundo) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3503-L3511)
+* **AI3D Render** (2025), *"AI3D Co-Create with AI3D Render"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://doi.org/10.1145/3721260.3733979) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3624-L3632)
 * **Cosmos-Transfer1** (2025), *"Cosmos-Transfer1: Conditional World Generation with Adaptive Multimodal Control"*. [![arXiv](https://img.shields.io/badge/arXiv-2503.14492-b31b1b.svg)](https://arxiv.org/abs/2503.14492) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/nvidia-cosmos/cosmos-transfer1) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L661-L669)
 * **ControlHair** (2025), *"ControlHair: Synergizing Physics Simulator and Video Diffusion for Controllable Dynamic Hair Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2509.21541-b31b1b.svg)](https://arxiv.org/abs/2509.21541) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://linwk20.github.io/controlhair-web) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/MTLab/ControlHair) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L671-L679)
 * **Coarse-to-Real** (2026), *"Coarse-to-Real: Generative Rendering for Populated Dynamic Scenes"*. [![arXiv](https://img.shields.io/badge/arXiv-2601.22301-b31b1b.svg)](https://arxiv.org/abs/2601.22301) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://gonzalognogales.github.io/coarse2real/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/GonzaloGNogales/coarse2real) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2330-L2338)
