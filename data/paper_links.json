@@ -91,6 +91,10 @@
   "feng2026streamdiffusionv2": {
     "code": "https://github.com/chenfengxu714/StreamDiffusionV2"
   },
+  "gao20263dcodeverse": {
+    "website": "https://3dcodeverse.com/",
+    "code": "https://github.com/gaoypeng/3dcodeverse"
+  },
   "gao2026lingbot2": {
     "website": "https://technology.robbyant.com/lingbot-world-v2",
     "code": "https://github.com/robbyant/lingbot-world-v2"
@@ -145,6 +149,10 @@
   },
   "huang2026agenticvisual": {
     "code": "https://github.com/YinmingHuang/Awesome-agentic-visual-generation-model"
+  },
+  "huang2026dominoplanner": {
+    "website": "https://infaaa.github.io/DominoPlanner/",
+    "code": "https://github.com/inFaaa/DominoPlanner"
   },
   "huang2026edenlive": {
     "website": "https://vast-eden.ai/?p=edenlive",
