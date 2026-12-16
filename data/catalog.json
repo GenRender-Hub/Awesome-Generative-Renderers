@@ -2622,7 +2622,7 @@
       "community": true,
       "name": "OpenS2V-Nexus",
       "tier": "Benchmark",
-      "stage": "Stage 2: Rendering",
+      "stage": "Stage 3: Final Video / System",
       "key": "yuan2025opens2v",
       "title": "OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation",
       "authors": "Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li",
@@ -8184,23 +8184,6 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@inproceedings{chang2025ai3drender,\n  author = {Chang, Yosun and Gold, Michael and Chang, Caramel @corgi.cam},\n  title = {{AI3D Co-Create with AI3D Render}},\n  booktitle = {Proceedings of the Special Interest Group on Computer Graphics and Interactive Techniques Conference Appy Hour},\n  year = {2025},\n  pages = {1--3},\n  doi = {10.1145/3721260.3733979},\n  url = {https://doi.org/10.1145/3721260.3733979}\n}"
-    },
-    {
-      "community": true,
-      "key": "yuan2025magictime",
-      "name": "MagicTime",
-      "title": "MagicTime: Time-Lapse Video Generation Models as Metamorphic Simulators",
-      "authors": "Yuan, Shenghai and Huang, Jinfa and Shi, Yujun and Xu, Yongqi and Zhu, Ruijie and Lin, Bin and Cheng, Xinhua and Yuan, Li and Luo, Jiebo",
-      "year": "2025",
-      "venue": "TPAMI 2025",
-      "eprint": "2404.05014",
-      "url": "https://arxiv.org/abs/2404.05014",
-      "project_url": "https://pku-yuangroup.github.io/MagicTime/",
-      "track": "World Models & Surveys",
-      "summary": "MagicTime learns physical transformations from time-lapse videos and generates them from text prompts.",
-      "realtime": false,
-      "realtime_note": "No",
-      "bibtex": "@article{yuan2025magictime,\n  author = {Yuan, Shenghai and Huang, Jinfa and Shi, Yujun and Xu, Yongqi and Zhu, Ruijie and Lin, Bin and Cheng, Xinhua and Yuan, Li and Luo, Jiebo},\n  title = {{MagicTime: Time-Lapse Video Generation Models as Metamorphic Simulators}},\n  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},\n  year = {2025},\n  volume = {47},\n  number = {9},\n  pages = {7340--7351},\n  doi = {10.1109/TPAMI.2025.3558507},\n  eprint = {2404.05014},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2404.05014}\n}"
     }
   ]
 }
