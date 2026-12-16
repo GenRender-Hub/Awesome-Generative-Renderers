@@ -2,7 +2,7 @@
   "meta": {
     "title": "Video Models as Generative Renderers",
     "subtitle": "Foundations, Interfaces, Systems, and Beyond",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "contact": "xyli@se.cuhk.edu.hk",
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
@@ -2616,6 +2616,24 @@
       "breakdown": "4 types × 3 clay reps",
       "cases": "200",
       "bibtex": "@article{kwan2026claybench,\n  author = {Kwan, Hohin and Kong, Xianghao and Yang, Songlin and Yang, Xuyi and Zhang, Zeyu and Zhang, Lvmin and Rao, Anyi},\n  title = {{ClayBench: Evaluating Text-to-Clay-to-Video Generation}},\n  journal = {arXiv preprint arXiv:2611.40848},\n  year = {2026},\n  eprint = {2611.40848},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.40848}\n}"
+    },
+    {
+      "kind": "benchmark",
+      "community": true,
+      "name": "OpenS2V-Nexus",
+      "tier": "Benchmark",
+      "stage": "Stage 3: Final Video / System",
+      "key": "yuan2025opens2v",
+      "title": "OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation",
+      "authors": "Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2505.20292",
+      "eprint": "2505.20292",
+      "output_type": "Clip",
+      "reference": "Subject images and text prompts",
+      "breakdown": "7 categories",
+      "cases": "180",
+      "bibtex": "@misc{yuan2025opens2v,\n  author = {Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li},\n  title = {{OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation}},\n  howpublished = {arXiv preprint arXiv:2505.20292},\n  year = {2025},\n  eprint = {2505.20292},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.20292}\n}"
     }
   ],
   "papers": [
@@ -4511,7 +4529,7 @@
     },
     {
       "key": "yuan2025opens2v",
-      "name": "",
+      "name": "OpenS2V-Nexus",
       "title": "OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation",
       "authors": "Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li",
       "year": "2025",
@@ -4519,10 +4537,11 @@
       "eprint": "2505.20292",
       "url": "https://arxiv.org/abs/2505.20292",
       "track": "Benchmark",
-      "summary": "arXiv",
+      "summary": "OpenS2V-Eval measures subject consistency, naturalness and text alignment across seven categories. OpenS2V-5M provides training data.",
       "realtime": false,
       "realtime_note": "",
-      "bibtex": "@misc{yuan2025opens2v,\n  author = {Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li},\n  title = {{OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation}},\n  howpublished = {arXiv preprint arXiv:2505.20292},\n  year = {2025},\n  eprint = {2505.20292},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.20292}\n}"
+      "bibtex": "@misc{yuan2025opens2v,\n  author = {Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li},\n  title = {{OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation}},\n  howpublished = {arXiv preprint arXiv:2505.20292},\n  year = {2025},\n  eprint = {2505.20292},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.20292}\n}",
+      "project_url": "https://pku-yuangroup.github.io/OpenS2V-Nexus/"
     },
     {
       "key": "chen2025phantomdata",
@@ -6477,7 +6496,7 @@
     },
     {
       "key": "yuan2026helios",
-      "name": "",
+      "name": "Helios",
       "title": "Helios: Real Real-Time Long Video Generation Model",
       "authors": "Yuan, Shenghai and Yin, Yuanyang and Li, Zongjian and Huang, Xinwei and Yang, Xiao and Yuan, Li",
       "year": "2026",
@@ -6485,10 +6504,11 @@
       "eprint": "2603.04379",
       "url": "https://arxiv.org/abs/2603.04379",
       "track": "Systems & Training",
-      "summary": "arXiv",
-      "realtime": false,
-      "realtime_note": "",
-      "bibtex": "@misc{yuan2026helios,\n  author = {Yuan, Shenghai and Yin, Yuanyang and Li, Zongjian and Huang, Xinwei and Yang, Xiao and Yuan, Li},\n  title = {{Helios: Real Real-Time Long Video Generation Model}},\n  howpublished = {arXiv preprint arXiv:2603.04379},\n  year = {2026},\n  eprint = {2603.04379},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.04379}\n}"
+      "summary": "Helios generates minute-long videos in real time using a distilled autoregressive video diffusion model.",
+      "realtime": true,
+      "realtime_note": "19.5 FPS on one NVIDIA H100",
+      "bibtex": "@misc{yuan2026helios,\n  author = {Yuan, Shenghai and Yin, Yuanyang and Li, Zongjian and Huang, Xinwei and Yang, Xiao and Yuan, Li},\n  title = {{Helios: Real Real-Time Long Video Generation Model}},\n  howpublished = {arXiv preprint arXiv:2603.04379},\n  year = {2026},\n  eprint = {2603.04379},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.04379}\n}",
+      "project_url": "https://pku-yuangroup.github.io/Helios-Page/"
     },
     {
       "key": "zhang2026vidus2",
