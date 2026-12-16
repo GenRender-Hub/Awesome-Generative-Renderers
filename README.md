@@ -24,8 +24,13 @@
 
 ## 🔥 News
 
+- **[2026.12.17]** Added **JiT-World**, **CSVR**, **HiDream-A1** and **Design2Real** as post-v1 community additions, with the benchmark **4DCodeArena**.
 - **[2026.12.16]** Added **DominoPlanner** and **3DCodeVerse** from author submissions, and **Helios** and **OpenS2V-Nexus** from a community pull request.
 - **[2026.12.15]** Added **AI3D Render** to [§2.3](#23-simulators-physics--coarse-to-real-proxies). It uses [Go-with-the-Flow](https://arxiv.org/abs/2501.08331) to guide video generation with motion from a rough 3D animation.
+
+<details>
+<summary>Earlier news</summary>
+
 - **[2026.12.14]** Added **Vidu S3-Game**, **Onto**, **Program2Video**, **Object Anchor** and **WorldBind** as post-v1 community additions.
 - **[2026.12.13]** Added **Atlas-3D** (World Labs) as a post-v1 community addition: it renders consistent views from posed depth maps of a 3D scene or blockout.
 - **[2026.12.09]** Added **CodeV**, **DriveBlox**, **Mundo**, **PhysVideo** and **MemCWM** as post-v1 community additions, with the benchmarks **WorldRender**, **WBench-Long** and **ClayBench**. EdenLive and ProxyVerse-15K now link to their arXiv versions.
@@ -33,6 +38,8 @@
 - **[2026.12.04]** Linked the official code of 56 entries, and added **FastCWM** and **Lyris** as post-v1 community additions.
 - **[2026.12.03]** Added **TRON** as a post-v1 community addition. The survey was the **#1 Paper of the Day** on [🤗 Hugging Face Daily Papers](https://huggingface.co/papers/2612.02428) (Dec 2).
 - **[2026.12.02]** 🎉 The survey is out on [arXiv](https://arxiv.org/abs/2612.02428): 82 pages, 72 compared systems, and 347 references, with an interactive [Survey Hub](https://genrender-hub.github.io/) for browsing and filtering them.
+
+</details>
 
 ## Overview
 
@@ -44,7 +51,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 16 post-v1 | **18** | **30** + 5 post-v1 | **347** + 22 post-v1 |
+| **54** + 20 post-v1 | **18** | **30** + 6 post-v1 | **347** + 27 post-v1 |
 
 </div>
 
@@ -117,6 +124,9 @@ Systems where externally constructed structure streams chunk by chunk or updates
 
 ### 1.2 Coding Agents & Executable Rule Harnesses
 
+* **JiT-World** (2026), *"Just-in-Time Worlds: An Agentic World Model That Grows Where You Go"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.22951-b31b1b.svg)](https://arxiv.org/abs/2612.22951) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://volcverse.github.io/JiT-World/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/TencentARC/JiT-World) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3654-L3662)
+* **CSVR** (2026), *"CSVR: Code as a World Simulator, Video Models as Real-Time Renderers"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.25010-b31b1b.svg)](https://arxiv.org/abs/2612.25010) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://yisuanwang.github.io/CSVR) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3664-L3672)
+* **HiDream-A1** (2026), *"HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.22396-b31b1b.svg)](https://arxiv.org/abs/2612.22396) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/HiDream-ai/API-World) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3674-L3682)
 * **Vidu S3-Game** (2026), *"Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.05429-b31b1b.svg)](https://arxiv.org/abs/2612.05429) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://vidu.com/vidu-stream) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/shengshu-ai/Vidu-S3) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3563-L3571)
 * **MemCWM** (2026), *"MemCWM: Memory for Revisits in Code World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.06486-b31b1b.svg)](https://arxiv.org/abs/2612.06486) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://leduy99.github.io/MemCWM/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3513-L3521)
 * **FastCWM** (2026), *"FastCWM: Streaming Code World Models That Learn from Their Own Renders"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.01144-b31b1b.svg)](https://arxiv.org/abs/2612.01144) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3453-L3461)
@@ -148,6 +158,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 ### 2.1 Executable Code & Programmable Proxies
 
+* **Design2Real** (2026), *"Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.24569-b31b1b.svg)](https://arxiv.org/abs/2612.24569) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://chenxi-song.github.io/design2real/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3684-L3692)
 * **Program2Video** (2026), *"Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.13678-b31b1b.svg)](https://arxiv.org/abs/2612.13678) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://program2video.github.io/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3583-L3591)
 * **CodeV** (2026), *"CodeV: Taming Video Generation via Agentic Coding"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.07890-b31b1b.svg)](https://arxiv.org/abs/2612.07890) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://codev-project.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/robingg1/CodeV) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3473-L3481)
 * **DriveBlox** (2026), *"DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.04169-b31b1b.svg)](https://arxiv.org/abs/2612.04169) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://minseop-kwak.github.io/DriveBlox/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3483-L3491)
@@ -267,6 +278,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 * **CineRecon** (2026), *"CineRecon: Benchmarking Frontier Models for Agentic Cinematic Reconstruction"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.16577-b31b1b.svg)](https://arxiv.org/abs/2610.16577) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://cinerecon.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/Unc1eW4ng/CineRecon) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L1524-L1532)
 * **MAVEBench** (2026), *"MAVE: Reconstructing Editable 3D Blockouts from Film Shots"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.22464-b31b1b.svg)](https://arxiv.org/abs/2611.22464) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://yfchang-cv.github.io/MAVE/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/yfChang-cv/MAVE) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2030-L2038)
 * **VibePrevisBench** (2026), *"VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.15789-b31b1b.svg)](https://arxiv.org/abs/2611.15789) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://vibeprevisbench.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/vibeprevisbench/vibeprevisbench) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L1324-L1332)
+* **4DCodeArena** (2026), *"4DCodeArena: Benchmarking Coding Agents for Executable 4D World Modeling"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.22564-b31b1b.svg)](https://arxiv.org/abs/2612.22564) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3694-L3702)
 
 ### 5.2 Stage 2: Specification Rendering
 

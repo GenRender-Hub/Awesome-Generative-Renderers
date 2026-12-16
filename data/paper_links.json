@@ -1,4 +1,7 @@
 {
+  "ai2026hidreamvideo": {
+    "code": "https://github.com/HiDream-ai/API-World"
+  },
   "atlas2026atlas": {
     "website": "https://worldlabs.ai/blog/atlas-paper"
   },
@@ -26,6 +29,9 @@
   "chen2025code2video": {
     "website": "https://showlab.github.io/Code2Video/",
     "code": "https://github.com/showlab/Code2Video"
+  },
+  "chen2026csvr": {
+    "website": "https://yisuanwang.github.io/CSVR"
   },
   "chen2026cwm": {
     "website": "https://buaacyw.github.io/cwm/",
@@ -356,6 +362,9 @@
   "shin2026unobservedstate": {
     "website": "https://joonghyuk.com/stateful-vwm-web/"
   },
+  "song2026design2real": {
+    "website": "https://chenxi-song.github.io/design2real/"
+  },
   "song2026pixvid": {
     "website": "https://chenshuo20.github.io/PixVid/"
   },
@@ -487,6 +496,10 @@
   },
   "zhang2026worldbind": {
     "website": "https://worldbind.github.io/"
+  },
+  "zhao2026jitworld": {
+    "website": "https://volcverse.github.io/JiT-World/",
+    "code": "https://github.com/TencentARC/JiT-World"
   },
   "zheng2025vbench2": {
     "website": "https://vchitect.github.io/VBench-2.0-project/",
