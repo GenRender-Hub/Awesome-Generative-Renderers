@@ -24,7 +24,7 @@
 
 ## 🔥 News
 
-- **[2026.12.17]** Added **JiT-World**, **CSVR**, **HiDream-A1** and **Design2Real** as post-v1 community additions, with the benchmark **4DCodeArena**.
+- **[2026.12.17]** Added **JiT-World**, **CSVR**, **HiDream-A1**, **Design2Real** and **Film World Model** as post-v1 community additions, with the benchmark **4DCodeArena**.
 - **[2026.12.16]** Added **DominoPlanner** and **3DCodeVerse** from author submissions, and **Helios** and **OpenS2V-Nexus** from a community pull request.
 - **[2026.12.15]** Added **AI3D Render** to [§2.3](#23-simulators-physics--coarse-to-real-proxies). It uses [Go-with-the-Flow](https://arxiv.org/abs/2501.08331) to guide video generation with motion from a rough 3D animation.
 
@@ -51,7 +51,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 20 post-v1 | **18** | **30** + 6 post-v1 | **347** + 27 post-v1 |
+| **54** + 21 post-v1 | **18** | **30** + 6 post-v1 | **347** + 28 post-v1 |
 
 </div>
 
@@ -158,6 +158,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 ### 2.1 Executable Code & Programmable Proxies
 
+* **Film World Model** (2026), *"Film World Model: Films as Observations of Executable Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.24488-b31b1b.svg)](https://arxiv.org/abs/2612.24488) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://filmworldmodel.github.io/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3704-L3712)
 * **Design2Real** (2026), *"Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.24569-b31b1b.svg)](https://arxiv.org/abs/2612.24569) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://chenxi-song.github.io/design2real/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3684-L3692)
 * **Program2Video** (2026), *"Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.13678-b31b1b.svg)](https://arxiv.org/abs/2612.13678) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://program2video.github.io/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3583-L3591)
 * **CodeV** (2026), *"CodeV: Taming Video Generation via Agentic Coding"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.07890-b31b1b.svg)](https://arxiv.org/abs/2612.07890) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://codev-project.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/robingg1/CodeV) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3473-L3481)

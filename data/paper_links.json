@@ -529,5 +529,8 @@
   "zhu2026causalforcing": {
     "website": "https://thu-ml.github.io/CausalForcing.github.io/",
     "code": "https://github.com/thu-ml/Causal-Forcing"
+  },
+  "zuo2026filmworldmodel": {
+    "website": "https://filmworldmodel.github.io/"
   }
 }

@@ -928,6 +928,30 @@
     },
     {
       "kind": "system",
+      "community": true,
+      "name": "Film World Model",
+      "tier": "T3a",
+      "key": "zuo2026filmworldmodel",
+      "title": "Film World Model: Films as Observations of Executable Worlds",
+      "authors": "Zuo, Jialong and Zuo, Haotong and Deng, Yongtai and Liu, Akide and Dai, Ziyun and Li, Chen and Wei, Yujie and Li, Quanhao and Zhong, Yuchen and Xia, Jiyuan and Sang, Nong and Xie, Chenwei and Mao, Chaojie and Wang, Xiang and Zhang, Shiwei and Gao, Changxin",
+      "year": "2026",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.24488",
+      "eprint": "2612.24488",
+      "project_url": "https://filmworldmodel.github.io/",
+      "backbone": "Seedance 2.5 (frozen, via API); Wan 3.0 fallback",
+      "upstream": "Story world graph, layout, entity motion, camera, prop states",
+      "inputs": "Blender proxy video, state-matched reference sheets, shot prompt",
+      "state_owner": "Dynamic world graph + Blender 3D simulator",
+      "injection": "Multimodal reference conditioning of a frozen commercial model",
+      "injection_family": "Other / Undisclosed",
+      "training_data": "None (frozen Seedance 2.5; Wan 3.0 fallback)",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@article{zuo2026filmworldmodel,\n  author = {Zuo, Jialong and Zuo, Haotong and Deng, Yongtai and Liu, Akide and Dai, Ziyun and Li, Chen and Wei, Yujie and Li, Quanhao and Zhong, Yuchen and Xia, Jiyuan and Sang, Nong and Xie, Chenwei and Mao, Chaojie and Wang, Xiang and Zhang, Shiwei and Gao, Changxin},\n  title = {{Film World Model: Films as Observations of Executable Worlds}},\n  journal = {arXiv preprint arXiv:2612.24488},\n  year = {2026},\n  eprint = {2612.24488},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.24488}\n}"
+    },
+    {
+      "kind": "system",
       "name": "FrameDiffuser",
       "tier": "T3b",
       "key": "beisswenger2025framediffuser",
@@ -8441,6 +8465,23 @@
       "realtime": false,
       "realtime_note": "",
       "bibtex": "@article{jiang2026fourdcodearena,\n  author = {Jiang, Zheng and Chen, Dongyu and Zhu, Rui and Chen, Yiming and Qian, Houde and Li, Chaoyang and Wang, He and Li, Ling and Peng, Bo and Liu, Yuxuan and Sun, Lifeng},\n  title = {{4DCodeArena: Benchmarking Coding Agents for Executable 4D World Modeling}},\n  journal = {arXiv preprint arXiv:2612.22564},\n  year = {2026},\n  eprint = {2612.22564},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.22564}\n}"
+    },
+    {
+      "community": true,
+      "key": "zuo2026filmworldmodel",
+      "name": "Film World Model",
+      "title": "Film World Model: Films as Observations of Executable Worlds",
+      "authors": "Zuo, Jialong and Zuo, Haotong and Deng, Yongtai and Liu, Akide and Dai, Ziyun and Li, Chen and Wei, Yujie and Li, Quanhao and Zhong, Yuchen and Xia, Jiyuan and Sang, Nong and Xie, Chenwei and Mao, Chaojie and Wang, Xiang and Zhang, Shiwei and Gao, Changxin",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2612.24488",
+      "url": "https://arxiv.org/abs/2612.24488",
+      "project_url": "https://filmworldmodel.github.io/",
+      "track": "T3a",
+      "summary": "Story world graph, layout, entity motion, camera, prop states · Blender proxy video, state-matched reference sheets, shot prompt · Multimodal reference conditioning of a frozen commercial model",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@article{zuo2026filmworldmodel,\n  author = {Zuo, Jialong and Zuo, Haotong and Deng, Yongtai and Liu, Akide and Dai, Ziyun and Li, Chen and Wei, Yujie and Li, Quanhao and Zhong, Yuchen and Xia, Jiyuan and Sang, Nong and Xie, Chenwei and Mao, Chaojie and Wang, Xiang and Zhang, Shiwei and Gao, Changxin},\n  title = {{Film World Model: Films as Observations of Executable Worlds}},\n  journal = {arXiv preprint arXiv:2612.24488},\n  year = {2026},\n  eprint = {2612.24488},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.24488}\n}"
     }
   ]
 }
