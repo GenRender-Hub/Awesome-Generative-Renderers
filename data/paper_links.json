@@ -442,6 +442,18 @@
   "yuan2024consisid": {
     "code": "https://github.com/PKU-YuanGroup/ConsisID"
   },
+  "yuan2025magictime": {
+    "website": "https://pku-yuangroup.github.io/MagicTime/",
+    "code": "https://github.com/PKU-YuanGroup/MagicTime"
+  },
+  "yuan2025opens2v": {
+    "website": "https://pku-yuangroup.github.io/OpenS2V-Nexus/",
+    "code": "https://github.com/PKU-YuanGroup/OpenS2V-Nexus"
+  },
+  "yuan2026helios": {
+    "website": "https://pku-yuangroup.github.io/Helios-Page/",
+    "code": "https://github.com/PKU-YuanGroup/Helios"
+  },
   "yue2025roadmap": {
     "website": "https://world-model-roadmap.github.io/",
     "code": "https://github.com/ziqihuangg/Awesome-From-Video-Generation-to-World-Model"
