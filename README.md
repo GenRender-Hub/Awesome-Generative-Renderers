@@ -24,7 +24,7 @@
 
 ## 🔥 News
 
-- **[2026.12.17]** Added **Roblox Reality** to [§3.1](#31-commercial-multi-reference--clay-proxy-platforms): a 17B frame-by-frame video model that restyles live Roblox engine frames into photorealistic gameplay (research preview).
+- **[2026.12.17]** Added **Roblox Reality** to [§1.1](#11-interactive-game-engines--live-structure-streams): a 17B video model that renders live Roblox engine frames into photorealistic gameplay in real time, one frame at a time (research preview). Added **MAGI-2**, **HappyWan** and **Kling 4.5 Preview** to [§3.1](#31-commercial-multi-reference--clay-proxy-platforms).
 - **[2026.12.17]** Added **JiT-World**, **CSVR**, **HiDream-A1**, **Design2Real** and **Film World Model** as post-v1 community additions, with the benchmark **4DCodeArena**.
 - **[2026.12.16]** Added **DominoPlanner** and **3DCodeVerse** from author submissions, and **Helios** and **OpenS2V-Nexus** from a community pull request.
 
@@ -52,7 +52,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 21 post-v1 | **18** | **30** + 6 post-v1 | **347** + 29 post-v1 |
+| **54** + 22 post-v1 | **18** | **30** + 6 post-v1 | **347** + 32 post-v1 |
 
 </div>
 
@@ -109,6 +109,7 @@ Systems where externally constructed structure streams chunk by chunk or updates
 
 ### 1.1 Interactive Game Engines & Live Structure Streams
 
+* **Roblox Reality** (2026), *"Inside Roblox Reality's First Player Preview"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3714-L3721)
 * **Matrix-Game 4.0** (2026), *"Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.27999-b31b1b.svg)](https://arxiv.org/abs/2610.27999) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://matrix-game-v4-0.github.io/page/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/SkyworkAI/Matrix-Game) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L60-L68)
 * **EdenLive** (2026), *"EdenLive: Real-Time Generative Rendering from Any Visual Reference"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.11880-b31b1b.svg)](https://arxiv.org/abs/2612.11880) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://vast-eden.ai/?p=edenlive) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/VAST-AI-Research/EdenLive) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L937-L945)
 * **M2R** (2026), *"A Mesh to Remember: Persistent Appearance for Interactive Video Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.32445-b31b1b.svg)](https://arxiv.org/abs/2611.32445) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://research.nvidia.com/labs/sil/projects/m2r/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L110-L118)
@@ -213,10 +214,12 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 ### 3.1 Commercial Multi-Reference & Clay-Proxy Platforms
 
 * **Seedance 2.5** (2026), *"One-Take Creation, Flexible Referencing: Introducing Seedance 2.5"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L1-L8)
+* **MAGI-2** (2026), *"MAGI-2: A 480B Frontier Video Generation Model"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://sand.ai/blog/magi-2/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3723-L3730)
+* **HappyWan** (2026), *"Video generation and editing (HappyWan), Alibaba Cloud Model Studio"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3732-L3739)
 * **Kling 4.0** (2026), *"Kling 4.0 vs 3.0: What's Different in the New Model?"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://kling.ai/blog/kling-4-vs-3) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2021-L2028)
+* **Kling 4.5 Preview** (2026), *"Kling 4.5 Preview is Now Live! Subscribers Get Early Access"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3741-L3748)
 * **MiniMax-H3** (2026), *"MiniMax H3: Model Card"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://huggingface.co/MiniMaxAI/MiniMax-H3) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/MiniMax-AI/MiniMax-H3) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L553-L559)
 * **NVIDIA DLSS 5** (2026), *"NVIDIA DLSS 5 Delivers AI-Powered Breakthrough in Visual Fidelity for Games"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://nvidianews.nvidia.com/news/nvidia-dlss-5-delivers-ai-powered-breakthrough-in-visual-fidelity-for-games) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L691-L698)
-* **Roblox Reality** (2026), *"Inside Roblox Reality's First Player Preview"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3714-L3721)
 * **Veo 3.1** (2026), *"Use Reference Images to Guide Video Generation (Veo)"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/use-reference-images-to-guide-video-generation) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L516-L523)
 * **VACE** (2025), *"VACE: All-in-One Video Creation and Editing"*. [![arXiv](https://img.shields.io/badge/arXiv-2503.07598-b31b1b.svg)](https://arxiv.org/abs/2503.07598) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://ali-vilab.github.io/VACE-Page/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/ali-vilab/VACE) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L651-L659)
 
