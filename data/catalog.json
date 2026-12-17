@@ -8482,6 +8482,23 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@article{zuo2026filmworldmodel,\n  author = {Zuo, Jialong and Zuo, Haotong and Deng, Yongtai and Liu, Akide and Dai, Ziyun and Li, Chen and Wei, Yujie and Li, Quanhao and Zhong, Yuchen and Xia, Jiyuan and Sang, Nong and Xie, Chenwei and Mao, Chaojie and Wang, Xiang and Zhang, Shiwei and Gao, Changxin},\n  title = {{Film World Model: Films as Observations of Executable Worlds}},\n  journal = {arXiv preprint arXiv:2612.24488},\n  year = {2026},\n  eprint = {2612.24488},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.24488}\n}"
+    },
+    {
+      "community": true,
+      "key": "singh2026robloxreality",
+      "name": "Roblox Reality",
+      "title": "Inside Roblox Reality's First Player Preview",
+      "authors": "Singh, Anupam",
+      "year": "2026",
+      "venue": "Roblox Newsroom",
+      "eprint": "",
+      "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
+      "project_url": "",
+      "track": "Foundations & Context",
+      "summary": "Research preview: a 17B frame-by-frame video model restyles live Roblox engine frames (low-fidelity proxies plus a per-game style guide) into photorealistic gameplay",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@misc{singh2026robloxreality,\n  author = {Singh, Anupam},\n  title = {{Inside Roblox Reality's First Player Preview}},\n  howpublished = {Roblox Newsroom},\n  year = {2026},\n  url = {https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview},\n  note = {December 16, 2026; accessed December 17, 2026}\n}"
     }
   ]
 }
