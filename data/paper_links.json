@@ -73,6 +73,9 @@
     "website": "https://kxding.github.io/project/PlayWorld/",
     "code": "https://github.com/kxding/PlayWorld"
   },
+  "ding2026worldmax": {
+    "code": "https://github.com/jankinf/WorldMax"
+  },
   "duan2025worldscore": {
     "website": "https://haoyi-duan.github.io/WorldScore/",
     "code": "https://github.com/haoyi-duan/WorldScore"
@@ -83,6 +86,10 @@
   "fan2026harness": {
     "website": "https://agentic-videogen.github.io/",
     "code": "https://github.com/agentic-videogen/awesome-agentic-videogen"
+  },
+  "fan2026lotusteabench": {
+    "website": "https://evophys.com/lotustea",
+    "code": "https://github.com/EvoPhys-AI/LotusTea"
   },
   "fang2026coder": {
     "website": "https://becauseimbatman0.github.io/CoDeR"
@@ -204,6 +211,9 @@
   "jiang2026previsworld": {
     "website": "https://previsworld.github.io/",
     "code": "https://github.com/PrevisWorld/PrevisWorld"
+  },
+  "jones2026agenticmotion": {
+    "website": "http://maxwelljon.es/agentic-motion"
   },
   "kodaira2023streamdiffusion": {
     "code": "https://github.com/cumulo-autumn/StreamDiffusion"
@@ -477,6 +487,10 @@
   "zhang2025turbodiffusion": {
     "code": "https://github.com/thu-ml/TurboDiffusion"
   },
+  "zhang20263dscenebench": {
+    "website": "https://pranalabs.github.io/3DSceneBench/",
+    "code": "https://github.com/PranaLabs/3DSceneBench"
+  },
   "zhang2026gencine": {
     "code": "https://github.com/vanillaer/GenCine"
   },
@@ -496,6 +510,10 @@
   },
   "zhang2026worldbind": {
     "website": "https://worldbind.github.io/"
+  },
+  "zhao2026auraworld": {
+    "website": "https://auraworld-project.github.io/",
+    "code": "https://github.com/NoizAI/AuraWorld"
   },
   "zhao2026jitworld": {
     "website": "https://volcverse.github.io/JiT-World/",

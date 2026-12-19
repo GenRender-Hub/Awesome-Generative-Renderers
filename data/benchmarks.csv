@@ -35,3 +35,5 @@ WBench-Long,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2612.05396,
 ClayBench,Stages 1–3: Construction → Rendering → Final Video,2026,https://arxiv.org/abs/2611.40848,Both + Clip,3-level checklist,4 types × 3 clay reps,200
 OpenS2V-Nexus,Stage 2: Rendering,2025,https://arxiv.org/abs/2505.20292,Clip,Subject refs; text,7 categories,180
 4DCodeArena,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2612.22564,Both,Atomic checks (program + VLM),2 inputs × 7 domains,158
+3DSceneBench,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2612.25847,Scene,Hidden functional tests vs reference world,7 categories × 3 scores,49
+LotusTea-Bench,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2612.28941,Clip,Latest object states (VLM-gated),3 action interfaces,"1,947"

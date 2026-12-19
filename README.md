@@ -24,13 +24,14 @@
 
 ## 🔥 News
 
+- **[2026.12.19]** Added **AuraWorld**, **WorldMax** and **Agentic Articulated Motion** to [§2.1](#21-executable-code--programmable-proxies), and the benchmarks **3DSceneBench** (Stage 1) and **LotusTea-Bench** (Stage 3).
 - **[2026.12.17]** Added **Roblox Reality** to [§1.1](#11-interactive-game-engines--live-structure-streams): a 17B video model that renders live Roblox engine frames into photorealistic gameplay in real time, one frame at a time (research preview). Added **MAGI-2**, **HappyWan** and **Kling 4.5 Preview** to [§3.1](#31-commercial-multi-reference--clay-proxy-platforms).
 - **[2026.12.17]** Added **JiT-World**, **CSVR**, **HiDream-A1**, **Design2Real** and **Film World Model** as post-v1 community additions, with the benchmark **4DCodeArena**.
-- **[2026.12.16]** Added **DominoPlanner** and **3DCodeVerse** from author submissions, and **Helios** and **OpenS2V-Nexus** from a community pull request.
 
 <details>
 <summary>Earlier news</summary>
 
+- **[2026.12.16]** Added **DominoPlanner** and **3DCodeVerse** from author submissions, and **Helios** and **OpenS2V-Nexus** from a community pull request.
 - **[2026.12.15]** Added **AI3D Render** to [§2.3](#23-simulators-physics--coarse-to-real-proxies). It uses [Go-with-the-Flow](https://arxiv.org/abs/2501.08331) to guide video generation with motion from a rough 3D animation.
 - **[2026.12.14]** Added **Vidu S3-Game**, **Onto**, **Program2Video**, **Object Anchor** and **WorldBind** as post-v1 community additions.
 - **[2026.12.13]** Added **Atlas-3D** (World Labs) as a post-v1 community addition: it renders consistent views from posed depth maps of a 3D scene or blockout.
@@ -52,7 +53,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 22 post-v1 | **18** | **30** + 6 post-v1 | **347** + 32 post-v1 |
+| **54** + 25 post-v1 | **18** | **30** + 8 post-v1 | **347** + 37 post-v1 |
 
 </div>
 
@@ -160,6 +161,9 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 ### 2.1 Executable Code & Programmable Proxies
 
+* **AuraWorld** (2026), *"AuraWorld: An Agent Harness for Self-Evolving Code to World"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.26709-b31b1b.svg)](https://arxiv.org/abs/2612.26709) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://auraworld-project.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/NoizAI/AuraWorld) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3750-L3758)
+* **WorldMax** (2026), *"WorldMax: Agentic Long Video Generation from a Code World"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.25832-b31b1b.svg)](https://arxiv.org/abs/2612.25832) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/jankinf/WorldMax) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3760-L3768)
+* **Agentic Articulated Motion** (2026), *"Agentic Programming of Articulated Motion for Video Authoring and Editing"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.25288-b31b1b.svg)](https://arxiv.org/abs/2612.25288) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](http://maxwelljon.es/agentic-motion) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3770-L3778)
 * **Film World Model** (2026), *"Film World Model: Films as Observations of Executable Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.24488-b31b1b.svg)](https://arxiv.org/abs/2612.24488) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://filmworldmodel.github.io/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3704-L3712)
 * **Design2Real** (2026), *"Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.24569-b31b1b.svg)](https://arxiv.org/abs/2612.24569) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://chenxi-song.github.io/design2real/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3684-L3692)
 * **Program2Video** (2026), *"Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.13678-b31b1b.svg)](https://arxiv.org/abs/2612.13678) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://program2video.github.io/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3583-L3591)
@@ -285,6 +289,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 * **MAVEBench** (2026), *"MAVE: Reconstructing Editable 3D Blockouts from Film Shots"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.22464-b31b1b.svg)](https://arxiv.org/abs/2611.22464) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://yfchang-cv.github.io/MAVE/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/yfChang-cv/MAVE) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2030-L2038)
 * **VibePrevisBench** (2026), *"VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.15789-b31b1b.svg)](https://arxiv.org/abs/2611.15789) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://vibeprevisbench.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/vibeprevisbench/vibeprevisbench) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L1324-L1332)
 * **4DCodeArena** (2026), *"4DCodeArena: Benchmarking Coding Agents for Executable 4D World Modeling"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.22564-b31b1b.svg)](https://arxiv.org/abs/2612.22564) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3694-L3702)
+* **3DSceneBench** (2026), *"3DSceneBench: Can Coding Agents Build Functional and Versatile 3D Worlds?"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.25847-b31b1b.svg)](https://arxiv.org/abs/2612.25847) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://pranalabs.github.io/3DSceneBench/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/PranaLabs/3DSceneBench) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3780-L3788)
 
 ### 5.2 Stage 2: Specification Rendering
 
@@ -316,6 +321,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 * **StateBench** (2026), *"Do Video Generators Track the World Across Segments? A Benchmark and Method for World-State Reasoning in Video Continuation"*. [![arXiv](https://img.shields.io/badge/arXiv-2609.03673-b31b1b.svg)](https://arxiv.org/abs/2609.03673) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/AMAP-ML/StateAgent) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3006-L3014)
 * **Visual Shell Game** (2026), *"Can Video World Models Track Unobserved World States?"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.30692-b31b1b.svg)](https://arxiv.org/abs/2608.30692) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://joonghyuk.com/stateful-vwm-web/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3016-L3024)
 * **WBench-Long** (2026), *"WBench-Long: Benchmarking Interactive World Models from Minute to Hour"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.05396-b31b1b.svg)](https://arxiv.org/abs/2612.05396) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://meituan-longcat.github.io/WBench/long/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/meituan-longcat/WBench) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3533-L3541)
+* **LotusTea-Bench** (2026), *"LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.28941-b31b1b.svg)](https://arxiv.org/abs/2612.28941) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://evophys.com/lotustea) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/EvoPhys-AI/LotusTea) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3790-L3798)
 
 ### 5.4 Across Stages: From Specification Construction to Final Video
 
