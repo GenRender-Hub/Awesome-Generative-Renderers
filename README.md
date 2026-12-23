@@ -24,13 +24,14 @@
 
 ## 🔥 News
 
+- **[2026.12.23]** Added **NeuRender**, **RenderWeave**, **Code as Memory** and **VoxelMem** as post-v1 community additions.
 - **[2026.12.19]** Added **AuraWorld**, **WorldMax** and **Agentic Articulated Motion** to [§2.1](#21-executable-code--programmable-proxies), and the benchmarks **3DSceneBench** (Stage 1) and **LotusTea-Bench** (Stage 3).
 - **[2026.12.17]** Added **Roblox Reality** to [§1.1](#11-interactive-game-engines--live-structure-streams): a 17B video model that renders live Roblox engine frames into photorealistic gameplay in real time, one frame at a time (research preview). Added **MAGI-2**, **HappyWan** and **Kling 4.5 Preview** to [§3.1](#31-commercial-multi-reference--clay-proxy-platforms).
-- **[2026.12.17]** Added **JiT-World**, **CSVR**, **HiDream-A1**, **Design2Real** and **Film World Model** as post-v1 community additions, with the benchmark **4DCodeArena**.
 
 <details>
 <summary>Earlier news</summary>
 
+- **[2026.12.17]** Added **JiT-World**, **CSVR**, **HiDream-A1**, **Design2Real** and **Film World Model** as post-v1 community additions, with the benchmark **4DCodeArena**.
 - **[2026.12.16]** Added **DominoPlanner** and **3DCodeVerse** from author submissions, and **Helios** and **OpenS2V-Nexus** from a community pull request.
 - **[2026.12.15]** Added **AI3D Render** to [§2.3](#23-simulators-physics--coarse-to-real-proxies). It uses [Go-with-the-Flow](https://arxiv.org/abs/2501.08331) to guide video generation with motion from a rough 3D animation.
 - **[2026.12.14]** Added **Vidu S3-Game**, **Onto**, **Program2Video**, **Object Anchor** and **WorldBind** as post-v1 community additions.
@@ -53,7 +54,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 25 post-v1 | **18** | **30** + 8 post-v1 | **347** + 37 post-v1 |
+| **54** + 29 post-v1 | **18** | **30** + 8 post-v1 | **347** + 41 post-v1 |
 
 </div>
 
@@ -110,6 +111,7 @@ Systems where externally constructed structure streams chunk by chunk or updates
 
 ### 1.1 Interactive Game Engines & Live Structure Streams
 
+* **NeuRender** (2026), *"NeuRender: Photorealistic Generative Rendering from Engine Signals"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.31579-b31b1b.svg)](https://arxiv.org/abs/2612.31579) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3800-L3808)
 * **Roblox Reality** (2026), *"Inside Roblox Reality's First Player Preview"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3714-L3721)
 * **Matrix-Game 4.0** (2026), *"Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.27999-b31b1b.svg)](https://arxiv.org/abs/2610.27999) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://matrix-game-v4-0.github.io/page/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/SkyworkAI/Matrix-Game) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L60-L68)
 * **EdenLive** (2026), *"EdenLive: Real-Time Generative Rendering from Any Visual Reference"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.11880-b31b1b.svg)](https://arxiv.org/abs/2612.11880) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://vast-eden.ai/?p=edenlive) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/VAST-AI-Research/EdenLive) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L937-L945)
@@ -161,6 +163,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 ### 2.1 Executable Code & Programmable Proxies
 
+* **Code as Memory** (2026), *"Code as Memory: Succinct World Modeling for Long-Horizon Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.36366-b31b1b.svg)](https://arxiv.org/abs/2612.36366) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3820-L3828)
 * **AuraWorld** (2026), *"AuraWorld: An Agent Harness for Self-Evolving Code to World"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.26709-b31b1b.svg)](https://arxiv.org/abs/2612.26709) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://auraworld-project.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/NoizAI/AuraWorld) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3750-L3758)
 * **WorldMax** (2026), *"WorldMax: Agentic Long Video Generation from a Code World"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.25832-b31b1b.svg)](https://arxiv.org/abs/2612.25832) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/jankinf/WorldMax) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3760-L3768)
 * **Agentic Articulated Motion** (2026), *"Agentic Programming of Articulated Motion for Video Authoring and Editing"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.25288-b31b1b.svg)](https://arxiv.org/abs/2612.25288) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](http://maxwelljon.es/agentic-motion) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3770-L3778)
@@ -180,6 +183,8 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 
 ### 2.2 G-Buffers, Intrinsic Rendering & 4D Scaffolds
 
+* **RenderWeave** (2026), *"RenderWeave: Toward Texture-Free Games through Object-Centric Neural Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.35623-b31b1b.svg)](https://arxiv.org/abs/2612.35623) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3810-L3818)
+* **VoxelMem** (2026), *"VoxelMem: video generation with 4D voxel control and memory"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.36479-b31b1b.svg)](https://arxiv.org/abs/2612.36479) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://bestzzhang.github.io/VAM/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3830-L3838)
 * **Object Anchor** (2026), *"Object Anchor: Scaling Instance-Centric Generative Video Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.14777-b31b1b.svg)](https://arxiv.org/abs/2612.14777) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://genuxtech.com/research/object-anchor/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3593-L3601)
 * **WorldBind** (2026), *"WorldBind: Explicit Correspondence Makes 4D Composition Easy"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.11686-b31b1b.svg)](https://arxiv.org/abs/2612.11686) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://worldbind.github.io/) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3603-L3611)
 * **Atlas-3D** (2026), *"Atlas: Autoregressive View Synthesis from Reconstruction to Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.12474-b31b1b.svg)](https://arxiv.org/abs/2612.12474) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://worldlabs.ai/blog/atlas-paper) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3553-L3561)
