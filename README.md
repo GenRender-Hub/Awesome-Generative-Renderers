@@ -24,7 +24,7 @@
 
 ## 🔥 News
 
-- **[2026.12.27]** Added **PixRenderer**, **Video Editing as Coding**, **WorldGPT** and **World Before Pixels**, and the benchmark **ORAV Bench**. StreamRender-H3 now links to its arXiv paper and code.
+- **[2026.12.27]** Added **PixRenderer**, **Video Editing as Coding**, **WorldGPT** and **World Before Pixels**, and the benchmarks **ORAV Bench** and **GeoFlip**. StreamRender-H3 now links to its arXiv paper and code.
 - **[2026.12.23]** Added **NeuRender**, **RenderWeave**, **Code as Memory** and **VoxelMem** as post-v1 community additions.
 - **[2026.12.19]** Added **AuraWorld**, **WorldMax** and **Agentic Articulated Motion** to [§2.1](#21-executable-code--programmable-proxies), and the benchmarks **3DSceneBench** (Stage 1) and **LotusTea-Bench** (Stage 3).
 
@@ -55,7 +55,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 33 post-v1 | **18** | **30** + 9 post-v1 | **347** + 46 post-v1 |
+| **54** + 33 post-v1 | **18** | **30** + 10 post-v1 | **347** + 47 post-v1 |
 
 </div>
 
@@ -324,6 +324,7 @@ Systems where externally constructed structure (code, clay previs, G-buffers, or
 * **StrideWorld** (2026), *"StrideWorld: Benchmarking Scene Rigidity and Action Consistency in Interactive Video World Model"*. [![arXiv](https://img.shields.io/badge/arXiv-2611.24408-b31b1b.svg)](https://arxiv.org/abs/2611.24408) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/chuangwang123/strideworld) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L1514-L1522)
 * **GAUGE** (2026), *"GAUGE: A Measurement-Grounded Benchmark for Physical Fidelity in Simulation Engines and Video World Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.05948-b31b1b.svg)](https://arxiv.org/abs/2608.05948) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2956-L2964)
 * **RigidBench** (2026), *"RigidBench: Evaluating Rigid-Body Physics in Video Generation Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2608.15555-b31b1b.svg)](https://arxiv.org/abs/2608.15555) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/swarnim-j/RigidBench) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2966-L2974)
+* **GeoFlip** (2026), *"GeoFlip Preview: Benchmarking Geometry-Sensitive Physics in Video Generation"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.42002-b31b1b.svg)](https://arxiv.org/abs/2610.42002) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3890-L3898)
 * **WMEval** (2026), *"WMEval: Evaluating Interactive World Models Grounded on Physical Simulations"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.33894-b31b1b.svg)](https://arxiv.org/abs/2610.33894) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/hao-ai-lab/WMEval) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L160-L168)
 * **StreamEval** (2026), *"StreamEval: Evaluating Interactive Streaming Video Generation Models"*. [![arXiv](https://img.shields.io/badge/arXiv-2610.28402-b31b1b.svg)](https://arxiv.org/abs/2610.28402) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://streameval.ai) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/StreamEval/StreamEval) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L170-L178)
 * **WBench** (2026), *"WBench: A Comprehensive Multi-turn Benchmark for Interactive Video World Model Evaluation"*. [![arXiv](https://img.shields.io/badge/arXiv-2605.25874-b31b1b.svg)](https://arxiv.org/abs/2605.25874) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://meituan-longcat.github.io/WBench/) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/meituan-longcat/WBench) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L2976-L2984)

@@ -3138,6 +3138,24 @@
       "url": "https://arxiv.org/abs/2609.34843",
       "eprint": "2609.34843",
       "bibtex": "@article{hua2026orav,\n  author = {Hua, Jiacheng and Feng, Xiaokun and Hua, Jiaqi and Liu, Chang and Wang, Yilin and Wang, Biao and Liu, Miao},\n  title = {{ORAV: Benchmarking Audio-Video Generation from Multimodal Contexts}},\n  journal = {arXiv preprint arXiv:2609.34843},\n  year = {2026},\n  eprint = {2609.34843},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.34843}\n}"
+    },
+    {
+      "kind": "benchmark",
+      "community": true,
+      "name": "GeoFlip",
+      "tier": "Benchmark",
+      "stage": "Stage 3: Final Video / System",
+      "key": "li2026geoflip",
+      "output_type": "Clip",
+      "reference": "Simulated outcome (paired scenes)",
+      "breakdown": "6 mechanisms",
+      "cases": "964",
+      "title": "GeoFlip Preview: Benchmarking Geometry-Sensitive Physics in Video Generation",
+      "authors": "Li, Yuqi and Liu, Junming and Hu, Bowen and Niu, Ruize and Duan, Huiran and Yang, Ming-Hsuan and Tian, Yingli and Wu, Hao",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.42002",
+      "eprint": "2610.42002",
+      "bibtex": "@article{li2026geoflip,\n  author = {Li, Yuqi and Liu, Junming and Hu, Bowen and Niu, Ruize and Duan, Huiran and Yang, Ming-Hsuan and Tian, Yingli and Wu, Hao},\n  title = {{GeoFlip Preview: Benchmarking Geometry-Sensitive Physics in Video Generation}},\n  journal = {arXiv preprint arXiv:2610.42002},\n  year = {2026},\n  eprint = {2610.42002},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.42002}\n}"
     }
   ],
   "papers": [
@@ -9131,6 +9149,23 @@
       "url": "https://arxiv.org/abs/2609.34843",
       "eprint": "2609.34843",
       "bibtex": "@article{hua2026orav,\n  author = {Hua, Jiacheng and Feng, Xiaokun and Hua, Jiaqi and Liu, Chang and Wang, Yilin and Wang, Biao and Liu, Miao},\n  title = {{ORAV: Benchmarking Audio-Video Generation from Multimodal Contexts}},\n  journal = {arXiv preprint arXiv:2609.34843},\n  year = {2026},\n  eprint = {2609.34843},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.34843}\n}"
+    },
+    {
+      "community": true,
+      "key": "li2026geoflip",
+      "name": "GeoFlip",
+      "venue": "arXiv",
+      "project_url": "",
+      "track": "Benchmark",
+      "summary": "Stage 3: Final Video / System · Simulated outcome (paired scenes) · 6 mechanisms",
+      "realtime": false,
+      "realtime_note": "",
+      "title": "GeoFlip Preview: Benchmarking Geometry-Sensitive Physics in Video Generation",
+      "authors": "Li, Yuqi and Liu, Junming and Hu, Bowen and Niu, Ruize and Duan, Huiran and Yang, Ming-Hsuan and Tian, Yingli and Wu, Hao",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.42002",
+      "eprint": "2610.42002",
+      "bibtex": "@article{li2026geoflip,\n  author = {Li, Yuqi and Liu, Junming and Hu, Bowen and Niu, Ruize and Duan, Huiran and Yang, Ming-Hsuan and Tian, Yingli and Wu, Hao},\n  title = {{GeoFlip Preview: Benchmarking Geometry-Sensitive Physics in Video Generation}},\n  journal = {arXiv preprint arXiv:2610.42002},\n  year = {2026},\n  eprint = {2610.42002},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.42002}\n}"
     }
   ]
 }
