@@ -37,3 +37,4 @@ OpenS2V-Nexus,Stage 2: Rendering,2025,https://arxiv.org/abs/2505.20292,Clip,Subj
 4DCodeArena,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2612.22564,Both,Atomic checks (program + VLM),2 inputs × 7 domains,158
 3DSceneBench,Stage 1: Specification Construction,2026,https://arxiv.org/abs/2612.25847,Scene,Hidden functional tests vs reference world,7 categories × 3 scores,49
 LotusTea-Bench,Stage 3: Final Video / System,2026,https://arxiv.org/abs/2612.28941,Clip,Latest object states (VLM-gated),3 action interfaces,"1,947"
+ORAV Bench,Stage 2: Rendering,2026,https://arxiv.org/abs/2609.34843,Clip,Per-reference contracts (pairwise judge),30 role compositions,380

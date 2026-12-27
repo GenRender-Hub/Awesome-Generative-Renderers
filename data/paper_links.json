@@ -94,6 +94,10 @@
   "fang2026coder": {
     "website": "https://becauseimbatman0.github.io/CoDeR"
   },
+  "fang2026pixrenderer": {
+    "website": "https://enderfga.cn/PixRenderer",
+    "code": "https://github.com/Enderfga/PixRenderer"
+  },
   "fang2026solarrenderer": {
     "website": "https://enderfga.cn/SolarRenderer",
     "code": "https://github.com/Enderfga/SolarRenderer"
@@ -299,6 +303,9 @@
     "website": "https://liuwei283.github.io/RealWonder/",
     "code": "https://github.com/liuwei283/RealWonder"
   },
+  "liu2026worldbeforepixels": {
+    "website": "https://generative-physics.github.io/world-before-pixels/"
+  },
   "low2025talkingmachines": {
     "website": "https://aaxwaz.github.io/TalkingMachines/"
   },
@@ -310,7 +317,8 @@
     "code": "https://github.com/worldbench/Orbia"
   },
   "lu2026streamrender": {
-    "website": "https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/"
+    "website": "https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/",
+    "code": "https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3"
   },
   "luo2026mundo": {
     "website": "https://mundo-world-model.github.io/",
@@ -422,6 +430,10 @@
   },
   "wei2024dreamvideo2": {
     "website": "https://dreamvideo2.github.io/"
+  },
+  "wei2026videoeditingcoding": {
+    "website": "https://nagara214.github.io/video-editing-as-coding/",
+    "code": "https://github.com/nagara214/video-editing-as-coding"
   },
   "wu2025customcrafter": {
     "website": "https://customcrafter.github.io/",
