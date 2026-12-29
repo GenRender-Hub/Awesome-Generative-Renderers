@@ -113,6 +113,7 @@ Systems where externally constructed structure streams chunk by chunk or updates
 
 ### 1.1 Interactive Game Engines & Live Structure Streams
 
+* **SeedWorld** (2026), *"SeedWorld: Toward Programmable World Models"*. [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://seed.bytedance.com/en/seedworld) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3900-L3907)
 * **PixRenderer** (2026), *"PixRenderer: VAE-Free Streaming Generative Reference Rendering"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.41443-b31b1b.svg)](https://arxiv.org/abs/2612.41443) [![Website](https://img.shields.io/badge/Website-Link-1E5246.svg)](https://enderfga.cn/PixRenderer) [![Code](https://img.shields.io/badge/Code-GitHub-2ea44f.svg)](https://github.com/Enderfga/PixRenderer) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3840-L3848)
 * **NeuRender** (2026), *"NeuRender: Photorealistic Generative Rendering from Engine Signals"*. [![arXiv](https://img.shields.io/badge/arXiv-2612.31579-b31b1b.svg)](https://arxiv.org/abs/2612.31579) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3800-L3808)
 * **Roblox Reality** (2026), *"Inside Roblox Reality's First Player Preview"*. [![Paper](https://img.shields.io/badge/Paper-Link-4E6E91.svg)](https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview) [![BibTeX](https://img.shields.io/badge/BibTeX-Link-lightgrey.svg)](references.bib#L3714-L3721)
