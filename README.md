@@ -24,6 +24,7 @@
 
 ## 🔥 News
 
+- **[2026.12.29]** Added **SeedWorld** (ByteDance Seed) as a post-v1 community addition: a *programmable world model* / neural 3D engine where a program or coding agent sets camera, object motion, events and sound, and the model renders pixels and synchronized audio — see [§1.1](#11-interactive-game-engines--live-structure-streams).
 - **[2026.12.27]** Added **PixRenderer**, **Video Editing as Coding**, **WorldGPT** and **World Before Pixels**, and the benchmarks **ORAV Bench** and **GeoFlip**. StreamRender-H3 now links to its arXiv paper and code. Thanks to Jiacheng Hua (ORAV Bench) and Yuqi Li (GeoFlip) for suggesting their work.
 - **[2026.12.23]** Added **NeuRender**, **RenderWeave**, **Code as Memory** and **VoxelMem** as post-v1 community additions.
 - **[2026.12.19]** Added **AuraWorld**, **WorldMax** and **Agentic Articulated Motion** to [§2.1](#21-executable-code--programmable-proxies), and the benchmarks **3DSceneBench** (Stage 1) and **LotusTea-Bench** (Stage 3).
@@ -55,7 +56,7 @@ This repository curates the living paper list accompanying our survey ***Video M
 
 | 🧱 Tier-3 renderers | 🖼️ Tier 1–2 systems | 📏 Benchmarks | 📚 Verified references |
 |:---:|:---:|:---:|:---:|
-| **54** + 33 post-v1 | **18** | **30** + 10 post-v1 | **347** + 47 post-v1 |
+| **54** + 34 post-v1 | **18** | **30** + 10 post-v1 | **347** + 48 post-v1 |
 
 </div>
 
